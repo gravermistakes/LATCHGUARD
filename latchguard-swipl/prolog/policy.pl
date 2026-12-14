@@ -4,7 +4,6 @@
 % re-validated for every decision. An unsupported entry invalidates the whole
 % document, so no partial grant can occur.
 :- use_module(library(apply), [maplist/2]).
-:- use_module(library(readutil)).
 :- use_module(library(lists), [member/2]).
 :- use_module(wire, [parse/2, decode_utf8/2, scope_prefix/1]).
 
@@ -40,9 +39,15 @@ policy_allow(Allow) :-
     catch(read_policy(Path, Allow), _, fail).
 
 read_policy(Path, Allow) :-
-    read_file_to_string(Path, Raw, [encoding(octet)]),
-    string_length(Raw, Bytes),
+    % exists_file/1 is true only for a regular file (or a symlink to one), so a
+    % directory, FIFO or device is rejected before open/4 could block on it.
+    exists_file(Path),
     max_policy_bytes(MaxBytes),
+    Limit is MaxBytes + 1,
+    setup_call_cleanup(open(Path, read, Stream, [type(binary)]),
+                       read_bounded(Stream, Limit, Raw),
+                       close(Stream)),
+    string_length(Raw, Bytes),
     Bytes =< MaxBytes,
     decode_utf8(Raw, Text),
     parse(Text, Dict),
@@ -66,6 +71,11 @@ valid_policy(Dict, Allow) :-
     maplist(supported_command, Allow),
     sort(Allow, Unique),
     length(Unique, Count).
+
+% Reads at most Limit bytes, so a file that grows after the check cannot make the
+% service buffer more than one byte past the limit.
+read_bounded(Stream, Limit, Raw) :-
+    read_string(Stream, Limit, Raw).
 
 entry_within_limit(Entry) :-
     max_entry_bytes(MaxBytes),

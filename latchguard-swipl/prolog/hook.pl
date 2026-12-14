@@ -5,8 +5,20 @@
 :- use_module(library(lists), [member/2]).
 :- initialization(main, main).
 
+% Must match MAX_EVENT_BYTES in the Rust hook. One byte over the limit rejects the
+% whole event; a truncated prefix is never parsed.
+max_event_bytes(1048576).
+
+read_event(Raw) :-
+    set_stream(user_input, encoding(octet)),
+    max_event_bytes(MaxBytes),
+    Limit is MaxBytes + 1,
+    read_string(user_input, Limit, Raw),
+    string_length(Raw, Bytes),
+    Bytes =< MaxBytes.
+
 main :-
-    ( catch((set_stream(user_input,encoding(octet)), read_string(user_input,_,Raw), decode_utf8(Raw,Text),
+    ( catch((read_event(Raw), decode_utf8(Raw,Text),
              parse(Text,E), event_args(E,Args),
              call_with_time_limit(8, consult_peer(Args,Verdict))), _, fail)
     -> finish(Verdict)
