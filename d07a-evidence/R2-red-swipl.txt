@@ -1,0 +1,26 @@
+PASS bad-policy-'{'
+PASS bad-policy-'[]'
+PASS bad-policy-'{"version":2,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":"pw'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS missing-policy
+PASS unreadable-policy
+PASS reread-first-permit
+PASS reread-second-deny
+PASS cwd-decoy-ignored
+PASS install-policy-used
+PASS invalid-utf8-metadata-unavailable
+PASS event-at-limit-permitted
+Traceback (most recent call last):
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 184, in <module>
+    main()
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 154, in main
+    check("event-over-limit-unavailable",
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 62, in check
+    raise AssertionError(f"{name}: {detail}")
+AssertionError: event-over-limit-unavailable: (0, '{}\n', '')
+EXIT 0

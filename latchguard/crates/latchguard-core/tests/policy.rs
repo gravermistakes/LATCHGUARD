@@ -172,6 +172,21 @@ fn policy_validation_rejects_anything_unsupported() {
 }
 
 #[test]
+fn duplicate_object_keys_are_rejected() {
+    for json in [
+        r#"{"version":1,"allow":["pwd"],"allow":["pwd"]}"#,
+        r#"{"version":1,"version":1,"allow":["pwd"]}"#,
+        r#"{"allow":["pwd"],"allow":["pwd"],"version":1}"#,
+        r#"{"version":1,"allow":["pwd"],"allow":["pwd; id"]}"#,
+    ] {
+        assert!(
+            Policy::parse(json).is_err(),
+            "duplicate keys must never authorize: {json}"
+        );
+    }
+}
+
+#[test]
 fn policy_validation_accepts_documented_shape() {
     for json in [
         r#"{"version":1,"allow":[]}"#,

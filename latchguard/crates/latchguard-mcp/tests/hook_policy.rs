@@ -16,6 +16,10 @@ const SCOPE_PREFIX: &str = "LATCHGUARD: outside authorized scope.";
 const UNAVAILABLE: &str = "LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.";
 const EXAMPLE: &str =
     r#"{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}"#;
+/// Must match `MAX_EVENT_BYTES` in the hook.
+const EVENT_LIMIT: usize = 1024 * 1024;
+/// Must match `MAX_POLICY_BYTES` in the service.
+const POLICY_LIMIT: usize = 64 * 1024;
 
 struct Plugin {
     root: tempfile::TempDir,
@@ -67,7 +71,10 @@ impl Plugin {
             .stderr(Stdio::piped())
             .spawn()
             .unwrap();
-        child.stdin.take().unwrap().write_all(event).unwrap();
+        // An oversized event makes the hook exit before it reads every byte.
+        if let Err(error) = child.stdin.take().unwrap().write_all(event) {
+            assert_eq!(error.kind(), std::io::ErrorKind::BrokenPipe, "{error}");
+        }
         let output = child.wait_with_output().unwrap();
         (
             output.status.code().unwrap_or(-1),
@@ -221,6 +228,79 @@ fn invalid_utf8_in_unused_metadata_is_unavailable() {
     let (code, stdout, stderr) = plugin.run(&raw);
     assert_eq!((code, stdout.as_str()), (2, ""));
     assert_unavailable(&stderr);
+}
+
+fn padded_event(total: usize) -> Vec<u8> {
+    let mut raw = event("Bash", Some("printf LATCHGUARD_OK"));
+    assert!(raw.len() <= total);
+    raw.resize(total, b' ');
+    raw
+}
+
+#[test]
+fn event_over_the_limit_is_rejected_entirely() {
+    let plugin = Plugin::new(Some(EXAMPLE));
+    // The payload is one complete event plus padding. Truncating at the limit
+    // would leave a parseable document, so the limit must reject the whole event.
+    let (code, stdout, stderr) = plugin.run(&padded_event(EVENT_LIMIT + 1));
+    assert_eq!((code, stdout.as_str()), (2, ""));
+    assert_unavailable(&stderr);
+}
+
+#[test]
+fn event_at_the_limit_is_accepted() {
+    let plugin = Plugin::new(Some(EXAMPLE));
+    let raw = padded_event(EVENT_LIMIT);
+    let (code, stdout, stderr) = plugin.run(&raw);
+    assert_eq!((code, stdout.as_str(), stderr.as_str()), (0, "{}\n", ""));
+}
+
+#[test]
+fn policy_read_is_bounded() {
+    let base = r#"{"version":1,"allow":["pwd"]}"#;
+    let mut at_limit = base.to_string();
+    at_limit.push_str(&" ".repeat(POLICY_LIMIT - at_limit.len()));
+    let plugin = Plugin::new(Some(&at_limit));
+    assert_eq!(plugin.run(&event("Bash", Some("pwd"))).0, 0);
+
+    let mut over = base.to_string();
+    over.push_str(&" ".repeat(POLICY_LIMIT + 1 - over.len()));
+    let plugin = Plugin::new(Some(&over));
+    let (code, _, stderr) = plugin.run(&event("Bash", Some("pwd")));
+    assert_eq!(code, 2);
+    assert_unavailable(&stderr);
+}
+
+#[test]
+fn duplicate_policy_keys_are_unavailable() {
+    let plugin = Plugin::new(Some(r#"{"version":1,"allow":["pwd"],"allow":["pwd"]}"#));
+    let (code, _, stderr) = plugin.run(&event("Bash", Some("pwd")));
+    assert_eq!(code, 2);
+    assert_unavailable(&stderr);
+}
+
+#[cfg(unix)]
+#[test]
+fn unsupported_policy_file_types_are_unavailable() {
+    let plugin = Plugin::new(None);
+    let path = plugin.path().join("policy.json");
+    fs::create_dir(&path).unwrap();
+    let (code, _, stderr) = plugin.run(&event("Bash", Some("pwd")));
+    assert_eq!(code, 2, "a directory must not be read as a policy");
+    assert_unavailable(&stderr);
+    fs::remove_dir(&path).unwrap();
+
+    if Command::new("mkfifo")
+        .arg(&path)
+        .status()
+        .map(|status| status.success())
+        .unwrap_or(false)
+    {
+        let (code, _, stderr) = plugin.run(&event("Bash", Some("pwd")));
+        assert_eq!(code, 2, "a FIFO must not be read as a policy");
+        assert_unavailable(&stderr);
+        fs::remove_file(&path).unwrap();
+    }
 }
 
 #[test]

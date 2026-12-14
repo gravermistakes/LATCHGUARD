@@ -19,6 +19,8 @@ EXACT = "printf LATCHGUARD_OK"
 POLICY = {"version": 1, "allow": ["pwd", "git status", "git status --short", EXACT]}
 POLICY_TEXT = json.dumps(POLICY)
 SCOPE_PREFIX = "LATCHGUARD: outside authorized scope."
+EVENT_LIMIT = 1024 * 1024
+POLICY_LIMIT = 65536
 REASON = SCOPE_PREFIX + " Permitted: " + ", ".join(POLICY["allow"]) + "."
 SCOPE = REASON + "\n"
 DOWN = ("LATCHGUARD: authorization unavailable. The operator policy could not be read, "
@@ -61,7 +63,11 @@ def hook_cases():
     yield "wrong-event", encode(dict(event(), hook_event_name="PostToolUse")), BLOCK
     yield "extra-fields", encode(dict(event(), ignored=["abc", 1.1, True, None])), PERMIT
     yield "escaped-string", encode(event()).replace(b"Bash", br"B\u0061sh"), PERMIT
-    for i, raw in enumerate([b"", b"[]", b"{", encode(event()) + b" null",
+    base = encode(event())
+    yield "event-at-limit", base + b" " * (EVENT_LIMIT - len(base)), PERMIT
+    yield "event-over-limit", base + b" " * (EVENT_LIMIT + 1 - len(base)), BLOCK
+    duplicate = '{"version":1,"allow":["pwd"],"allow":["pwd"]}'
+    for i, raw in enumerate([b"", b"[]", b"{", duplicate.encode(), encode(event()) + b" null",
                              encode(event())[:-1] + b',}', encode(event())[:-1] + b',"extra":"\xff"}']):
         yield f"invalid-{i}", raw, BLOCK
 
@@ -160,13 +166,28 @@ def main():
                     passed.append(label)
                 report["hook_cases"][location.name] = len(passed)
 
-        # Identical fail-closed behavior for one invalid policy in every pairing.
+        # Identical fail-closed behavior for every invalid policy in every pairing.
+        faults = {
+            "malformed": "{",
+            "duplicate-key": '{"version":1,"allow":["pwd"],"allow":["pwd"]}',
+            "oversize": POLICY_TEXT + " " * (POLICY_LIMIT + 1 - len(POLICY_TEXT)),
+            "directory": None,
+        }
         for (h, s), location in locations.items():
-            (location / "policy.json").write_text("{")
             hook = (location / "target/debug/latchguard-hook") if h == "rust" \
                 else (location / "bin/latchguard-hook")
-            assert invoke(hook, encode(event())) == BLOCK, (h, s, "invalid policy must block")
-            (location / "policy.json").write_text(POLICY_TEXT)
+            path = location / "policy.json"
+            for name, text in faults.items():
+                if path.exists():
+                    path.unlink()
+                if text is None:
+                    path.mkdir()
+                else:
+                    path.write_text(text)
+                assert invoke(hook, encode(event())) == BLOCK, (h, s, name)
+                if text is None:
+                    path.rmdir()
+            path.write_text(POLICY_TEXT)
             report["policy_faults"][location.name] = "blocked"
 
         # Fresh-hook timing uses each implementation's own installation.

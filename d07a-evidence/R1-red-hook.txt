@@ -1,0 +1,45 @@
+$ cargo test --locked -p latchguard-mcp --test hook_policy
+
+running 15 tests
+test composed_command_is_denied ... ok
+test duplicate_policy_keys_are_unavailable ... FAILED
+test event_at_the_limit_is_accepted ... ok
+test event_over_the_limit_is_rejected_entirely ... FAILED
+test invalid_utf8_in_unused_metadata_is_unavailable ... ok
+test listed_command_is_permitted ... ok
+test missing_policy_is_unavailable ... ok
+test policy_is_read_from_the_installation_not_the_working_directory ... ok
+test policy_is_reread_for_each_request ... ok
+test bad_policies_are_unavailable ... ok
+test tool_binding_is_enforced ... ok
+test policy_read_is_bounded ... ok
+test unlisted_command_is_denied_with_scope ... ok
+test unreadable_policy_is_unavailable ... ok
+test unsupported_policy_file_types_are_unavailable ... ok
+
+failures:
+
+---- duplicate_policy_keys_are_unavailable stdout ----
+
+thread 'duplicate_policy_keys_are_unavailable' (31834) panicked at crates/latchguard-mcp/tests/hook_policy.rs:278:5:
+assertion `left == right` failed
+  left: 0
+ right: 2
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- event_over_the_limit_is_rejected_entirely stdout ----
+
+thread 'event_over_the_limit_is_rejected_entirely' (31852) panicked at crates/latchguard-mcp/tests/hook_policy.rs:246:5:
+assertion `left == right` failed
+  left: (0, "{}\n")
+ right: (2, "")
+
+
+failures:
+    duplicate_policy_keys_are_unavailable
+    event_over_the_limit_is_rejected_entirely
+
+test result: FAILED. 13 passed; 2 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.84s
+
+error: test failed, to rerun pass `-p latchguard-mcp --test hook_policy`
+EXIT 101

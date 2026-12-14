@@ -18,6 +18,10 @@ SCOPE_PREFIX = "LATCHGUARD: outside authorized scope."
 UNAVAILABLE = ("LATCHGUARD: authorization unavailable. The operator policy could not be "
                "read, parsed or validated. No command is authorized.")
 EXAMPLE = '{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}'
+# Must match max_event_bytes/1 in hook.pl and MAX_EVENT_BYTES in the Rust hook.
+EVENT_LIMIT = 1024 * 1024
+# Must match max_policy_bytes/1 in policy.pl and MAX_POLICY_BYTES in the Rust service.
+POLICY_LIMIT = 65536
 
 
 class Plugin:
@@ -142,6 +146,36 @@ def main():
         code, out, err = plugin.run(raw)
         check("invalid-utf8-metadata-unavailable",
               code == 2 and out == "" and err.strip() == UNAVAILABLE, (code, out, err))
+
+        base = json.dumps(event()).encode()
+        code, out, err = plugin.run(base + b" " * (EVENT_LIMIT - len(base)))
+        check("event-at-limit-permitted", (code, out, err) == (0, "{}\n", ""), (code, out, err))
+        code, out, err = plugin.run(base + b" " * (EVENT_LIMIT + 1 - len(base)))
+        check("event-over-limit-unavailable",
+              code == 2 and out == "" and err.strip() == UNAVAILABLE, (code, out, err))
+
+        for name, text in [
+            ("duplicate-key", '{"version":1,"allow":["pwd"],"allow":["pwd"]}'),
+            ("duplicate-version", '{"version":1,"version":1,"allow":["pwd"]}'),
+            ("oversize-policy",
+             '{"version":1,"allow":["pwd"]}' + " " * (POLICY_LIMIT + 1)),
+        ]:
+            bad = Plugin(text)
+            try:
+                expect_unavailable(bad, f"policy-{name}")
+            finally:
+                bad.close()
+
+        typed = Plugin(None)
+        try:
+            path = typed.root / "policy.json"
+            path.mkdir()
+            expect_unavailable(typed, "policy-directory")
+            path.rmdir()
+            os.mkfifo(path)
+            expect_unavailable(typed, "policy-fifo")
+        finally:
+            typed.close()
     finally:
         plugin.close()
 
