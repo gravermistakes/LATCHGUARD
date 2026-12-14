@@ -1,0 +1,41 @@
+$ python3 tests/policy_acceptance.py
+PASS listed-command-permitted
+PASS unlisted-command-denied
+PASS composed-denied-printf LATCHGUARD_OK && pwd
+PASS composed-denied-pwd; id
+PASS composed-denied-printf $(id)
+PASS composed-denied-printf LATCHGUARD_OK > out
+PASS composed-denied-sh -c pwd
+PASS tool-binding-Read
+PASS tool-binding-Write
+PASS tool-binding-bash
+PASS bad-policy-''
+PASS bad-policy-'{'
+PASS bad-policy-'[]'
+PASS bad-policy-'{"version":2,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":"pw'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS missing-policy
+PASS unreadable-policy
+PASS reread-first-permit
+PASS reread-second-deny
+PASS cwd-decoy-ignored
+PASS install-policy-used
+PASS invalid-utf8-metadata-unavailable
+PASS scope-valid
+PASS scope-empty
+PASS scope-array
+PASS scope-duplicate
+PASS scope-missing
+PASS event-at-limit-permitted
+PASS event-over-limit-unavailable
+PASS policy-duplicate-key
+PASS policy-duplicate-version
+PASS policy-oversize-policy
+PASS policy-directory
+PASS policy-fifo
+EXIT 0

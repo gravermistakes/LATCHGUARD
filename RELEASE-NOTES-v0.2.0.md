@@ -48,7 +48,7 @@ process already running. See [TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md).
 ## Verification at this commit
 
 - Rust: `cargo fmt`, `cargo clippy -D warnings`, 31 tests, `cargo build --locked`.
-- SWI-Prolog: 41 policy acceptance cases, including notice and file-type cases.
+- SWI-Prolog: 39 policy acceptance cases, including notice and file-type cases.
 - Host acceptance: 20 cases per tree, including the session-start notice case.
 - Timeout cleanup: both hook implementations.
 - Cross-language comparison: 52 events × 4 hook/service pairings, 5 invalid policy shapes.

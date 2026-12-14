@@ -1,0 +1,207 @@
+$ git rev-parse HEAD
+fa3d22e131c66e98b6dc2bb9677908f5d4726ba1
+
+$ git archive --format=tar HEAD | tar -t | sort
+.gitignore
+D03-VERIFICATION-REPORT.md
+D05-REPORT.md
+D07A-REPORT.md
+D07B-REPORT.md
+D09-REPORT.md
+DEMONSTRATION.md
+LATCHGUARD-FREEBUFF-HANDOFF.zip
+LICENSE
+README.md
+RELEASE-NOTES-v0.2.0.md
+TRUSTED-BOUNDARY.md
+brand/
+brand/ASSET-NOTES.md
+brand/latchguard_android_tabs_mockup.png
+brand/latchguard_emblem_master.svg
+brand/latchguard_favicon.ico
+brand/latchguard_favicon.svg
+brand/latchguard_favicon_16.png
+brand/latchguard_favicon_32.png
+brand/latchguard_side_by_side_stacked_wordmark.png
+brand/latchguard_wordmark_weight_30_25_4.svg
+d03-evidence/
+d03-evidence/04-sha256sum-check.txt
+d03-evidence/claude-install.log
+d03-evidence/compare.err
+d03-evidence/compare.json
+d03-evidence/reproduce.sh
+d03-evidence/rust-build.log
+d03-evidence/rust-host.log
+d03-evidence/rust-shipped-host.log
+d03-evidence/rust-test.log
+d03-evidence/swipl-host.log
+d03-evidence/swipl-validate.log
+d05-evidence/
+d05-evidence/C-red-core.log
+d05-evidence/C-red-hook.log
+d05-evidence/C-red-swipl.log
+d05-evidence/D-rust-test.log
+d05-evidence/E-swipl-policy.log
+d05-evidence/F-compare.err
+d05-evidence/F-compare.json
+d05-evidence/F-rust-host.log
+d05-evidence/F-swipl-host.log
+d05-evidence/G1-rust.txt
+d05-evidence/G2-swipl.txt
+d05-evidence/H-metadata.txt
+d07a-evidence/
+d07a-evidence/F1-rust.txt
+d07a-evidence/F2-swipl.txt
+d07a-evidence/F3-host-rust.txt
+d07a-evidence/F4-host-swipl.txt
+d07a-evidence/F5-compare.txt
+d07a-evidence/R1-red-hook.txt
+d07a-evidence/R2-red-swipl.txt
+d07a-evidence/T-timeout-investigation.txt
+d07a-evidence/T2-compare-rerun.txt
+d07b-evidence/
+d07b-evidence/F1-rust.txt
+d07b-evidence/F2-swipl.txt
+d07b-evidence/F3-compare.txt
+d07b-evidence/F4-host-rust.txt
+d07b-evidence/F5-host-swipl.txt
+d07b-evidence/R1-red-rust.txt
+d07b-evidence/R2-red-after-notice.txt
+d07b-evidence/R2-rust-fix.txt
+d07b-evidence/R3-swipl-after.txt
+d09-evidence/
+d09-evidence/F1-rust.txt
+d09-evidence/F2-swipl.txt
+d09-evidence/F3-compare.txt
+d09-evidence/F4-host-rust.txt
+d09-evidence/F5-host-swipl.txt
+d09-evidence/demo-rust.txt
+d09-evidence/demo-swipl.txt
+history/
+history/v0.1/
+history/v0.1/README.md
+history/v0.1/design-plan-2026-11-27.md
+history/v0.1/host-acceptance-claude-2.1.332.md
+history/v0.1/rust-host-results.txt
+history/v0.1/swipl-comparison-results.json
+history/v0.1/swipl-host-results.txt
+latchguard-swipl/
+latchguard-swipl/.claude-plugin/
+latchguard-swipl/.claude-plugin/icon.png
+latchguard-swipl/.claude-plugin/plugin.json
+latchguard-swipl/README.md
+latchguard-swipl/bin/
+latchguard-swipl/bin/latchguard-hook
+latchguard-swipl/bin/latchguard-mcp
+latchguard-swipl/hooks/
+latchguard-swipl/hooks/hooks.json
+latchguard-swipl/hooks/scope-notice.sh
+latchguard-swipl/policy.json
+latchguard-swipl/prolog/
+latchguard-swipl/prolog/hook.pl
+latchguard-swipl/prolog/mcp.pl
+latchguard-swipl/prolog/policy.pl
+latchguard-swipl/prolog/wire.pl
+latchguard-swipl/tests/
+latchguard-swipl/tests/compare.py
+latchguard-swipl/tests/demonstration.py
+latchguard-swipl/tests/fault_service.py
+latchguard-swipl/tests/host_acceptance.py
+latchguard-swipl/tests/policy_acceptance.py
+latchguard-swipl/tests/timeout_cleanup.py
+latchguard-v0.1-rust-swipl-handoff.zip
+latchguard/
+latchguard/.claude-plugin/
+latchguard/.claude-plugin/icon.png
+latchguard/.claude-plugin/plugin.json
+latchguard/.gitignore
+latchguard/Cargo.lock
+latchguard/Cargo.toml
+latchguard/README.md
+latchguard/crates/
+latchguard/crates/latchguard-core/
+latchguard/crates/latchguard-core/Cargo.toml
+latchguard/crates/latchguard-core/src/
+latchguard/crates/latchguard-core/src/lib.rs
+latchguard/crates/latchguard-core/tests/
+latchguard/crates/latchguard-core/tests/policy.rs
+latchguard/crates/latchguard-mcp/
+latchguard/crates/latchguard-mcp/Cargo.toml
+latchguard/crates/latchguard-mcp/src/
+latchguard/crates/latchguard-mcp/src/bin/
+latchguard/crates/latchguard-mcp/src/bin/latchguard-hook.rs
+latchguard/crates/latchguard-mcp/src/main.rs
+latchguard/crates/latchguard-mcp/tests/
+latchguard/crates/latchguard-mcp/tests/hook_policy.rs
+latchguard/crates/latchguard-mcp/tests/stdio_contract.rs
+latchguard/hooks/
+latchguard/hooks/hooks.json
+latchguard/hooks/scope-notice.sh
+latchguard/policy.json
+latchguard/tests/
+latchguard/tests/demonstration.py
+latchguard/tests/fault_service.py
+latchguard/tests/host_acceptance.py
+latchguard/tests/timeout_cleanup.py
+
+files: 141  bytes: 4638720
+
+$ forbidden path check (target/, node_modules, __pycache__, .pyc, .env, credentials)
+none found
+
+$ icon dimensions
+latchguard/.claude-plugin/icon.png 1024 x 1024 33568 bytes
+latchguard-swipl/.claude-plugin/icon.png 1024 x 1024 33568 bytes
+
+$ license
+Mozilla Public License Version 2.0
+==================================
+b98b7df Initial commit
+
+$ claude plugin validate (both trees)
+-- latchguard
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/target/debug/latchguard-hook []
+
+Hosts not read for: hooks (2)
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed
+-- latchguard-swipl
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/bin/latchguard-hook []
+  ❯ bin: latchguard-hook
+  ❯ bin: latchguard-mcp
+
+Hosts not read for: hooks (2), bin (2)
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed
