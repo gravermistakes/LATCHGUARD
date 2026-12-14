@@ -1,7 +1,7 @@
 # Compatibility register
 
 Status: **roadmap, not a list of working integrations**. Only Claude Code 2.1.332 on Linux is
-tested. No other host has an adapter in this release candidate.
+tested. No other host has an adapter in v0.2.0.
 
 ## Tiers
 

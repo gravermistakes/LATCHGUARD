@@ -10,7 +10,8 @@ change takes effect at once. If the policy is missing, unreadable, ambiguous or 
 gate blocks the request and says that authorization is unavailable. A permit is the ordinary
 no-op decision, so the host still applies its own permissions.
 
-Status: **v0.2.0 release candidate**. Source only; no marketplace release has been published.
+Status: **v0.2.0**. Source only; no marketplace release has been published. The release tag is
+[`v0.2.0`](https://github.com/gravermistakes/LATCHGUARD/releases/tag/v0.2.0).
 
 ## Supported host
 
@@ -27,8 +28,11 @@ the plugin to load, and do not treat the policy format as a standard those hosts
 
 The Rust implementation is the reference. Requirements: Rust 1.100.0, Claude Code 2.1.332, Linux.
 
+These steps pin the release tag, so they give the source that `v0.2.0` names. The `main` branch can
+move ahead of the release after this page changes.
+
 ```sh
-git clone https://github.com/gravermistakes/LATCHGUARD.git
+git clone --branch v0.2.0 --depth 1 https://github.com/gravermistakes/LATCHGUARD.git
 cd LATCHGUARD/latchguard
 cargo build --locked --workspace
 claude plugin validate .
@@ -113,8 +117,16 @@ tar -tzf dist/latchguard-0.2.0.tar.gz
 ```
 
 The archive is built from the current commit with `git archive`, so it holds tracked files only:
-no build output, no `target/`, no caches. The checksum file names the SHA-256 of the archive.
-Provenance stays in the repository, and `git log` plus the tag identify the exact source.
+no build output, no `target/`, no caches. The checksum file names the SHA-256 of the archive, and
+the per-file list lets you compare every unpacked file. The script stops if `git archive` fails,
+so it never writes a partial archive. Provenance stays in the repository. To rebuild the published
+bytes, check out the tag first:
+
+```sh
+git checkout v0.2.0
+tools/make-distribution.sh
+sha256sum -c dist/latchguard-0.2.0.tar.gz.sha256
+```
 
 ## Repository
 

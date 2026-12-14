@@ -1,6 +1,6 @@
-# LATCHGUARD v0.2.0 — proposed release notes
+# LATCHGUARD v0.2.0
 
-Status: **proposed, not published**. Publication needs Anja's authorization.
+Status: **released**. Tag `v0.2.0`. Source only; no marketplace release.
 
 ## Summary
 
@@ -40,8 +40,9 @@ implementation sequence. No adapter exists for any other host in this release.
 
 ## Installation and deployment
 
-The install steps in [README.md](README.md) are a demonstration installation: a checkout, the
-bundled **example policy** and `claude --plugin-dir`. A trusted deployment also needs operator
+The install steps in [README.md](README.md) pin the tag `v0.2.0` and are a demonstration
+installation: a checkout, the bundled **example policy** and `claude --plugin-dir`. Do not install
+from a later `main` commit and call it v0.2.0. A trusted deployment also needs operator
 control of the five inputs in [TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md).
 
 An unavailable policy with an active hook blocks every request. Removing or disabling the whole

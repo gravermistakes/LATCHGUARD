@@ -5,7 +5,7 @@ exact Bash commands that are authorized. A `PreToolUse` hook asks a private serv
 request matches that list. A permit is the ordinary no-op decision, so the host still applies its
 own permissions. A denial stops the request and states the authorized scope.
 
-This page is the v0.2 release candidate demonstration. One session shows four decisions: a listed
+This page is the v0.2.0 release demonstration. One session shows four decisions: a listed
 command is permitted, an unlisted command is denied, the policy is revoked mid-session, and a
 missing policy blocks the request. It also shows the session-start notice that reaches the model.
 
