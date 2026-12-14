@@ -19,6 +19,9 @@ Both entry points are shell launchers that pass fixed arguments and never evalua
 
 - `version` must be the integer `1`, and the object must have exactly `version` and `allow`.
 - `allow` holds exact command strings: at most 64 entries, each at most 128 bytes, no duplicates.
+- A repeated key makes the document invalid. An ambiguous policy never authorizes.
+- The file must be a regular file of at most 64 KiB. Directories, FIFOs and devices are rejected,
+  and the limit applies while reading, not after.
 - Supported literal forms are `pwd`, `git status`, `git status --short`, and `printf <token>`
   where `<token>` is one or more ASCII letters, digits or underscores.
 - Any other entry invalidates the **whole** policy. Nothing is authorized unless listed.
@@ -34,8 +37,10 @@ JSON-RPC error. The hook blocks with `LATCHGUARD: authorization unavailable.`
 Denials name the configured scope:
 `LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
 
-The denial intentionally lists the permitted commands; a configurable disclosure level is
-planned for a later release.
+Authorized capabilities are disclosed on purpose. The denial lists them and the session-start
+scope notice states them, so an agent does not retry blindly, spend inference on guesses or probe
+the boundary. Later work should make the current capabilities easier to discover; hiding them is
+not a goal.
 
 ## Run
 
@@ -47,7 +52,8 @@ Claude Code with `claude --plugin-dir "$PWD"`. To exercise the hook directly:
 echo '{"hook_event_name":"PreToolUse","tool_name":"Bash","tool_input":{"command":"pwd"}}' | bin/latchguard-hook
 ```
 
-A permit prints `{}` and exits 0. A policy denial exits 2 with the scope reminder on stderr.
+The hook reads at most 1 MiB and rejects a larger event as a whole. A permit prints `{}` and
+exits 0. A policy denial exits 2 with the scope reminder on stderr.
 Missing or invalid authorization exits 2 with the unavailable reminder. The hook consult
 deadline is eight seconds, the plugin host timeout is fifteen, and the cleanup handler kills and
 reaps the private child.
@@ -66,8 +72,8 @@ python3 ../latchguard/tests/host_acceptance.py
 
 `compare.py` needs the Rust tree at the path given as `argv[1]`, built first with
 `cargo build --locked --workspace`. It installs four disposable hook/service pairings with one
-shared policy and checks every event, the advertised tool schema, a fail-closed invalid policy
-and timings.
+shared policy and checks every event, the advertised tool schema, four fail-closed invalid policy
+shapes and timings.
 
 The host suites install disposable plugin copies with their own `policy.json`, so policy cases
 run through the real CLI. The v0.1 host logs, comparison results and design plan are archived
@@ -77,4 +83,5 @@ under `history/v0.1/`; they are provenance, not v0.2 results.
 
 Results establish compatibility on the exercised paths only. The policy is an authorization
 input, not an OS sandbox. There is no general shell parser, MCP gateway or downstream
-containment guarantee.
+containment guarantee. `TRUSTED-BOUNDARY.md` lists the required trusted inputs and separates
+command authorization from containment.

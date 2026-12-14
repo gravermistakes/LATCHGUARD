@@ -18,6 +18,9 @@ permissions still apply and still decide.
 
 - `version` must be the integer `1`, and the object must have exactly `version` and `allow`.
 - `allow` holds exact command strings: at most 64 entries, each at most 128 bytes, no duplicates.
+- A repeated key makes the document invalid. An ambiguous policy never authorizes.
+- The file must be a regular file of at most 64 KiB. Directories, FIFOs and devices are rejected,
+  and the limit applies while reading, not after.
 - Supported literal forms are `pwd`, `git status`, `git status --short`, and `printf <token>`
   where `<token>` is one or more ASCII letters, digits or underscores.
 - Any other entry invalidates the **whole** policy. There is no partial grant and no fallback.
@@ -37,8 +40,10 @@ MCP error. The hook then blocks the request with `LATCHGUARD: authorization unav
 Denials name the configured scope, for example:
 `LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
 
-The denial intentionally lists the permitted commands, so an agent can see its delegated
-authority instead of guessing. A configurable disclosure level is planned for a later release.
+Authorized capabilities are disclosed on purpose. The denial lists them and the session-start
+scope notice states them, so an agent does not retry blindly, spend inference on guesses or probe
+the boundary. Later work should make the current capabilities easier to discover; hiding them is
+not a goal.
 
 ## Build
 
@@ -86,8 +91,8 @@ python3 tests/timeout_cleanup.py  # Linux private-service lifetime regression
 ## How the gate works
 
 A synchronous, all-tools `PreToolUse` command hook receives the original host event. It reads
-the whole event, validates UTF-8, then parses JSON. It opens a private stdio MCP connection to
-the adjacent service, passing only the tool name and command. The service loads the policy and
+at most 1 MiB, rejects a larger event as a whole, validates UTF-8, then parses JSON. It opens a
+private stdio MCP connection to the adjacent service, passing only the tool name and command. The service loads the policy and
 compares the decoded strings literally; it performs no shell parsing and executes nothing.
 
 The adapter accepts exactly `{}` for a permit, or exactly the documented denial object whose
@@ -104,6 +109,8 @@ Claude Code version. It assumes trusted plugin files, binaries, host configurati
 environment. The policy is an authorization input, not an OS sandbox: raw host tools are not
 intercepted outside this hook, and the service runs with the operator's own file permissions.
 There is no general shell parser, MCP gateway or downstream containment guarantee.
+`TRUSTED-BOUNDARY.md` lists the required trusted inputs and separates command authorization
+from containment.
 
 See `tests/host_acceptance.py` for the current cases. The v0.1 acceptance log, comparison
 results and design plan are archived under `history/v0.1/`; they are provenance, not v0.2

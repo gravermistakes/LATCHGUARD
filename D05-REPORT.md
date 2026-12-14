@@ -131,9 +131,9 @@ listed command. Logs: `C-red-core.log`, `C-red-hook.log`, `C-red-swipl.log`.
    live inference and not human approval. The `host-ask` case shows host permissions still decide.
 2. The policy grammar is deliberately four literal forms. It is not a shell parser and does not
    analyze arbitrary commands.
-3. Denial messages disclose the configured allow list to the agent. This is deliberate: the
-   agent should see its delegated authority instead of guessing. An operator who treats the
-   command list as sensitive will need the disclosure level described in section 7.
+3. Denial messages disclose the configured allow list to the agent. This is deliberate and
+   permanent: the agent should see its delegated authority instead of guessing. D07-A removed
+   the earlier note about an operator-configurable disclosure level.
 4. The policy file is read on every call, which is simple and fail-closed but costs one file read
    per decision; it is not a hot path here.
 5. Rust debug binaries and SWI interpreted Prolog mean absolute timings are not representative.
@@ -149,18 +149,13 @@ listed command. Logs: `C-red-core.log`, `C-red-hook.log`, `C-red-swipl.log`.
   design plan moved byte for byte to `history/v0.1/`, with a README that lists each original
   archive path and states that these are provenance, not current results. The working trees now
   hold only current code.
-- **Informative denials are retained.** The denial continues to list the permitted commands.
-  Operators should eventually be able to set the disclosure level; that is future work, not part
-  of this milestone, and both READMEs say so.
+- **Informative denials are retained.** The denial lists the permitted commands by design.
+  Later D07-A removed the earlier note about an operator-configurable disclosure level, because
+  capability disclosure is a product principle, not a setting.
 - **Product-facing identifiers are at 0.2.0.** The Cargo workspace version (and therefore both
   crates and `Cargo.lock`), both plugin manifests, the SWI server identity and the SWI hook client
   identity all report `0.2.0`. The plugin descriptions now name the operator policy instead of one
   demonstration command.
-
-### Still open
-
-- Where the disclosure-level setting belongs (policy file field, plugin setting, or both) and how
-  it interacts with the fail-closed rule. Not designed here.
 
 ## 8. New dependencies
 

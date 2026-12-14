@@ -1,0 +1,5 @@
+$ python3 /tmp/stress_timeout.py
+cases=52 rounds=6 invocations=312
+slowest_ms: [(1621.9, 'event-at-limit'), (1615.8, 'event-at-limit'), (1593.6, 'event-at-limit'), (1586.0, 'event-at-limit'), (1570.9, 'event-at-limit')]
+over_2s: 0 over_5s: 0 over_12s: 0
+EXIT 0
