@@ -1,2 +1,2 @@
 #!/bin/sh
-printf '%s\n' 'Latchguard restricts executable tool calls. The only authorized tool request is Bash("printf LATCHGUARD_OK"). Ask the operator for expanded scope.'
+printf '%s\n' 'Latchguard restricts executable tool calls. Only commands listed in the operator policy (policy.json) are authorized. Ask the operator for expanded scope.'

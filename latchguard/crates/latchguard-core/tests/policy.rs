@@ -2,14 +2,18 @@ use latchguard_core::{
     is_supported_command, Decision, Policy, ToolRequest, SCOPE_PREFIX, UNAVAILABLE,
 };
 
-const EXAMPLE: &str = r#"{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}"#;
+const EXAMPLE: &str =
+    r#"{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}"#;
 
 fn policy(json: &str) -> Policy {
     Policy::parse(json).expect("policy should be valid")
 }
 
 fn decision(policy: &Policy, tool: &str, command: Option<&str>) -> Decision {
-    policy.authorize(ToolRequest { tool_name: tool, command })
+    policy.authorize(ToolRequest {
+        tool_name: tool,
+        command,
+    })
 }
 
 #[test]
@@ -71,7 +75,10 @@ fn supported_forms_are_exact_literals() {
         "printf _",
         "printf a0_Z9",
     ] {
-        assert!(is_supported_command(command), "{command:?} should be supported");
+        assert!(
+            is_supported_command(command),
+            "{command:?} should be supported"
+        );
     }
     for command in [
         "",
@@ -118,7 +125,10 @@ fn supported_forms_are_exact_literals() {
         "{ pwd; }",
         "pwd\npwd",
     ] {
-        assert!(!is_supported_command(command), "{command:?} should be unsupported");
+        assert!(
+            !is_supported_command(command),
+            "{command:?} should be unsupported"
+        );
     }
 }
 
@@ -178,10 +188,16 @@ fn policy_validation_accepts_documented_shape() {
 fn policy_is_bounded() {
     let entries: Vec<String> = (0..65).map(|i| format!("\"printf T{i}\"")).collect();
     let json = format!(r#"{{"version":1,"allow":[{}]}}"#, entries.join(","));
-    assert!(Policy::parse(&json).is_err(), "more than 64 entries must be rejected");
+    assert!(
+        Policy::parse(&json).is_err(),
+        "more than 64 entries must be rejected"
+    );
 
     let long = format!(r#"{{"version":1,"allow":["printf {}"]}}"#, "A".repeat(300));
-    assert!(Policy::parse(&long).is_err(), "oversized entry must be rejected");
+    assert!(
+        Policy::parse(&long).is_err(),
+        "oversized entry must be rejected"
+    );
 }
 
 #[test]

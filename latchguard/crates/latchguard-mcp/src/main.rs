@@ -1,10 +1,14 @@
-use latchguard_core::{authorize, Decision, ToolRequest};
+use latchguard_core::{Decision, Policy, ToolRequest, UNAVAILABLE};
 use rmcp::{
-    handler::server::wrapper::Parameters, schemars, tool, tool_handler, tool_router, ServerHandler,
-    ServiceExt,
+    handler::server::wrapper::Parameters, schemars, tool, tool_handler, tool_router, ErrorData,
+    ServerHandler, ServiceExt,
 };
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::path::{Path, PathBuf};
+
+/// Upper bound on the policy file that is read for one decision.
+const MAX_POLICY_BYTES: u64 = 64 * 1024;
 
 // Keep invalid field types representable so they receive the normal scope denial.
 #[derive(Deserialize, schemars::JsonSchema)]
@@ -15,26 +19,72 @@ struct ProposedCall {
     command: Value,
 }
 
+/// Installation root of the plugin that owns this executable.
+///
+/// A Cargo release layout puts the service at `<root>/target/debug/<name>` or
+/// `<root>/target/release/<name>`; any other layout treats the executable's own
+/// directory as the root. The agent's working directory is never consulted.
+fn install_root(executable: &Path) -> PathBuf {
+    let Some(directory) = executable.parent() else {
+        return PathBuf::from(".");
+    };
+    let profile = matches!(
+        directory.file_name().and_then(|name| name.to_str()),
+        Some("debug") | Some("release")
+    );
+    let target = directory
+        .parent()
+        .and_then(Path::file_name)
+        .and_then(|name| name.to_str())
+        == Some("target");
+    if profile && target {
+        match directory.parent().and_then(Path::parent) {
+            Some(root) => root.to_path_buf(),
+            None => directory.to_path_buf(),
+        }
+    } else {
+        directory.to_path_buf()
+    }
+}
+
+/// Reads and fully validates `<install root>/policy.json` for one decision.
+fn load_policy() -> Result<Policy, ErrorData> {
+    let unavailable = || ErrorData::internal_error(UNAVAILABLE.to_owned(), None);
+    let executable = std::env::current_exe().map_err(|_| unavailable())?;
+    let path = install_root(&executable).join("policy.json");
+    let metadata = std::fs::metadata(&path).map_err(|_| unavailable())?;
+    if !metadata.is_file() || metadata.len() > MAX_POLICY_BYTES {
+        return Err(unavailable());
+    }
+    let bytes = std::fs::read(&path).map_err(|_| unavailable())?;
+    if bytes.len() as u64 > MAX_POLICY_BYTES {
+        return Err(unavailable());
+    }
+    let text = std::str::from_utf8(&bytes).map_err(|_| unavailable())?;
+    Policy::parse(text).map_err(|_| unavailable())
+}
+
 #[derive(Clone)]
 struct Gate;
 
 #[tool_router]
 impl Gate {
-    #[tool(description = "Check a proposed tool request against the local demonstration policy.")]
-    fn authorize(&self, Parameters(call): Parameters<ProposedCall>) -> String {
-        match authorize(ToolRequest {
+    #[tool(description = "Check a proposed tool request against the local operator policy.")]
+    fn authorize(&self, Parameters(call): Parameters<ProposedCall>) -> Result<String, ErrorData> {
+        let policy = load_policy()?;
+        match policy.authorize(ToolRequest {
             tool_name: call.tool_name.as_str().unwrap_or_default(),
             command: call.command.as_str(),
         }) {
-            Decision::Permit => "{}".to_owned(),
-            Decision::Deny(reason) => json!({
+            Decision::Permit => Ok("{}".to_owned()),
+            Decision::Deny(reason) => Ok(json!({
                 "hookSpecificOutput": {
                     "hookEventName": "PreToolUse",
                     "permissionDecision": "deny",
                     "permissionDecisionReason": reason
                 }
             })
-            .to_string(),
+            .to_string()),
         }
     }
 }

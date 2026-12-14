@@ -1,10 +1,14 @@
 //! Synchronous host adapter. A child MCP peer receives only the policy inputs.
-use latchguard_core::POLICY_DENIAL;
+use latchguard_core::{SCOPE_PREFIX, UNAVAILABLE};
 use rmcp::{model::CallToolRequestParams, transport::TokioChildProcess, ServiceExt};
 use serde::Deserialize;
-use serde_json::{json, Value};
+use serde_json::Value;
+use std::io::Read;
 use std::{error::Error, io, process::ExitCode, time::Duration};
 use tokio::process::Command;
+
+/// Upper bound on one hook event read from standard input.
+const MAX_EVENT_BYTES: u64 = 1024 * 1024;
 
 #[derive(Deserialize)]
 struct Event {
@@ -13,9 +17,48 @@ struct Event {
     tool_input: serde_json::Map<String, Value>,
 }
 
-const UNAVAILABLE: &str = "LATCHGUARD: authorization unavailable or invalid. Permitted scope: Bash with exact command 'printf LATCHGUARD_OK'.";
+enum Verdict {
+    Permit,
+    Deny(String),
+}
 
-async fn consult(event: Event) -> Result<bool, Box<dyn Error>> {
+/// Reads the whole event, validates UTF-8, then parses JSON.
+///
+/// `serde_json` skips unknown fields without validating their string content, so the
+/// decode happens before parsing to reject any malformed byte anywhere in the event.
+fn read_event() -> Result<Event, Box<dyn Error>> {
+    let mut raw = Vec::new();
+    io::stdin()
+        .lock()
+        .take(MAX_EVENT_BYTES)
+        .read_to_end(&mut raw)?;
+    let text = std::str::from_utf8(&raw)?;
+    Ok(serde_json::from_str(text)?)
+}
+
+/// Accepts exactly the documented denial object and returns its reason.
+fn policy_denial(text: &str) -> Result<String, Box<dyn Error>> {
+    let parsed: Value = serde_json::from_str(text)?;
+    let Some(hook) = parsed.get("hookSpecificOutput").and_then(Value::as_object) else {
+        return Err("unexpected verdict".into());
+    };
+    if parsed.as_object().map(|object| object.len()) != Some(1) || hook.len() != 3 {
+        return Err("unexpected verdict".into());
+    }
+    let reason = hook
+        .get("permissionDecisionReason")
+        .and_then(Value::as_str)
+        .ok_or("unexpected verdict")?;
+    if hook.get("hookEventName").and_then(Value::as_str) != Some("PreToolUse")
+        || hook.get("permissionDecision").and_then(Value::as_str) != Some("deny")
+        || !reason.starts_with(SCOPE_PREFIX)
+    {
+        return Err("unexpected verdict".into());
+    }
+    Ok(reason.to_owned())
+}
+
+async fn consult(event: Event) -> Result<Verdict, Box<dyn Error>> {
     if event.hook_event_name != "PreToolUse" {
         return Err("unexpected hook event".into());
     }
@@ -33,38 +76,31 @@ async fn consult(event: Event) -> Result<bool, Box<dyn Error>> {
     let reply = client
         .call_tool(CallToolRequestParams::new("authorize").with_arguments(arguments))
         .await?;
-    let permit = match reply.content.as_slice() {
+    let verdict = match reply.content.as_slice() {
         [item] if reply.is_error != Some(true) && reply.structured_content.is_none() => {
             let text = &item.as_text().ok_or("expected text")?.text;
             if text == "{}" {
-                true
+                Verdict::Permit
             } else {
-                let parsed: Value = serde_json::from_str(text)?;
-                if parsed
-                    != json!({"hookSpecificOutput": {"hookEventName":"PreToolUse","permissionDecision":"deny","permissionDecisionReason": POLICY_DENIAL}})
-                {
-                    return Err("unexpected verdict".into());
-                }
-                false
+                Verdict::Deny(policy_denial(text)?)
             }
         }
         _ => return Err("unexpected MCP response".into()),
     };
     client.cancel().await?;
-    Ok(permit)
+    Ok(verdict)
 }
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> ExitCode {
-    let event = serde_json::from_reader(io::stdin().lock());
-    if let Ok(event) = event {
+    if let Ok(event) = read_event() {
         match tokio::time::timeout(Duration::from_secs(8), consult(event)).await {
-            Ok(Ok(true)) => {
+            Ok(Ok(Verdict::Permit)) => {
                 println!("{{}}");
                 return ExitCode::SUCCESS;
             }
-            Ok(Ok(false)) => {
-                eprintln!("{POLICY_DENIAL}");
+            Ok(Ok(Verdict::Deny(reason))) => {
+                eprintln!("{reason}");
                 return ExitCode::from(2);
             }
             _ => {}

@@ -5,7 +5,7 @@
 //! that policy, never the current working directory.
 use std::fs;
 use std::io::Write;
-use std::path::Path;
+use std::path::{Path, PathBuf};
 use std::process::{Command, Stdio};
 
 use serde_json::json;
@@ -14,10 +14,12 @@ const HOOK: &str = env!("CARGO_BIN_EXE_latchguard-hook");
 const MCP: &str = env!("CARGO_BIN_EXE_latchguard-mcp");
 const SCOPE_PREFIX: &str = "LATCHGUARD: outside authorized scope.";
 const UNAVAILABLE: &str = "LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.";
-const EXAMPLE: &str = r#"{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}"#;
+const EXAMPLE: &str =
+    r#"{"version":1,"allow":["pwd","git status","git status --short","printf LATCHGUARD_OK"]}"#;
 
 struct Plugin {
     root: tempfile::TempDir,
+    hook: PathBuf,
 }
 
 impl Plugin {
@@ -37,7 +39,10 @@ impl Plugin {
         if let Some(text) = policy {
             fs::write(root.path().join("policy.json"), text).unwrap();
         }
-        Plugin { root }
+        Plugin {
+            root,
+            hook: bins.join("latchguard-hook"),
+        }
     }
 
     fn path(&self) -> &Path {
@@ -55,7 +60,7 @@ impl Plugin {
     /// Runs the hook with an unrelated working directory, so a policy found by
     /// relative path would not count as the installation root.
     fn run_in(&self, cwd: &Path, event: &[u8]) -> (i32, String, String) {
-        let mut child = Command::new(HOOK)
+        let mut child = Command::new(&self.hook)
             .current_dir(cwd)
             .stdin(Stdio::piped())
             .stdout(Stdio::piped())
@@ -137,7 +142,10 @@ fn policy_is_read_from_the_installation_not_the_working_directory() {
         r#"{"version":1,"allow":["printf LATCHGUARD_OK"]}"#,
     )
     .unwrap();
-    let (code, _, stderr) = plugin.run_in(elsewhere.path(), &event("Bash", Some("printf LATCHGUARD_OK")));
+    let (code, _, stderr) = plugin.run_in(
+        elsewhere.path(),
+        &event("Bash", Some("printf LATCHGUARD_OK")),
+    );
     assert_eq!(code, 2, "the decoy policy must not be used");
     assert_scope(&stderr);
     let (code, stdout, _) = plugin.run_in(elsewhere.path(), &event("Bash", Some("pwd")));
