@@ -1,15 +1,11 @@
-:- module(wire, [parse/2, decode_utf8/2, send/2, recv/2, denial/1, scope/1, unavailable/1]).
+:- module(wire, [parse/2, decode_utf8/2, send/2, recv/2, scope_prefix/1, unavailable/1]).
 :- use_module(library(http/json)).
 :- use_module(library(readutil)).
 :- use_module(library(apply), [maplist/2]).
 :- use_module(library(dcg/basics), [eos//0]).
 
-scope("LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.").
-unavailable("LATCHGUARD: authorization unavailable or invalid. Permitted scope: Bash with exact command 'printf LATCHGUARD_OK'.").
-denial(Body) :-
-    scope(Reason),
-    Body = _{hookSpecificOutput:_{hookEventName:"PreToolUse",permissionDecision:"deny",
-                                  permissionDecisionReason:Reason}}.
+scope_prefix("LATCHGUARD: outside authorized scope.").
+unavailable("LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.").
 
 % The SWI JSON reader accepts extensions. Require one complete JSON value first.
 parse(Text, Value) :-

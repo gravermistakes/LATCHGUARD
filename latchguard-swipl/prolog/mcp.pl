@@ -1,4 +1,5 @@
 :- use_module(wire).
+:- use_module(policy).
 :- use_module(library(http/json)).
 :- initialization(main, main).
 
@@ -23,14 +24,14 @@ version("2025-11-25").
 init(P,R) :-
     string(P.protocolVersion), is_dict(P.capabilities), string(P.clientInfo.name), string(P.clientInfo.version),
     (version(P.protocolVersion) -> V=P.protocolVersion ; V="2025-11-25"),
-    R=_{protocolVersion:V,capabilities:_{tools:_{}},serverInfo:_{name:"latchguard-swipl",version:"0.1.0"}}.
+    R=_{protocolVersion:V,capabilities:_{tools:_{}},serverInfo:_{name:"latchguard-swipl",version:"0.2.0"}}.
 
 dispatch(Q, R) :-
     ( Q.method == "ping" -> R=_{result:_{}}
     ; Q.method == "tools/list" ->
         S=_{'$schema':"https://json-schema.org/draft/2020-12/schema",type:"object",
             properties:_{tool_name:_{default:null},command:_{default:null}}},
-        T=_{name:"authorize",description:"Check a proposed tool request against the local demonstration policy.",inputSchema:S},
+        T=_{name:"authorize",description:"Check a proposed tool request against the local operator policy.",inputSchema:S},
         R=_{result:_{tools:[T]}}
     ; Q.method == "tools/call" -> call_tool(Q,R)
     ; R=_{error:_{code: -32601,message:"Method not found"}} ).
@@ -38,9 +39,17 @@ dispatch(Q, R) :-
 call_tool(Q,R) :-
     ( get_dict(params,Q,P), is_dict(P), get_dict(name,P,"authorize") ->
         ( get_dict(arguments,P,A) -> true ; A=_{} ),
-        ( is_dict(A) -> authorize(A,Text), R=_{result:_{content:[_{type:"text",text:Text}],isError:false}}
-        ; R=_{error:_{code: -32602,message:"invalid arguments"}} )
+        policy:authorize(A, Verdict),
+        ( Verdict == permit ->
+            R=_{result:_{content:[_{type:"text",text:"{}"}],isError:false}}
+        ; Verdict = deny(Reason) ->
+            denial_text(Reason, Text),
+            R=_{result:_{content:[_{type:"text",text:Text}],isError:false}}
+        ; R=_{error:_{code: -32603,message:"authorization unavailable"}} )
     ; R=_{error:_{code: -32602,message:"tool not found"}} ).
 
-authorize(A, "{}") :- get_dict(tool_name,A,"Bash"), get_dict(command,A,"printf LATCHGUARD_OK"), !.
-authorize(_, Text) :- denial(D), atom_json_dict(Atom,D,[width(0)]), atom_string(Atom,Text).
+% The host adapter accepts a denial only in this exact shape.
+denial_text(Reason, Text) :-
+    Body = _{hookSpecificOutput: _{hookEventName: "PreToolUse", permissionDecision: "deny",
+                                  permissionDecisionReason: Reason}},
+    with_output_to(string(Text), json_write_dict(current_output, Body, [width(0)])).

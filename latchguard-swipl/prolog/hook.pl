@@ -2,6 +2,7 @@
 :- use_module(library(process)).
 :- use_module(library(time)).
 :- use_module(library(readutil)).
+:- use_module(library(lists), [member/2]).
 :- initialization(main, main).
 
 main :-
@@ -11,7 +12,7 @@ main :-
     -> finish(Verdict)
     ; unavailable(Message), block(Message) ).
 finish(permit) :- writeln('{}').
-finish(deny) :- scope(Message), block(Message).
+finish(deny(Message)) :- block(Message).
 block(Message) :- format(user_error,'~s~n',[Message]), halt(2).
 
 event_args(E,A) :-
@@ -44,8 +45,24 @@ exchange(To,From,Args,Verdict) :-
     (get_dict(structuredContent,Reply,S) -> S == null ; true),
     Reply.content=[Item], Item.type == "text", string(Item.text),
     ( Item.text == "{}" -> Verdict=permit
-    ; parse(Item.text,Body), denial(Expected), Body =@= Expected, Verdict=deny ).
+    ; denial_shape(Item.text, Reason), Verdict=deny(Reason) ).
 
+% A denial is accepted only in the documented shape, and only with the fixed prefix.
+denial_shape(Text, Reason) :-
+    parse(Text, Body),
+    dict_pairs(Body, _, Pairs),
+    Pairs = [Key-Hook],
+    Key == hookSpecificOutput,
+    is_dict(Hook),
+    dict_pairs(Hook, _, HookPairs),
+    findall(HookKey, member(HookKey-_, HookPairs), HookKeys),
+    msort(HookKeys, [hookEventName,permissionDecision,permissionDecisionReason]),
+    get_dict(hookEventName, Hook, "PreToolUse"),
+    get_dict(permissionDecision, Hook, "deny"),
+    get_dict(permissionDecisionReason, Hook, Reason),
+    string(Reason),
+    scope_prefix(Prefix),
+    string_concat(Prefix, _, Reason).
 
 request(To,From,ID,M,P,R) :-
     send(To,_{jsonrpc:"2.0",id:ID,method:M,params:P}),
