@@ -34,6 +34,9 @@ JSON-RPC error. The hook blocks with `LATCHGUARD: authorization unavailable.`
 Denials name the configured scope:
 `LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
 
+The denial intentionally lists the permitted commands; a configurable disclosure level is
+planned for a later release.
+
 ## Run
 
 Use a trusted SWI-Prolog installation on PATH with the `process`, `time` and `http/json`
@@ -67,8 +70,8 @@ shared policy and checks every event, the advertised tool schema, a fail-closed 
 and timings.
 
 The host suites install disposable plugin copies with their own `policy.json`, so policy cases
-run through the real CLI. `tests/rust-host-results.txt`, `tests/swipl-host-results.txt` and
-`results.json` are the historical v0.1 records; they are kept as history, not as v0.2 results.
+run through the real CLI. The v0.1 host logs, comparison results and design plan are archived
+under `history/v0.1/`; they are provenance, not v0.2 results.
 
 ## Coverage
 

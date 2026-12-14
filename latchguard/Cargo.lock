@@ -330,14 +330,14 @@ dependencies = [
 
 [[package]]
 name = "latchguard-core"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "serde_json",
 ]
 
 [[package]]
 name = "latchguard-mcp"
-version = "0.1.0"
+version = "0.2.0"
 dependencies = [
  "latchguard-core",
  "rmcp",

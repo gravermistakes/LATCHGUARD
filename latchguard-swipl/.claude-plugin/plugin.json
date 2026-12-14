@@ -1,5 +1,5 @@
 {
   "name": "latchguard",
-  "version": "0.1.0",
-  "description": "Deny-by-default local PreToolUse gate for the exact Bash command printf LATCHGUARD_OK."
+  "version": "0.2.0",
+  "description": "Deny-by-default local PreToolUse gate for the Bash commands listed in the operator policy."
 }

@@ -42,6 +42,7 @@ The changed behavior is in four files: `latchguard/crates/latchguard-core/src/li
 | Red-then-green evidence | `d05-evidence/C-red-*.log ` against `D-rust-test.log`, `E-swipl-policy.log` |
 | Interoperability and timing report | `d05-evidence/G2-swipl.txt` (JSON block) |
 | Historical D03 material | `D03-VERIFICATION-REPORT.md`, `d03-evidence/`, both zip archives |
+| Historical v0.1 evidence | `history/v0.1/` (host log, comparison results, design plan) |
 
 ## 3. Inputs and versions
 
@@ -130,8 +131,9 @@ listed command. Logs: `C-red-core.log`, `C-red-hook.log`, `C-red-swipl.log`.
    live inference and not human approval. The `host-ask` case shows host permissions still decide.
 2. The policy grammar is deliberately four literal forms. It is not a shell parser and does not
    analyze arbitrary commands.
-3. Denial messages disclose the configured allow list to the agent, by design. An operator who
-   treats the command list as sensitive needs a different message policy.
+3. Denial messages disclose the configured allow list to the agent. This is deliberate: the
+   agent should see its delegated authority instead of guessing. An operator who treats the
+   command list as sensitive will need the disclosure level described in section 7.
 4. The policy file is read on every call, which is simple and fail-closed but costs one file read
    per decision; it is not a hot path here.
 5. Rust debug binaries and SWI interpreted Prolog mean absolute timings are not representative.
@@ -141,16 +143,24 @@ listed command. Logs: `C-red-core.log`, `C-red-hook.log`, `C-red-swipl.log`.
 7. Packaging warnings remain: no LICENSE inside the plugin folders, no icon, no author metadata.
    These do not affect behavior or the validator verdict.
 
-## 7. Unresolved decisions
+## 7. Decisions applied after review
 
-- **Test-history files.** `latchguard/tests/claude-integration.md`, `latchguard-swipl/results.json`
-  and the two `*-host-results.txt` files describe v0.1. I kept them as history and said so in the
-  READMEs. Replace or archive them as Anja/Rook prefer.
-- **Scope message content.** The denial lists commands. If policy contents should stay hidden,
-  the message must change in one shared place per implementation.
-- **Version marker.** `Cargo.toml`, `plugin.json` and the SWI server identity still say `0.1.0` or
-  `0.2.0` in places. I increased the SWI server identity to `0.2.0` and left crate versions
-  untouched to avoid a lockfile churn that is not part of this milestone.
+- **Historical evidence is archived, not deleted.** The v0.1 host log, comparison results and
+  design plan moved byte for byte to `history/v0.1/`, with a README that lists each original
+  archive path and states that these are provenance, not current results. The working trees now
+  hold only current code.
+- **Informative denials are retained.** The denial continues to list the permitted commands.
+  Operators should eventually be able to set the disclosure level; that is future work, not part
+  of this milestone, and both READMEs say so.
+- **Product-facing identifiers are at 0.2.0.** The Cargo workspace version (and therefore both
+  crates and `Cargo.lock`), both plugin manifests, the SWI server identity and the SWI hook client
+  identity all report `0.2.0`. The plugin descriptions now name the operator policy instead of one
+  demonstration command.
+
+### Still open
+
+- Where the disclosure-level setting belongs (policy file field, plugin setting, or both) and how
+  it interacts with the fail-closed rule. Not designed here.
 
 ## 8. New dependencies
 

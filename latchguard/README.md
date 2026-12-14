@@ -37,6 +37,9 @@ MCP error. The hook then blocks the request with `LATCHGUARD: authorization unav
 Denials name the configured scope, for example:
 `LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
 
+The denial intentionally lists the permitted commands, so an agent can see its delegated
+authority instead of guessing. A configurable disclosure level is planned for a later release.
+
 ## Build
 
 Rust/Cargo 1.100.0 (tested). Binaries are not committed; build them first.
@@ -102,5 +105,6 @@ environment. The policy is an authorization input, not an OS sandbox: raw host t
 intercepted outside this hook, and the service runs with the operator's own file permissions.
 There is no general shell parser, MCP gateway or downstream containment guarantee.
 
-See `tests/host_acceptance.py` for the current cases. `tests/claude-integration.md` is the
-historical v0.1 acceptance log and is kept as a record, not as a v0.2 result.
+See `tests/host_acceptance.py` for the current cases. The v0.1 acceptance log, comparison
+results and design plan are archived under `history/v0.1/`; they are provenance, not v0.2
+results.

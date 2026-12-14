@@ -35,7 +35,7 @@ cleanup(PID,To,From) :-
 
 exchange(To,From,Args,Verdict) :-
     set_stream(To, encoding(utf8)), set_stream(From, encoding(octet)),
-    Init=_{protocolVersion:"2025-11-25",capabilities:_{},clientInfo:_{name:"latchguard-swipl",version:"0.1.0"}},
+    Init=_{protocolVersion:"2025-11-25",capabilities:_{},clientInfo:_{name:"latchguard-swipl",version:"0.2.0"}},
     request(To,From,0,"initialize",Init,Info),
     string(Info.protocolVersion), memberchk(Info.protocolVersion,["2024-11-05","2025-03-26","2025-06-18","2025-11-25"]),
     is_dict(Info.capabilities), string(Info.serverInfo.name), string(Info.serverInfo.version),
