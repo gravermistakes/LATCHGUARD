@@ -7,7 +7,8 @@ permissions still apply and still decide.
 
 ## Policy
 
-`policy.json` lives at the plugin root:
+`policy.json` lives at the plugin root. The copy in this repository is an **example policy**: it
+covers the demonstration commands and the tests, and you replace it for your own task.
 
 ```json
 {

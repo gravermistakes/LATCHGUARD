@@ -23,6 +23,9 @@ It states plainly that Claude Code 2.1.332 on Linux is the only tested host, and
 planned compatibility targets, not implemented integrations: OpenClaw, OpenCode, OpenHands, Codex,
 Antigravity, Gemini CLI, Kilo Code, Freebuff, Hermes. No adapter exists for them.
 
+> D11-A replaced this flat list with the six-tier register in `COMPATIBILITY.md`. The paragraph
+> above records the D10 text; it is no longer the current host list.
+
 ## 2. Branding
 
 Extracted `brand/` from `LATCHGUARD-FREEBUFF-HANDOFF.zip` without changes: emblem master, wordmark,

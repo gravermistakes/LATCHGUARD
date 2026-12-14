@@ -8,7 +8,8 @@ Both entry points are shell launchers that pass fixed arguments and never evalua
 
 ## Policy
 
-`policy.json` lives at the plugin root:
+`policy.json` lives at the plugin root. The copy in this repository is an **example policy**: it
+covers the demonstration commands and the tests, and you replace it for your own task.
 
 ```json
 {
@@ -77,7 +78,7 @@ python3 tests/demonstration.py     # one-session transcript; see ../DEMONSTRATIO
 
 `compare.py` needs the Rust tree at the path given as `argv[1]`, built first with
 `cargo build --locked --workspace`. It installs four disposable hook/service pairings with one
-shared policy and checks every event, the advertised tool schema, four fail-closed invalid policy
+shared policy and checks every event, the advertised tool schema, five fail-closed invalid policy
 shapes and timings.
 
 The host suites install disposable plugin copies with their own `policy.json`, so policy cases

@@ -34,8 +34,18 @@ directory, and both re-read and re-validate it for every decision.
 
 Claude Code 2.1.332 on Linux. This is the only tested host.
 
-Planned compatibility targets, **not implemented**: OpenClaw, OpenCode, OpenHands, Codex,
-Antigravity, Gemini CLI, Kilo Code, Freebuff, Hermes. No adapter exists for them in this release.
+Planned compatibility targets, **not implemented**: the six tiers in
+[COMPATIBILITY.md](COMPATIBILITY.md). Tier order sets priority for future work, not a promised
+implementation sequence. No adapter exists for any other host in this release.
+
+## Installation and deployment
+
+The install steps in [README.md](README.md) are a demonstration installation: a checkout, the
+bundled **example policy** and `claude --plugin-dir`. A trusted deployment also needs operator
+control of the five inputs in [TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md).
+
+An unavailable policy with an active hook blocks every request. Removing or disabling the whole
+plugin removes its enforcement, and then only the host's own permissions remain.
 
 ## Security notes
 
@@ -51,7 +61,8 @@ process already running. See [TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md).
 - SWI-Prolog: 39 policy acceptance cases, including notice and file-type cases.
 - Host acceptance: 20 cases per tree, including the session-start notice case.
 - Timeout cleanup: both hook implementations.
-- Cross-language comparison: 52 events × 4 hook/service pairings, 5 invalid policy shapes.
+- Cross-language comparison: 52 events × 4 hook/service pairings, 5 invalid policy shapes
+  (malformed, duplicate key, oversize, array policy, directory in place of the file).
 - `claude plugin validate`: passes with no warnings in both trees.
 - Demonstration: `tests/demonstration.py` in both trees, identical transcripts.
 
@@ -59,7 +70,9 @@ Evidence is in `d03-evidence/` through `d09-evidence/`, with the reports `D03` t
 
 ## Known limitations
 
-- One tested host version, on Linux only.
+- One tested host version, on Linux only. Tier order in the compatibility register is a plan,
+  not a result.
+- The source distribution leaves out the two historical zip files. They stay in the repository.
 - No marketplace metadata is included. Install from source with `claude --plugin-dir`.
 - The demonstration uses scripted model responses, so it shows the gate, not model behavior.
 - The D05 twelve-second comparison stall was never explained; later studies did not reproduce it.

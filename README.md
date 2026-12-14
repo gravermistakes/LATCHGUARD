@@ -17,12 +17,11 @@ Status: **v0.2.0 release candidate**. Source only; no marketplace release has be
 **Claude Code 2.1.332 on Linux is the only host tested.** It runs the plugin's `PreToolUse` hook
 and the private service over stdio.
 
-These hosts are **planned compatibility targets, not implemented integrations**:
-
-OpenClaw, OpenCode, OpenHands, Codex, Antigravity, Gemini CLI, Kilo Code, Freebuff, Hermes.
-
-There is no adapter for them in this release candidate. Do not expect the plugin to load, and do
-not treat the policy format as a standard they already honor.
+Every other host is a **planned compatibility target, not an implemented integration**. The
+[compatibility register](COMPATIBILITY.md) sorts them into six tiers. The tier sets the priority
+for future work and resources. It is not a rigid implementation order, and it is not a promise
+that a host will work. No adapter exists for any of them in this release candidate: do not expect
+the plugin to load, and do not treat the policy format as a standard those hosts already honor.
 
 ## Install (from source)
 
@@ -44,8 +43,9 @@ cd LATCHGUARD/latchguard-swipl
 claude --plugin-dir "$PWD"
 ```
 
-Write `policy.json` at the plugin root before you start a session. The file must be a regular file
-that the agent cannot write.
+The `policy.json` committed at each plugin root is an **example policy**. It authorizes the four
+demonstration commands, and it prepares the tests. Replace it with the commands your own task needs
+before you start a session. The file must be a regular file that the agent cannot write.
 
 ## Example policy
 
@@ -74,6 +74,27 @@ missing policy blocks the request. It also shows the session-start notice as the
 it. The transcript is the real output of `tests/demonstration.py`, which uses a local scripted API
 and needs no network or paid inference.
 
+## Demonstration installation and trusted deployment
+
+The commands above are a **demonstration installation**: a checkout, the example policy, and
+`claude --plugin-dir`. The test suites use the same shape with disposable plugin copies. This is
+enough to watch the gate work. It is not a trusted deployment.
+
+A **trusted deployment** also needs operator control of the five inputs that
+[TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md) lists: the policy file, the plugin files, the host
+configuration, executable resolution, and the environment the host passes to the hook. Effective
+access control makes an input trusted. Ownership alone does not.
+
+Two failure modes are different, and only one of them leaves the gate in place:
+
+| What changed | Result |
+|---|---|
+| The plugin stays active, but the policy is missing, unreadable, malformed or unsupported | The hook is active, so every request is blocked with `LATCHGUARD: authorization unavailable.` |
+| The operator removes or disables the whole plugin | Its hook no longer runs, so the plugin enforces nothing. Only the host's own permissions remain. |
+
+The second row is not a bypass of the gate. It is the gate not running. If the boundary must hold,
+keep the plugin enabled, keep the hook active, and protect the files and settings that start it.
+
 ## Trusted boundary
 
 LATCHGUARD enforces capability boundaries at the point of tool invocation. It does not isolate the
@@ -81,16 +102,32 @@ process that runs an authorized command, and it does not replace host permission
 sandbox. Trusted inputs need effective access control, and a policy change does not stop a process
 that is already running. See [TRUSTED-BOUNDARY.md](TRUSTED-BOUNDARY.md).
 
+## Source distribution
+
+The repository keeps every historical input: the two handoff zip files, `history/v0.1/` and the
+milestone evidence. The **source distribution** is smaller and leaves out the two zip files only:
+
+```sh
+tools/make-distribution.sh          # writes dist/latchguard-0.2.0.tar.gz and its .sha256
+tar -tzf dist/latchguard-0.2.0.tar.gz
+```
+
+The archive is built from the current commit with `git archive`, so it holds tracked files only:
+no build output, no `target/`, no caches. The checksum file names the SHA-256 of the archive.
+Provenance stays in the repository, and `git log` plus the tag identify the exact source.
+
 ## Repository
 
 | Path | Contents |
 |---|---|
 | `latchguard/` | Rust implementation, reference build |
 | `latchguard-swipl/` | SWI-Prolog implementation with the same behavior |
+| `COMPATIBILITY.md` | Host roadmap in six tiers, and the properties a host must provide |
 | `brand/` | Approved identity assets and their provenance notes |
 | `history/v0.1/` | Archived v0.1 evidence, kept as provenance |
 | `DEMONSTRATION.md` | Release-candidate transcript and reproduction steps |
 | `D0*-REPORT.md`, `d0*-evidence/` | Milestone reports and their evidence logs |
+| `tools/` | Distribution script; it changes nothing in the source tree |
 | `LICENSE` | Mozilla Public License 2.0 |
 
 ## License
