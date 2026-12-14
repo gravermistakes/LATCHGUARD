@@ -104,7 +104,10 @@ impl ServerHandler for Gate {}
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Session-start notice. The policy is loaded and validated by the same path
     // that decides PreToolUse requests; an invalid policy reports unavailability.
-    if std::env::args().skip(1).any(|argument| argument == "--scope") {
+    if std::env::args()
+        .skip(1)
+        .any(|argument| argument == "--scope")
+    {
         match load_policy() {
             Ok(policy) => println!("{}", notice(policy.allow())),
             Err(_) => println!("{UNAVAILABLE}"),

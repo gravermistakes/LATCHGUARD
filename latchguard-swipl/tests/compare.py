@@ -191,7 +191,7 @@ def main():
                 if text is None:
                     path.rmdir()
             path.write_text(POLICY_TEXT)
-            report["policy_faults"][location.name] = "blocked"
+            report["policy_faults"][location.name] = sorted(faults)
 
         # Fresh-hook timing uses each implementation's own installation.
         raw = encode(event())
