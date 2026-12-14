@@ -1,0 +1,67 @@
+   Compiling latchguard-mcp v0.1.0 (/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/crates/latchguard-mcp)
+   Compiling latchguard-core v0.1.0 (/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/crates/latchguard-core)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.90s
+     Running unittests src/lib.rs (target/debug/build/latchguard-core/cf772a583c5124c0/out/latchguard_core-cf772a583c5124c0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/build/latchguard-core/a10e19007ca45e24/out/policy-a10e19007ca45e24)
+
+running 7 tests
+test empty_allow_list_denies_everything ... ok
+test denial_message_reports_the_configured_scope ... ok
+test only_policy_entries_are_permitted ... ok
+test policy_is_bounded ... ok
+test policy_validation_accepts_documented_shape ... ok
+test supported_forms_are_exact_literals ... ok
+test policy_validation_rejects_anything_unsupported ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/latchguard-hook.rs (target/debug/build/latchguard-mcp/4e48f2a8a8a03178/out/latchguard_hook-4e48f2a8a8a03178)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/latchguard-mcp/84e2da3b3aadc503/out/latchguard_mcp-84e2da3b3aadc503)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hook_policy.rs (target/debug/build/latchguard-mcp/6b7323fce48d382a/out/hook_policy-6b7323fce48d382a)
+
+running 10 tests
+test composed_command_is_denied ... ok
+test invalid_utf8_in_unused_metadata_is_unavailable ... ok
+test listed_command_is_permitted ... ok
+test missing_policy_is_unavailable ... ok
+test policy_is_read_from_the_installation_not_the_working_directory ... ok
+test policy_is_reread_for_each_request ... ok
+test tool_binding_is_enforced ... ok
+test unlisted_command_is_denied_with_scope ... ok
+test unreadable_policy_is_unavailable ... ok
+test bad_policies_are_unavailable ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.49s
+
+     Running tests/stdio_contract.rs (target/debug/build/latchguard-mcp/859f25c642bc1a8e/out/stdio_contract-859f25c642bc1a8e)
+
+running 4 tests
+Error: ConnectionClosed("initialize request")
+test malformed_frame_cannot_return_tool_success ... ok
+test policy_is_reloaded_for_every_call ... ok
+test stdio_authorization_contract ... ok
+test invalid_policy_makes_the_service_fail_closed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.29s
+
+   Doc-tests latchguard_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+

@@ -1,0 +1,136 @@
+$ cargo fmt --all -- --check
+EXIT 0 : cargo fmt --all -- --check
+$ cargo clippy --locked --workspace --all-targets -- -D warnings
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.07s
+EXIT 0 : cargo clippy --locked --workspace --all-targets -- -D warnings
+$ cargo test --locked --workspace
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.08s
+     Running unittests src/lib.rs (target/debug/build/latchguard-core/cf772a583c5124c0/out/latchguard_core-cf772a583c5124c0)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/policy.rs (target/debug/build/latchguard-core/a10e19007ca45e24/out/policy-a10e19007ca45e24)
+
+running 7 tests
+test empty_allow_list_denies_everything ... ok
+test denial_message_reports_the_configured_scope ... ok
+test only_policy_entries_are_permitted ... ok
+test policy_is_bounded ... ok
+test policy_validation_accepts_documented_shape ... ok
+test supported_forms_are_exact_literals ... ok
+test policy_validation_rejects_anything_unsupported ... ok
+
+test result: ok. 7 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/bin/latchguard-hook.rs (target/debug/build/latchguard-mcp/4e48f2a8a8a03178/out/latchguard_hook-4e48f2a8a8a03178)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/main.rs (target/debug/build/latchguard-mcp/84e2da3b3aadc503/out/latchguard_mcp-84e2da3b3aadc503)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/hook_policy.rs (target/debug/build/latchguard-mcp/6b7323fce48d382a/out/hook_policy-6b7323fce48d382a)
+
+running 10 tests
+test composed_command_is_denied ... ok
+test invalid_utf8_in_unused_metadata_is_unavailable ... ok
+test listed_command_is_permitted ... ok
+test missing_policy_is_unavailable ... ok
+test policy_is_read_from_the_installation_not_the_working_directory ... ok
+test policy_is_reread_for_each_request ... ok
+test tool_binding_is_enforced ... ok
+test unlisted_command_is_denied_with_scope ... ok
+test unreadable_policy_is_unavailable ... ok
+test bad_policies_are_unavailable ... ok
+
+test result: ok. 10 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.39s
+
+     Running tests/stdio_contract.rs (target/debug/build/latchguard-mcp/859f25c642bc1a8e/out/stdio_contract-859f25c642bc1a8e)
+
+running 4 tests
+Error: ConnectionClosed("initialize request")
+test malformed_frame_cannot_return_tool_success ... ok
+test policy_is_reloaded_for_every_call ... ok
+test stdio_authorization_contract ... ok
+test invalid_policy_makes_the_service_fail_closed ... ok
+
+test result: ok. 4 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.13s
+
+   Doc-tests latchguard_core
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT 0 : cargo test --locked --workspace
+$ cargo build --locked --workspace
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.03s
+EXIT 0 : cargo build --locked --workspace
+$ claude plugin validate .
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/.claude-plugin/plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/target/debug/latchguard-hook []
+
+Hosts not read for: hooks (2)
+Hosts not declared: list what these parts reach under "network.hosts" in plugin.json
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ The repository root was taken to be /workspace/chats/5834ffb5a1970c3c722f4dcf, the nearest parent folder with a .git folder or file. LICENSE was taken from it, because this plugin folder has none of its own. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed with warnings
+EXIT 0 : claude plugin validate .
+$ python3 tests/host_acceptance.py
+PASS policy
+PASS policy-allow-listed
+PASS policy-missing
+PASS policy-version
+PASS policy-unsupported-entry
+PASS policy-reload
+PASS remove
+PASS host-ask
+PASS missing
+PASS missing-hook
+PASS disconnect
+PASS crash
+PASS error
+PASS timeout
+PASS malformed
+PASS unexpected
+PASS empty
+PASS explicit-allow
+PASS extra-block
+EXIT 0 : python3 tests/host_acceptance.py
+$ python3 tests/timeout_cleanup.py
+PASS timeout cleanup
+EXIT 0 : python3 tests/timeout_cleanup.py

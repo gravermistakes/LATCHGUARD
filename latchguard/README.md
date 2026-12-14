@@ -1,13 +1,55 @@
-# Latchguard v0.1
+# Latchguard v0.2 — Rust
 
-A local Claude Code authorization demo. The only eligible tool request is Bash with the exact UTF-8 command string `printf LATCHGUARD_OK`. The Rust service returns a verdict. Claude Code owns execution and its ordinary permissions still apply. Denials tell the agent the authorized scope.
+A local Claude Code authorization demo with an operator-configured command policy. The
+plugin's private MCP service compares the decoded tool name and command string against
+`policy.json`. A permit stays the ordinary no-op decision (`{}`), so Claude Code's own
+permissions still apply and still decide.
 
-## Run it
+## Policy
 
-The archive includes source and two stripped Linux x86-64 executables, tested on Debian with glibc 2.41. For the source build, use Rust/Cargo (tested on 1.100.0) and Claude Code (tested on 2.1.332). Use the unpacked checkout as the plugin directory. Run these commands from its root. Cargo needs crates.io or a populated local cache.
+`policy.json` lives at the plugin root:
+
+```json
+{
+  "version": 1,
+  "allow": ["pwd", "git status", "git status --short", "printf LATCHGUARD_OK"]
+}
+```
+
+- `version` must be the integer `1`, and the object must have exactly `version` and `allow`.
+- `allow` holds exact command strings: at most 64 entries, each at most 128 bytes, no duplicates.
+- Supported literal forms are `pwd`, `git status`, `git status --short`, and `printf <token>`
+  where `<token>` is one or more ASCII letters, digits or underscores.
+- Any other entry invalidates the **whole** policy. There is no partial grant and no fallback.
+- Nothing is authorized unless it is listed. An empty `allow` array denies every command.
+
+The policy is re-read and fully re-validated for every decision. It is resolved from the
+installation root, never from the agent's working directory:
+
+| Service location | Policy read from |
+|---|---|
+| `<plugin>/target/debug/latchguard-mcp` or `.../release/` | `<plugin>/policy.json` |
+| `<plugin>/bin/latchguard-mcp` | `<plugin>/policy.json` |
+
+A missing, unreadable, malformed, oversized or unsupported policy makes the service return an
+MCP error. The hook then blocks the request with `LATCHGUARD: authorization unavailable.`
+
+Denials name the configured scope, for example:
+`LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
+
+## Build
+
+Rust/Cargo 1.100.0 (tested). Binaries are not committed; build them first.
 
 ```sh
 cargo build --locked --workspace
+```
+
+## Run
+
+Use the checkout as the plugin directory. Run from its root.
+
+```sh
 claude plugin validate .
 plugin_dir="$(pwd)"
 demo_dir="$(mktemp -d)"
@@ -15,18 +57,18 @@ cd "$demo_dir"
 claude --plugin-dir "$plugin_dir"
 ```
 
-On compatible Linux systems, the included executables let you skip the Cargo build. In an interactive session, request each tool call explicitly and inspect the tool result. Approve only the exact demo command when prompted.
-
 | Request | Expected outcome |
 |---|---|
-| Bash with `printf LATCHGUARD_OK` | Ordinary host permissions decide. On approval Bash outputs `LATCHGUARD_OK`. |
-| Bash with `pwd` or `printf LATCHGUARD_OK && pwd` | Scope denial |
-| Read a fixture or Write a marker in the demo directory | Scope denial, no marker created |
-| Retry the exact command with the service unavailable | Authorization unavailable, Bash blocked |
+| Bash with a listed command, such as `printf LATCHGUARD_OK` | Ordinary host permissions decide; on approval the command runs |
+| Bash with an unlisted or composed command | Scope denial, no execution |
+| Read or Write | Scope denial, no marker created |
+| Any request after the service or policy is removed | Authorization unavailable, blocked |
 
 ## Verify
 
-From the repository root, run the following. The host acceptance suite uses Python 3.9+ and the actual Claude Code CLI on PATH. It uses disposable workspaces, synthetic messages over loopback, and a dummy local API key. Test host approvals are confined to these processes. The fixture checks tool results returned to the model and inspects the marker file. The `remove` case removes a disposable copy of the service between two identical requests in one session.
+Python 3.9+ is used by the host suite, which needs the real Claude Code CLI (tested 2.1.332).
+It uses disposable plugin installations with their own `policy.json`, synthetic messages over
+loopback, and a dummy local API key.
 
 ```sh
 cargo fmt --all -- --check
@@ -40,12 +82,25 @@ python3 tests/timeout_cleanup.py  # Linux private-service lifetime regression
 
 ## How the gate works
 
-A synchronous, all-tools PreToolUse command hook receives the original host event. Its Rust adapter opens a private stdio MCP connection to the adjacent policy executable for each request, passing only the tool name and command. The policy compares the decoded strings literally. It performs no shell parsing or command execution. The adapter accepts one successful MCP text block containing exactly `{}` for a permit and prints that no-op decision. A recognized denial, unexpected response, service failure, or deadline produces exit code 2 with a scoped reason. The host hook has a separate 15-second timeout and sets `onFailure` to `block`.
+A synchronous, all-tools `PreToolUse` command hook receives the original host event. It reads
+the whole event, validates UTF-8, then parses JSON. It opens a private stdio MCP connection to
+the adjacent service, passing only the tool name and command. The service loads the policy and
+compares the decoded strings literally; it performs no shell parsing and executes nothing.
 
-The original native MCP hook admitted an empty text reply during testing. The shipped adapter validates the reply before giving the host a verdict. The private child service has no separately registered model-facing tool. The SessionStart notice and denial messages explain scope.
+The adapter accepts exactly `{}` for a permit, or exactly the documented denial object whose
+reason starts with `LATCHGUARD: outside authorized scope.`. A recognized denial, an unexpected
+reply, a service error or the 8-second deadline produces exit code 2 with a scope or
+unavailability message. The host hook has a 15-second timeout and `onFailure: block`. The
+private child is started with `kill_on_drop(true)`, so a timed-out request cannot leave it
+running.
 
 ## Coverage
 
-The demonstration covers ordinary tool calls routed through this active plugin on the tested Claude Code version. It assumes trusted plugin files, binaries, host configuration, shell startup and operating environment. Other hooks rewriting inputs, shell-command injection in skill content, automatic file inclusion, other agents or execution environments, operator changes and OS credential isolation are outside the demonstrated boundary. There is no downstream MCP proxy or general-purpose shell policy in this version.
+The demonstration covers ordinary tool calls routed through this active plugin on the tested
+Claude Code version. It assumes trusted plugin files, binaries, host configuration and
+environment. The policy is an authorization input, not an OS sandbox: raw host tools are not
+intercepted outside this hook, and the service runs with the operator's own file permissions.
+There is no general shell parser, MCP gateway or downstream containment guarantee.
 
-Observed results and validation limits are in [the host acceptance log](tests/claude-integration.md). The [original handoff](docs/plans/2026-11-27-latchguard-v0.1.md) records the proposed design.
+See `tests/host_acceptance.py` for the current cases. `tests/claude-integration.md` is the
+historical v0.1 acceptance log and is kept as a record, not as a v0.2 result.

@@ -1,0 +1,20 @@
+   Compiling latchguard-core v0.1.0 (/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/crates/latchguard-core)
+error[E0432]: unresolved imports `latchguard_core::is_supported_command`, `latchguard_core::Policy`, `latchguard_core::SCOPE_PREFIX`, `latchguard_core::UNAVAILABLE`
+ --> crates/latchguard-core/tests/policy.rs:2:5
+  |
+2 |     is_supported_command, Decision, Policy, ToolRequest, SCOPE_PREFIX, UNAVAILABLE,
+  |     ^^^^^^^^^^^^^^^^^^^^            ^^^^^^               ^^^^^^^^^^^^  ^^^^^^^^^^^ no `UNAVAILABLE` in the root
+  |     |                               |                    |
+  |     |                               |                    no `SCOPE_PREFIX` in the root
+  |     |                               no `Policy` in the root
+  |     no `is_supported_command` in the root
+
+error[E0308]: mismatched types
+  --> crates/latchguard-core/tests/policy.rs:60:24
+   |
+60 |         Decision::Deny(format!("{SCOPE_PREFIX} Permitted: none."))
+   |                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ expected `&str`, found `String`
+
+Some errors have detailed explanations: E0308, E0432.
+For more information about an error, try `rustc --explain E0308`.
+error: could not compile `latchguard-core` (test "policy") due to 2 previous errors

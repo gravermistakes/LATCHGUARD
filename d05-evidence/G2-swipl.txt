@@ -1,0 +1,146 @@
+$ python3 tests/policy_acceptance.py
+PASS listed-command-permitted
+PASS unlisted-command-denied
+PASS composed-denied-printf LATCHGUARD_OK && pwd
+PASS composed-denied-pwd; id
+PASS composed-denied-printf $(id)
+PASS composed-denied-printf LATCHGUARD_OK > out
+PASS composed-denied-sh -c pwd
+PASS tool-binding-Read
+PASS tool-binding-Write
+PASS tool-binding-bash
+PASS bad-policy-''
+PASS bad-policy-'{'
+PASS bad-policy-'[]'
+PASS bad-policy-'{"version":2,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":"pw'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS bad-policy-'{"version":1,"allow":["p'
+PASS missing-policy
+PASS unreadable-policy
+PASS reread-first-permit
+PASS reread-second-deny
+PASS cwd-decoy-ignored
+PASS install-policy-used
+PASS invalid-utf8-metadata-unavailable
+EXIT 0 : python3 tests/policy_acceptance.py
+$ python3 tests/timeout_cleanup.py
+PASS timeout cleanup
+EXIT 0 : python3 tests/timeout_cleanup.py
+$ python3 ../latchguard/tests/timeout_cleanup.py
+PASS timeout cleanup
+EXIT 0 : python3 ../latchguard/tests/timeout_cleanup.py
+$ python3 tests/compare.py ../latchguard
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "swipl": "SWI-Prolog version 9.2.9 for x86_64-linux",
+  "policy": {
+    "version": 1,
+    "allow": [
+      "pwd",
+      "git status",
+      "git status --short",
+      "printf LATCHGUARD_OK"
+    ]
+  },
+  "hook_cases": {
+    "rust-rust": 49,
+    "rust-swipl": 49,
+    "swipl-rust": 49,
+    "swipl-swipl": 49
+  },
+  "fresh_hook": {
+    "rust": {
+      "n": 30,
+      "median_ms": 4.4972,
+      "p95_ms": 5.1357
+    },
+    "swipl": {
+      "n": 30,
+      "median_ms": 115.6714,
+      "p95_ms": 146.3048
+    }
+  },
+  "persistent_rpc": {
+    "rust": {
+      "n": 200,
+      "median_ms": 0.3958,
+      "p95_ms": 0.4419
+    },
+    "swipl": {
+      "n": 200,
+      "median_ms": 0.2862,
+      "p95_ms": 0.4096
+    }
+  },
+  "policy_faults": {
+    "rust-rust": "blocked",
+    "rust-swipl": "blocked",
+    "swipl-rust": "blocked",
+    "swipl-swipl": "blocked"
+  }
+}
+EXIT 0 : python3 tests/compare.py ../latchguard
+$ claude plugin validate .
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/.claude-plugin/plugin.json
+
+⚠ Found 1 warning:
+
+  ❯ author: No author information provided. Consider adding author details for plugin attribution
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/bin/latchguard-hook []
+  ❯ bin: latchguard-hook
+  ❯ bin: latchguard-mcp
+
+Hosts not read for: hooks (2), bin (2)
+Hosts not declared: list what these parts reach under "network.hosts" in plugin.json
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+⚠ Found 1 plugin directory warning:
+
+  ❯ .claude-plugin/plugin.json icon: No icon (ICON_MISSING). No icon found in the plugin. The validator looked for `icon` in plugin.json and for a file at .claude-plugin/icon.png or .svg, assets/icon.png or .svg, or a similar path.
+    Fix: Add a square PNG to the plugin folder at .claude-plugin/icon.png, or set `icon` in plugin.json to the path of a square PNG or JPEG in the plugin: 512 to 2048 px on each side, under 2 MB. SVG and WebP are not accepted. That file may become the listing icon only once: the first time the plugin is saved or submitted in the developer portal. Adding or changing it later does not change the icon.
+
+About these checks:
+
+  ❯ The repository root was taken to be /workspace/chats/5834ffb5a1970c3c722f4dcf, the nearest parent folder with a .git folder or file. LICENSE was taken from it, because this plugin folder has none of its own. For a plugin submitted from a git repository, the repository root is the top folder of that repository, with only what is committed there, so check that the folder named above is that top folder.
+
+These plugin directory checks do not change the result below.
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed with warnings
+EXIT 0 : claude plugin validate .
+$ python3 tests/host_acceptance.py
+PASS policy
+PASS policy-allow-listed
+PASS policy-missing
+PASS policy-version
+PASS policy-unsupported-entry
+PASS policy-reload
+PASS remove
+PASS host-ask
+PASS missing
+PASS missing-hook
+PASS disconnect
+PASS crash
+PASS error
+PASS timeout
+PASS malformed
+PASS unexpected
+PASS empty
+PASS explicit-allow
+PASS extra-block
+EXIT 0 : python3 tests/host_acceptance.py

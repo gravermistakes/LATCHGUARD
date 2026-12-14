@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 150, in <module>
+    main()
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 77, in main
+    check("listed-command-permitted", (code, out, err) == (0, "{}\n", ""), (code, out, err))
+  File "/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/tests/policy_acceptance.py", line 58, in check
+    raise AssertionError(f"{name}: {detail}")
+AssertionError: listed-command-permitted: (2, '', "LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.\n")

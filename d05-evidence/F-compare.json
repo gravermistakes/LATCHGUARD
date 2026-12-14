@@ -1,0 +1,49 @@
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "swipl": "SWI-Prolog version 9.2.9 for x86_64-linux",
+  "policy": {
+    "version": 1,
+    "allow": [
+      "pwd",
+      "git status",
+      "git status --short",
+      "printf LATCHGUARD_OK"
+    ]
+  },
+  "hook_cases": {
+    "rust-rust": 49,
+    "rust-swipl": 49,
+    "swipl-rust": 49,
+    "swipl-swipl": 49
+  },
+  "fresh_hook": {
+    "rust": {
+      "n": 30,
+      "median_ms": 3.0665,
+      "p95_ms": 3.9619
+    },
+    "swipl": {
+      "n": 30,
+      "median_ms": 91.7146,
+      "p95_ms": 114.2375
+    }
+  },
+  "persistent_rpc": {
+    "rust": {
+      "n": 200,
+      "median_ms": 0.3228,
+      "p95_ms": 0.3589
+    },
+    "swipl": {
+      "n": 200,
+      "median_ms": 0.2123,
+      "p95_ms": 0.2906
+    }
+  },
+  "policy_faults": {
+    "rust-rust": "blocked",
+    "rust-swipl": "blocked",
+    "swipl-rust": "blocked",
+    "swipl-swipl": "blocked"
+  }
+}

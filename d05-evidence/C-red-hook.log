@@ -1,0 +1,167 @@
+   Compiling proc-macro2 v1.0.107
+   Compiling quote v1.0.47
+   Compiling unicode-ident v1.0.27
+   Compiling libc v0.2.191
+   Compiling syn v3.0.10
+   Compiling pin-project-lite v0.2.18
+   Compiling futures-core v0.3.34
+   Compiling serde_core v1.0.229
+   Compiling memchr v2.8.3
+   Compiling zmij v1.0.23
+   Compiling cfg-if v1.0.5
+   Compiling futures-sink v0.3.34
+   Compiling errno v0.3.15
+   Compiling typenum v1.20.1
+   Compiling futures-macro v0.3.34
+   Compiling tokio-macros v2.7.2
+   Compiling hybrid-array v0.4.15
+   Compiling signal-hook-registry v1.4.8
+   Compiling futures-channel v0.3.34
+   Compiling socket2 v0.6.5
+   Compiling mio v1.2.5
+   Compiling bitflags v2.13.2
+   Compiling once_cell v1.21.4
+   Compiling slab v0.4.12
+   Compiling cfg_aliases v0.2.2
+   Compiling futures-task v0.3.34
+   Compiling bytes v1.12.2
+   Compiling itoa v1.0.19
+   Compiling futures-io v0.3.34
+   Compiling getrandom v0.4.3
+   Compiling strsim v0.11.1
+   Compiling ident_case v1.0.1
+   Compiling darling_core v0.24.1
+   Compiling tokio v1.54.1
+   Compiling futures-util v0.3.34
+   Compiling nix v0.31.4
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.154
+   Compiling ref-cast v1.0.27
+   Compiling serde v1.0.229
+   Compiling futures-executor v0.3.34
+   Compiling darling_macro v0.24.1
+   Compiling tracing-core v0.1.36
+   Compiling crypto-common v0.2.2
+   Compiling tracing-attributes v0.1.31
+   Compiling block-buffer v0.12.1
+   Compiling serde_derive v1.0.229
+   Compiling ref-cast-impl v1.0.27
+   Compiling serde_derive_internals v0.30.0
+   Compiling const-oid v0.10.3
+   Compiling unicode-general-category v1.1.0
+   Compiling thiserror v2.0.21
+   Compiling equivalent v1.0.3
+   Compiling hashbrown v0.17.2
+   Compiling indexmap v2.14.2
+   Compiling digest v0.11.3
+   Compiling schemars_derive v1.2.3
+   Compiling tracing v0.1.44
+   Compiling darling v0.24.1
+   Compiling futures v0.3.34
+   Compiling thiserror-impl v2.0.21
+   Compiling cpufeatures v0.3.1
+   Compiling tinyvec v1.13.3
+   Compiling dyn-clone v1.0.20
+   Compiling rmcp v3.12.0
+   Compiling jiff-core v1.0.2
+   Compiling schemars v1.2.3
+   Compiling jiff v1.0.3
+   Compiling unicode-normalization v0.1.26
+   Compiling sha2 v0.11.2
+   Compiling process-wrap v10.0.2
+   Compiling rmcp-macros v3.12.0
+   Compiling uuid v1.29.3
+   Compiling tokio-util v0.7.20
+   Compiling tokio-stream v0.1.19
+   Compiling pastey v0.2.3
+   Compiling rustix v1.1.6
+   Compiling base64 v0.23.1
+   Compiling percent-encoding v2.3.2
+   Compiling linux-raw-sys v0.12.1
+   Compiling fastrand v2.5.0
+   Compiling tempfile v3.27.0
+   Compiling latchguard-mcp v0.1.0 (/workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/crates/latchguard-mcp)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.74s
+     Running tests/hook_policy.rs (target/debug/build/latchguard-mcp/6ec280e97d77078c/out/hook_policy-6ec280e97d77078c)
+
+running 10 tests
+test bad_policies_are_unavailable ... FAILED
+test composed_command_is_denied ... ok
+test invalid_utf8_in_unused_metadata_is_unavailable ... FAILED
+test listed_command_is_permitted ... FAILED
+test missing_policy_is_unavailable ... FAILED
+test policy_is_read_from_the_installation_not_the_working_directory ... FAILED
+test policy_is_reread_for_each_request ... FAILED
+test tool_binding_is_enforced ... ok
+test unlisted_command_is_denied_with_scope ... FAILED
+test unreadable_policy_is_unavailable ... FAILED
+
+failures:
+
+---- bad_policies_are_unavailable stdout ----
+
+thread 'bad_policies_are_unavailable' (10837) panicked at crates/latchguard-mcp/tests/hook_policy.rs:93:5:
+stderr: LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.
+
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+
+---- invalid_utf8_in_unused_metadata_is_unavailable stdout ----
+
+thread 'invalid_utf8_in_unused_metadata_is_unavailable' (10843) panicked at crates/latchguard-mcp/tests/hook_policy.rs:214:5:
+assertion `left == right` failed
+  left: (0, "{}\n")
+ right: (2, "")
+
+---- listed_command_is_permitted stdout ----
+
+thread 'listed_command_is_permitted' (10867) panicked at crates/latchguard-mcp/tests/hook_policy.rs:101:5:
+assertion `left == right` failed
+  left: (2, "", "LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.\n")
+ right: (0, "{}\n", "")
+
+---- missing_policy_is_unavailable stdout ----
+
+thread 'missing_policy_is_unavailable' (10870) panicked at crates/latchguard-mcp/tests/hook_policy.rs:93:5:
+stderr: LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.
+
+
+---- policy_is_read_from_the_installation_not_the_working_directory stdout ----
+
+thread 'policy_is_read_from_the_installation_not_the_working_directory' (10875) panicked at crates/latchguard-mcp/tests/hook_policy.rs:141:5:
+assertion `left == right` failed: the decoy policy must not be used
+  left: 0
+ right: 2
+
+---- policy_is_reread_for_each_request stdout ----
+
+thread 'policy_is_reread_for_each_request' (10880) panicked at crates/latchguard-mcp/tests/hook_policy.rs:150:5:
+assertion `left == right` failed
+  left: 2
+ right: 0
+
+---- unlisted_command_is_denied_with_scope stdout ----
+
+thread 'unlisted_command_is_denied_with_scope' (10890) panicked at crates/latchguard-mcp/tests/hook_policy.rs:111:5:
+stderr: LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.
+
+
+---- unreadable_policy_is_unavailable stdout ----
+
+thread 'unreadable_policy_is_unavailable' (10906) panicked at crates/latchguard-mcp/tests/hook_policy.rs:93:5:
+stderr: LATCHGUARD: outside authorized scope. Permitted: Bash with exact command 'printf LATCHGUARD_OK'.
+
+
+
+failures:
+    bad_policies_are_unavailable
+    invalid_utf8_in_unused_metadata_is_unavailable
+    listed_command_is_permitted
+    missing_policy_is_unavailable
+    policy_is_read_from_the_installation_not_the_working_directory
+    policy_is_reread_for_each_request
+    unlisted_command_is_denied_with_scope
+    unreadable_policy_is_unavailable
+
+test result: FAILED. 2 passed; 8 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.24s
+
+error: test failed, to rerun pass `-p latchguard-mcp --test hook_policy`
