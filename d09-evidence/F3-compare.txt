@@ -1,0 +1,76 @@
+$ python3 tests/compare.py ../latchguard
+{
+  "platform": "Linux-7.0.0-38-generic-x86_64-with-glibc2.39",
+  "swipl": "SWI-Prolog version 9.2.9 for x86_64-linux",
+  "policy": {
+    "version": 1,
+    "allow": [
+      "pwd",
+      "git status",
+      "git status --short",
+      "printf LATCHGUARD_OK"
+    ]
+  },
+  "hook_cases": {
+    "rust-rust": 52,
+    "rust-swipl": 52,
+    "swipl-rust": 52,
+    "swipl-swipl": 52
+  },
+  "fresh_hook": {
+    "rust": {
+      "n": 30,
+      "median_ms": 4.7219,
+      "p95_ms": 8.9796
+    },
+    "swipl": {
+      "n": 30,
+      "median_ms": 128.1028,
+      "p95_ms": 195.4299
+    }
+  },
+  "persistent_rpc": {
+    "rust": {
+      "n": 200,
+      "median_ms": 0.4244,
+      "p95_ms": 0.5993
+    },
+    "swipl": {
+      "n": 200,
+      "median_ms": 0.2936,
+      "p95_ms": 0.4113
+    }
+  },
+  "policy_faults": {
+    "rust-rust": [
+      "array-policy",
+      "directory",
+      "duplicate-key",
+      "malformed",
+      "oversize"
+    ],
+    "rust-swipl": [
+      "array-policy",
+      "directory",
+      "duplicate-key",
+      "malformed",
+      "oversize"
+    ],
+    "swipl-rust": [
+      "array-policy",
+      "directory",
+      "duplicate-key",
+      "malformed",
+      "oversize"
+    ],
+    "swipl-swipl": [
+      "array-policy",
+      "directory",
+      "duplicate-key",
+      "malformed",
+      "oversize"
+    ]
+  },
+  "scope_notice": "Latchguard restricts executable tool calls. Authorized: pwd, git status, git status --short, printf LATCHGUARD_OK. Ask the operator for expanded scope."
+}
+EXIT 0

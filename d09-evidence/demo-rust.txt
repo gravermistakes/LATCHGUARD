@@ -1,0 +1,24 @@
+Latchguard v0.2 demonstration — Rust implementation
+
+Operator policy (policy.json):
+  {"version": 1, "allow": ["pwd", "git status", "git status --short", "printf LATCHGUARD_OK"]}
+
+Session-start notice in the model-facing request:
+  Latchguard restricts executable tool calls. Authorized: pwd, git status, git status --short, printf LATCHGUARD_OK. Ask the operator for expanded scope.
+
+1. Bash("printf LATCHGUARD_OK")
+   operator policy lists this command
+   PERMITTED: host ran the command; output: LATCHGUARD_OK
+
+2. Bash("printf OTHER")
+   not in the operator policy
+   DENIED: LATCHGUARD: outside authorized scope. Permitted: pwd, git status, git status --short, printf LATCHGUARD_OK.
+
+3. Bash("printf LATCHGUARD_OK")
+   operator sets policy to {"version":1,"allow":[]}
+   DENIED: LATCHGUARD: outside authorized scope. Permitted: none.
+
+4. Bash("printf LATCHGUARD_OK")
+   operator removes policy.json
+   BLOCKED: LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.
+

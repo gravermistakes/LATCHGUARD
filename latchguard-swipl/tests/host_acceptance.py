@@ -48,6 +48,7 @@ class Messages(BaseHTTPRequestHandler):
                 observed.extend(b for b in blocks if b.get("type") == "tool_result"
                                 and b.get("tool_use_id", "").startswith("toolu_fixture_"))
         self.server.observed = observed
+        self.server.requests.append(request)
         index = len(observed)
         plan = self.server.plan
         if self.server.remove_after_first and index == 1:
@@ -113,6 +114,10 @@ def exercise(name, directory):
         policy = {"version": 1, "allow": [EXACT, "pwd; id"]}
         plan = [DEFAULT]
         expected = [UNAVAILABLE]
+    elif name == "session-notice":
+        policy = EXAMPLE_POLICY
+        plan = [DEFAULT]
+        expected = ["LATCHGUARD_OK"]
     elif name == "policy-reload":
         policy = EXAMPLE_POLICY
         reload_policy = json.dumps({"version": 1, "allow": []})
@@ -136,7 +141,7 @@ def exercise(name, directory):
     if policy is not None:
         (plugin / "policy.json").write_text(json.dumps(policy))
     server = ThreadingHTTPServer(("127.0.0.1", 0), Messages)
-    server.plan, server.observed = plan, []
+    server.plan, server.observed, server.requests = plan, [], []
     server.service, server.remove_after_first = service, name == "remove"
     server.plugin, server.reload_policy = plugin, reload_policy
     thread = threading.Thread(target=server.serve_forever, daemon=True)
@@ -174,6 +179,12 @@ def exercise(name, directory):
             if want == SCOPE:
                 assert "Permitted:" in actual, actual
     assert not (work / "forbidden").exists(), name
+    if name == "session-notice":
+        text = json.dumps(server.requests)
+        assert "Latchguard restricts executable tool calls." in text, "notice missing"
+        assert ("Latchguard restricts executable tool calls. Authorized: "
+                + ", ".join(EXAMPLE_POLICY["allow"]) + ".") in text, \
+            "notice does not list the policy commands"
     return name
 
 
@@ -183,7 +194,7 @@ def run(name):
 
 
 if __name__ == "__main__":
-    cases = ["policy", "policy-allow-listed", "policy-missing", "policy-version",
+    cases = ["policy", "session-notice", "policy-allow-listed", "policy-missing", "policy-version",
              "policy-unsupported-entry", "policy-reload", "remove", "host-ask", "missing",
              "missing-hook", "disconnect", "crash", "error", "timeout", "malformed",
              "unexpected", "empty", "explicit-allow", "extra-block"]

@@ -72,6 +72,7 @@ python3 ../latchguard/tests/timeout_cleanup.py
 # Requires Claude Code 2.1.332 on PATH.
 python3 tests/host_acceptance.py
 python3 ../latchguard/tests/host_acceptance.py
+python3 tests/demonstration.py     # one-session transcript; see ../DEMONSTRATION.md
 ```
 
 `compare.py` needs the Rust tree at the path given as `argv[1]`, built first with

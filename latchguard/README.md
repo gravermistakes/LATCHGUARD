@@ -89,6 +89,7 @@ cargo test --locked --workspace
 cargo build --locked --workspace
 claude plugin validate .
 python3 tests/host_acceptance.py
+python3 tests/demonstration.py    # one-session transcript; see ../DEMONSTRATION.md
 python3 tests/timeout_cleanup.py  # Linux private-service lifetime regression
 ```
 
