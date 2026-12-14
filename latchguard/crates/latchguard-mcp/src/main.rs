@@ -28,23 +28,21 @@ fn install_root(executable: &Path) -> PathBuf {
     let Some(directory) = executable.parent() else {
         return PathBuf::from(".");
     };
-    let profile = matches!(
-        directory.file_name().and_then(|name| name.to_str()),
-        Some("debug") | Some("release")
-    );
+    let name = directory.file_name().and_then(|name| name.to_str());
     let target = directory
         .parent()
         .and_then(Path::file_name)
         .and_then(|name| name.to_str())
         == Some("target");
-    if profile && target {
-        match directory.parent().and_then(Path::parent) {
-            Some(root) => root.to_path_buf(),
-            None => directory.to_path_buf(),
-        }
-    } else {
-        directory.to_path_buf()
-    }
+    let root = match name {
+        // <binary> or <root>/bin/<binary>: the plugin root is the parent.
+        Some("bin") => directory.parent(),
+        // Cargo layout: <root>/target/debug/<binary> or .../release/.
+        Some("debug") | Some("release") if target => directory.parent().and_then(Path::parent),
+        _ => None,
+    };
+    root.map(Path::to_path_buf)
+        .unwrap_or_else(|| directory.to_path_buf())
 }
 
 /// Reads and fully validates `<install root>/policy.json` for one decision.

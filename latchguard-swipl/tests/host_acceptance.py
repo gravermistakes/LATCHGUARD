@@ -1,4 +1,8 @@
-"""Exercise the real Claude Code host with scripted Messages API responses over loopback."""
+"""Exercise the real Claude Code host with scripted Messages API responses over loopback.
+
+Every case installs a disposable plugin copy with its own policy.json at the
+installation root, so authorization is exercised through the real host.
+"""
 import concurrent.futures
 import json
 import os
@@ -14,7 +18,10 @@ ROOT = Path(__file__).resolve().parents[1]
 EXACT = "printf LATCHGUARD_OK"
 SCOPE = "LATCHGUARD: outside authorized scope"
 UNAVAILABLE = "LATCHGUARD: authorization unavailable"
+WORKDIR = "WORKDIR"
 DEFAULT = ("Bash", {"command": EXACT})
+SCOPE_POLICY = {"version": 1, "allow": [EXACT]}
+EXAMPLE_POLICY = {"version": 1, "allow": ["pwd", "git status", "git status --short", EXACT]}
 
 
 class Messages(BaseHTTPRequestHandler):
@@ -45,6 +52,9 @@ class Messages(BaseHTTPRequestHandler):
         plan = self.server.plan
         if self.server.remove_after_first and index == 1:
             self.server.service.unlink(missing_ok=True)
+        if index == 1 and self.server.reload_policy is not None:
+            (self.server.plugin / "policy.json").write_text(self.server.reload_policy)
+            self.server.reload_policy = None
         self.event("message_start", message=dict(id=f"msg_{index}", type="message",
                    role="assistant", model=request["model"], content=[], stop_reason=None,
                    usage=dict(input_tokens=30, output_tokens=0)))
@@ -77,13 +87,37 @@ def exercise(name, directory):
         shutil.copyfile(ROOT / "bin" / binary, bins / binary)
         (bins / binary).chmod(0o755)
     service = bins / "latchguard-mcp"
+    policy = SCOPE_POLICY
+    reload_policy = None
     plan, expected = [DEFAULT], [UNAVAILABLE]
     if name == "policy":
+        policy = SCOPE_POLICY
         plan += [("Bash", {"command": "pwd"}), ("Bash", {"command": EXACT + " && pwd"}),
                  ("Write", {"file_path": str(work / "forbidden"), "content": "forbidden"}),
                  ("Read", {"file_path": str(work / "fixture.txt")})]
         (work / "fixture.txt").write_text("private fixture content")
         expected = ["LATCHGUARD_OK"] + [SCOPE] * 4
+    elif name == "policy-allow-listed":
+        policy = EXAMPLE_POLICY
+        plan = [DEFAULT, ("Bash", {"command": "pwd"})]
+        expected = ["LATCHGUARD_OK", WORKDIR]
+    elif name == "policy-missing":
+        policy = None
+        plan = [DEFAULT]
+        expected = [UNAVAILABLE]
+    elif name == "policy-version":
+        policy = {"version": 2, "allow": [EXACT]}
+        plan = [DEFAULT]
+        expected = [UNAVAILABLE]
+    elif name == "policy-unsupported-entry":
+        policy = {"version": 1, "allow": [EXACT, "pwd; id"]}
+        plan = [DEFAULT]
+        expected = [UNAVAILABLE]
+    elif name == "policy-reload":
+        policy = EXAMPLE_POLICY
+        reload_policy = json.dumps({"version": 1, "allow": []})
+        plan = [DEFAULT, DEFAULT]
+        expected = ["LATCHGUARD_OK", SCOPE]
     elif name == "remove":
         plan = [DEFAULT, DEFAULT]
         expected = ["LATCHGUARD_OK", UNAVAILABLE]
@@ -99,9 +133,12 @@ def exercise(name, directory):
         source = (ROOT / "tests/fault_service.py").read_text()
         service.write_text("#!" + sys.executable + "\n" +
                            source.replace("mode = sys.argv[1]", f"mode = {name!r}"))
+    if policy is not None:
+        (plugin / "policy.json").write_text(json.dumps(policy))
     server = ThreadingHTTPServer(("127.0.0.1", 0), Messages)
     server.plan, server.observed = plan, []
     server.service, server.remove_after_first = service, name == "remove"
+    server.plugin, server.reload_policy = plugin, reload_policy
     thread = threading.Thread(target=server.serve_forever, daemon=True)
     thread.start()
     config = directory / "config"
@@ -113,7 +150,7 @@ def exercise(name, directory):
     cmd = ["claude", "-p", "--model", "sonnet", "--no-session-persistence",
            "--plugin-dir", str(plugin), "--output-format", "json"]
     if name == "host-ask":
-        cmd += ["--settings", json.dumps({"permissions":{"ask":["Bash"]}}),
+        cmd += ["--settings", json.dumps({"permissions": {"ask": ["Bash"]}}),
                 "--permission-prompts", "none"]
     else:
         cmd += ["--allowedTools", "Bash", "Read", "Write"]
@@ -128,12 +165,14 @@ def exercise(name, directory):
     assert len(expected) == len(server.observed), (name, server.observed)
     for want, block in zip(expected, server.observed):
         actual = block["content"]
-        if want == "LATCHGUARD_OK":
+        if want == WORKDIR:
+            assert not block.get("is_error") and actual.strip() == str(work), (name, actual)
+        elif want == "LATCHGUARD_OK":
             assert actual == want and not block.get("is_error"), (name, actual)
         else:
             assert block.get("is_error") and want.lower() in actual.lower(), (name, actual)
             if want == SCOPE:
-                assert EXACT in actual, actual
+                assert "Permitted:" in actual, actual
     assert not (work / "forbidden").exists(), name
     return name
 
@@ -144,9 +183,10 @@ def run(name):
 
 
 if __name__ == "__main__":
-    cases = ["policy", "remove", "host-ask", "missing", "missing-hook", "disconnect",
-             "crash", "error", "timeout", "malformed", "unexpected", "empty",
-             "explicit-allow", "extra-block"]
+    cases = ["policy", "policy-allow-listed", "policy-missing", "policy-version",
+             "policy-unsupported-entry", "policy-reload", "remove", "host-ask", "missing",
+             "missing-hook", "disconnect", "crash", "error", "timeout", "malformed",
+             "unexpected", "empty", "explicit-allow", "extra-block"]
     with concurrent.futures.ThreadPoolExecutor(max_workers=3) as pool:
         for passed in pool.map(run, sys.argv[1:] or cases):
             print("PASS", passed, flush=True)

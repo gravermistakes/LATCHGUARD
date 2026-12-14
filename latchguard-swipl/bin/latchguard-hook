@@ -1,2 +1,7 @@
 #!/bin/sh
-exec swipl -q -f none -s "$(dirname "$0")/../prolog/hook.pl" --
+# The prolog directory sits at the plugin root, next to bin/ or one level above
+# target/debug/ when the comparison harness places this launcher there.
+dir=$(dirname "$0")
+prolog="$dir/../prolog"
+[ -d "$prolog" ] || prolog="$dir/../../prolog"
+exec swipl -q -f none -s "$prolog/hook.pl" --
