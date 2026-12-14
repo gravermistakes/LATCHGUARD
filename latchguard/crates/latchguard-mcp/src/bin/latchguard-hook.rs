@@ -26,12 +26,16 @@ enum Verdict {
 ///
 /// `serde_json` skips unknown fields without validating their string content, so the
 /// decode happens before parsing to reject any malformed byte anywhere in the event.
+/// One byte over the limit rejects the whole event: a truncated prefix is never parsed.
 fn read_event() -> Result<Event, Box<dyn Error>> {
     let mut raw = Vec::new();
     io::stdin()
         .lock()
-        .take(MAX_EVENT_BYTES)
+        .take(MAX_EVENT_BYTES + 1)
         .read_to_end(&mut raw)?;
+    if raw.len() as u64 > MAX_EVENT_BYTES {
+        return Err("event exceeds the size limit".into());
+    }
     let text = std::str::from_utf8(&raw)?;
     Ok(serde_json::from_str(text)?)
 }

@@ -4,7 +4,8 @@
 //! `{"version": 1, "allow": ["<exact command>", ...]}`. Every decision re-reads and
 //! re-validates the whole policy. An entry that is not one of the supported literal
 //! command forms makes the whole policy invalid, so no partial grant can occur.
-use serde_json::Value;
+//! A repeated key is rejected: an ambiguous document never authorizes.
+use serde::Deserialize;
 use std::fmt;
 
 /// Fixed prefix of every scope denial. The host adapter checks it before reporting a denial.
@@ -53,6 +54,15 @@ impl fmt::Display for PolicyError {
     }
 }
 
+/// Strict wire shape. `serde` reports a repeated or unknown key as a data error,
+/// so a document with two `allow` keys never reaches the entry checks.
+#[derive(Deserialize)]
+#[serde(deny_unknown_fields)]
+struct RawPolicy {
+    version: u64,
+    allow: Vec<String>,
+}
+
 #[derive(Debug, Clone)]
 pub struct Policy {
     allow: Vec<String>,
@@ -61,36 +71,30 @@ pub struct Policy {
 impl Policy {
     /// Parses and fully validates a policy document.
     pub fn parse(text: &str) -> Result<Policy, PolicyError> {
-        let value: Value = serde_json::from_str(text).map_err(|_| PolicyError::Malformed)?;
-        let object = value.as_object().ok_or(PolicyError::Malformed)?;
-        // Exactly two keys: a missing key and an unknown key are both unsupported.
-        if object.len() != 2 {
+        // Duplicate keys, unknown keys, missing keys and wrong value types are all
+        // data errors; only broken JSON is malformed. Both outcomes deny.
+        let raw: RawPolicy = serde_json::from_str(text).map_err(|error| {
+            if error.classify() == serde_json::error::Category::Data {
+                PolicyError::Unsupported
+            } else {
+                PolicyError::Malformed
+            }
+        })?;
+        if raw.version != POLICY_VERSION {
             return Err(PolicyError::Unsupported);
         }
-        let version = object
-            .get("version")
-            .and_then(Value::as_u64)
-            .ok_or(PolicyError::Unsupported)?;
-        if version != POLICY_VERSION {
-            return Err(PolicyError::Unsupported);
-        }
-        let entries = object
-            .get("allow")
-            .and_then(Value::as_array)
-            .ok_or(PolicyError::Unsupported)?;
-        if entries.len() > MAX_ENTRIES {
+        if raw.allow.len() > MAX_ENTRIES {
             return Err(PolicyError::Bounded);
         }
-        let mut allow: Vec<String> = Vec::with_capacity(entries.len());
-        for entry in entries {
-            let command = entry.as_str().ok_or(PolicyError::Unsupported)?;
+        let mut allow: Vec<String> = Vec::with_capacity(raw.allow.len());
+        for command in raw.allow {
             if command.len() > MAX_ENTRY_LEN {
                 return Err(PolicyError::Bounded);
             }
-            if !is_supported_command(command) || allow.iter().any(|seen| seen == command) {
+            if !is_supported_command(&command) || allow.iter().any(|seen| seen == &command) {
                 return Err(PolicyError::Unsupported);
             }
-            allow.push(command.to_owned());
+            allow.push(command);
         }
         Ok(Policy { allow })
     }

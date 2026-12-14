@@ -5,6 +5,7 @@ use rmcp::{
 };
 use serde::Deserialize;
 use serde_json::{json, Value};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 
 /// Upper bound on the policy file that is read for one decision.
@@ -50,11 +51,20 @@ fn load_policy() -> Result<Policy, ErrorData> {
     let unavailable = || ErrorData::internal_error(UNAVAILABLE.to_owned(), None);
     let executable = std::env::current_exe().map_err(|_| unavailable())?;
     let path = install_root(&executable).join("policy.json");
+    // Only a regular file is a policy. Directories, FIFOs and devices are rejected
+    // before they are opened, so a special file can never block or stream forever.
     let metadata = std::fs::metadata(&path).map_err(|_| unavailable())?;
-    if !metadata.is_file() || metadata.len() > MAX_POLICY_BYTES {
+    if !metadata.is_file() {
         return Err(unavailable());
     }
-    let bytes = std::fs::read(&path).map_err(|_| unavailable())?;
+    // The limit applies while reading. A file that grows after the metadata check
+    // still cannot make the service allocate more than one byte past the limit.
+    let mut bytes = Vec::new();
+    std::fs::File::open(&path)
+        .map_err(|_| unavailable())?
+        .take(MAX_POLICY_BYTES + 1)
+        .read_to_end(&mut bytes)
+        .map_err(|_| unavailable())?;
     if bytes.len() as u64 > MAX_POLICY_BYTES {
         return Err(unavailable());
     }
