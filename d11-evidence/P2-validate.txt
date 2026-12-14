@@ -1,0 +1,50 @@
+$ claude --version
+2.1.332 (Claude Code)
+
+$ claude plugin validate . (latchguard)
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/target/debug/latchguard-hook []
+
+Hosts not read for: hooks (2)
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed
+
+$ claude plugin validate . (latchguard-swipl)
+Validating plugin manifest: /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/.claude-plugin/plugin.json
+
+Provides:
+
+  ❯ hooks: SessionStart command /bin/sh ["${CLAUDE_PLUGIN_ROOT}/hooks/scope-notice.sh"]
+  ❯ hooks: PreToolUse * command ${CLAUDE_PLUGIN_ROOT}/bin/latchguard-hook []
+  ❯ bin: latchguard-hook
+  ❯ bin: latchguard-mcp
+
+Hosts not read for: hooks (2), bin (2)
+
+Plugin directory checks for /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl. The plugin directory is the catalog that plugins are submitted to; this is a subset of what it runs.
+
+✔ These checks found nothing to report
+
+The directory also runs a safety scan and a policy review that this command does not.
+
+ℹ Advice (does not change the verdict):
+
+  ❯ /workspace/chats/5834ffb5a1970c3c722f4dcf/latchguard-swipl/README.md: This README has no line that installs "latchguard" from a marketplace. Add the install line, which works in one step on Claude Code 2.1.275 or later. Validate the folder that holds its marketplace.json to have <owner>/<repo> filled in, and the name its marketplace lists it under.
+      /plugin install latchguard --marketplace <owner>/<repo>
+
+✔ Validation passed

@@ -1,0 +1,196 @@
+$ git rev-parse HEAD
+7fffda1ff1821dbed9c88d8e466f9449f51bf827
+
+$ repository archive (git archive --format=tar HEAD)
+bytes: 4669440
+entries (files and directories): 150
+
+$ source distribution
+-rw-r--r-- 1 fb5834ffb5a1970c3c722f4dcf freebuff 355695 Dec 14 09:08 dist/latchguard-0.2.0.tar.gz
+355695	dist/latchguard-0.2.0.tar.gz
+entries (files and directories, plus the root entry): 149
+files: 120
+
+$ distribution contents
+latchguard-0.2.0/
+latchguard-0.2.0/.gitignore
+latchguard-0.2.0/COMPATIBILITY.md
+latchguard-0.2.0/D03-VERIFICATION-REPORT.md
+latchguard-0.2.0/D05-REPORT.md
+latchguard-0.2.0/D07A-REPORT.md
+latchguard-0.2.0/D07B-REPORT.md
+latchguard-0.2.0/D09-REPORT.md
+latchguard-0.2.0/D10-REPORT.md
+latchguard-0.2.0/DEMONSTRATION.md
+latchguard-0.2.0/LICENSE
+latchguard-0.2.0/README.md
+latchguard-0.2.0/RELEASE-NOTES-v0.2.0.md
+latchguard-0.2.0/TRUSTED-BOUNDARY.md
+latchguard-0.2.0/brand/
+latchguard-0.2.0/brand/ASSET-NOTES.md
+latchguard-0.2.0/brand/latchguard_android_tabs_mockup.png
+latchguard-0.2.0/brand/latchguard_emblem_master.svg
+latchguard-0.2.0/brand/latchguard_favicon.ico
+latchguard-0.2.0/brand/latchguard_favicon.svg
+latchguard-0.2.0/brand/latchguard_favicon_16.png
+latchguard-0.2.0/brand/latchguard_favicon_32.png
+latchguard-0.2.0/brand/latchguard_side_by_side_stacked_wordmark.png
+latchguard-0.2.0/brand/latchguard_wordmark_weight_30_25_4.svg
+latchguard-0.2.0/d03-evidence/
+latchguard-0.2.0/d03-evidence/04-sha256sum-check.txt
+latchguard-0.2.0/d03-evidence/claude-install.log
+latchguard-0.2.0/d03-evidence/compare.err
+latchguard-0.2.0/d03-evidence/compare.json
+latchguard-0.2.0/d03-evidence/reproduce.sh
+latchguard-0.2.0/d03-evidence/rust-build.log
+latchguard-0.2.0/d03-evidence/rust-host.log
+latchguard-0.2.0/d03-evidence/rust-shipped-host.log
+latchguard-0.2.0/d03-evidence/rust-test.log
+latchguard-0.2.0/d03-evidence/swipl-host.log
+latchguard-0.2.0/d03-evidence/swipl-validate.log
+latchguard-0.2.0/d05-evidence/
+latchguard-0.2.0/d05-evidence/C-red-core.log
+latchguard-0.2.0/d05-evidence/C-red-hook.log
+latchguard-0.2.0/d05-evidence/C-red-swipl.log
+latchguard-0.2.0/d05-evidence/D-rust-test.log
+latchguard-0.2.0/d05-evidence/E-swipl-policy.log
+latchguard-0.2.0/d05-evidence/F-compare.err
+latchguard-0.2.0/d05-evidence/F-compare.json
+latchguard-0.2.0/d05-evidence/F-rust-host.log
+latchguard-0.2.0/d05-evidence/F-swipl-host.log
+latchguard-0.2.0/d05-evidence/G1-rust.txt
+latchguard-0.2.0/d05-evidence/G2-swipl.txt
+latchguard-0.2.0/d05-evidence/H-metadata.txt
+latchguard-0.2.0/d07a-evidence/
+latchguard-0.2.0/d07a-evidence/F1-rust.txt
+latchguard-0.2.0/d07a-evidence/F2-swipl.txt
+latchguard-0.2.0/d07a-evidence/F3-host-rust.txt
+latchguard-0.2.0/d07a-evidence/F4-host-swipl.txt
+latchguard-0.2.0/d07a-evidence/F5-compare.txt
+latchguard-0.2.0/d07a-evidence/R1-red-hook.txt
+latchguard-0.2.0/d07a-evidence/R2-red-swipl.txt
+latchguard-0.2.0/d07a-evidence/T-timeout-investigation.txt
+latchguard-0.2.0/d07a-evidence/T2-compare-rerun.txt
+latchguard-0.2.0/d07b-evidence/
+latchguard-0.2.0/d07b-evidence/F1-rust.txt
+latchguard-0.2.0/d07b-evidence/F2-swipl.txt
+latchguard-0.2.0/d07b-evidence/F3-compare.txt
+latchguard-0.2.0/d07b-evidence/F4-host-rust.txt
+latchguard-0.2.0/d07b-evidence/F5-host-swipl.txt
+latchguard-0.2.0/d07b-evidence/R1-red-rust.txt
+latchguard-0.2.0/d07b-evidence/R2-red-after-notice.txt
+latchguard-0.2.0/d07b-evidence/R2-rust-fix.txt
+latchguard-0.2.0/d07b-evidence/R3-swipl-after.txt
+latchguard-0.2.0/d09-evidence/
+latchguard-0.2.0/d09-evidence/F1-rust.txt
+latchguard-0.2.0/d09-evidence/F2-swipl.txt
+latchguard-0.2.0/d09-evidence/F3-compare.txt
+latchguard-0.2.0/d09-evidence/F4-host-rust.txt
+latchguard-0.2.0/d09-evidence/F5-host-swipl.txt
+latchguard-0.2.0/d09-evidence/demo-rust.txt
+latchguard-0.2.0/d09-evidence/demo-swipl.txt
+latchguard-0.2.0/d10-evidence/
+latchguard-0.2.0/d10-evidence/P1-packaging.txt
+latchguard-0.2.0/d10-evidence/P2-host-rust.txt
+latchguard-0.2.0/d10-evidence/P3-host-swipl.txt
+latchguard-0.2.0/d10-evidence/P4-swipl-policy.txt
+latchguard-0.2.0/history/
+latchguard-0.2.0/history/v0.1/
+latchguard-0.2.0/history/v0.1/README.md
+latchguard-0.2.0/history/v0.1/design-plan-2026-11-27.md
+latchguard-0.2.0/history/v0.1/host-acceptance-claude-2.1.332.md
+latchguard-0.2.0/history/v0.1/rust-host-results.txt
+latchguard-0.2.0/history/v0.1/swipl-comparison-results.json
+latchguard-0.2.0/history/v0.1/swipl-host-results.txt
+latchguard-0.2.0/latchguard-swipl/
+latchguard-0.2.0/latchguard-swipl/.claude-plugin/
+latchguard-0.2.0/latchguard-swipl/.claude-plugin/icon.png
+latchguard-0.2.0/latchguard-swipl/.claude-plugin/plugin.json
+latchguard-0.2.0/latchguard-swipl/README.md
+latchguard-0.2.0/latchguard-swipl/bin/
+latchguard-0.2.0/latchguard-swipl/bin/latchguard-hook
+latchguard-0.2.0/latchguard-swipl/bin/latchguard-mcp
+latchguard-0.2.0/latchguard-swipl/hooks/
+latchguard-0.2.0/latchguard-swipl/hooks/hooks.json
+latchguard-0.2.0/latchguard-swipl/hooks/scope-notice.sh
+latchguard-0.2.0/latchguard-swipl/policy.json
+latchguard-0.2.0/latchguard-swipl/prolog/
+latchguard-0.2.0/latchguard-swipl/prolog/hook.pl
+latchguard-0.2.0/latchguard-swipl/prolog/mcp.pl
+latchguard-0.2.0/latchguard-swipl/prolog/policy.pl
+latchguard-0.2.0/latchguard-swipl/prolog/wire.pl
+latchguard-0.2.0/latchguard-swipl/tests/
+latchguard-0.2.0/latchguard-swipl/tests/compare.py
+latchguard-0.2.0/latchguard-swipl/tests/demonstration.py
+latchguard-0.2.0/latchguard-swipl/tests/fault_service.py
+latchguard-0.2.0/latchguard-swipl/tests/host_acceptance.py
+latchguard-0.2.0/latchguard-swipl/tests/policy_acceptance.py
+latchguard-0.2.0/latchguard-swipl/tests/timeout_cleanup.py
+latchguard-0.2.0/latchguard/
+latchguard-0.2.0/latchguard/.claude-plugin/
+latchguard-0.2.0/latchguard/.claude-plugin/icon.png
+latchguard-0.2.0/latchguard/.claude-plugin/plugin.json
+latchguard-0.2.0/latchguard/.gitignore
+latchguard-0.2.0/latchguard/Cargo.lock
+latchguard-0.2.0/latchguard/Cargo.toml
+latchguard-0.2.0/latchguard/README.md
+latchguard-0.2.0/latchguard/crates/
+latchguard-0.2.0/latchguard/crates/latchguard-core/
+latchguard-0.2.0/latchguard/crates/latchguard-core/Cargo.toml
+latchguard-0.2.0/latchguard/crates/latchguard-core/src/
+latchguard-0.2.0/latchguard/crates/latchguard-core/src/lib.rs
+latchguard-0.2.0/latchguard/crates/latchguard-core/tests/
+latchguard-0.2.0/latchguard/crates/latchguard-core/tests/policy.rs
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/Cargo.toml
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/src/
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/src/bin/
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/src/bin/latchguard-hook.rs
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/src/main.rs
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/tests/
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/tests/hook_policy.rs
+latchguard-0.2.0/latchguard/crates/latchguard-mcp/tests/stdio_contract.rs
+latchguard-0.2.0/latchguard/hooks/
+latchguard-0.2.0/latchguard/hooks/hooks.json
+latchguard-0.2.0/latchguard/hooks/scope-notice.sh
+latchguard-0.2.0/latchguard/policy.json
+latchguard-0.2.0/latchguard/tests/
+latchguard-0.2.0/latchguard/tests/demonstration.py
+latchguard-0.2.0/latchguard/tests/fault_service.py
+latchguard-0.2.0/latchguard/tests/host_acceptance.py
+latchguard-0.2.0/latchguard/tests/timeout_cleanup.py
+latchguard-0.2.0/tools/
+latchguard-0.2.0/tools/make-distribution.sh
+
+$ historical archives left out of the distribution
+none present (correct)
+
+$ forbidden paths in the distribution (target/, node_modules, __pycache__, .pyc, .env)
+none found
+
+$ secret scan of the extracted distribution
+dist/verify/latchguard-0.2.0/D10-REPORT.md:69:  `ANTHROPIC_API_KEY="local-fixture"` used by the offline fixtures.
+dist/verify/latchguard-0.2.0/latchguard-swipl/tests/host_acceptance.py:153:               ANTHROPIC_API_KEY="local-fixture", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+dist/verify/latchguard-0.2.0/latchguard-swipl/tests/demonstration.py:149:                   ANTHROPIC_API_KEY="local-fixture",
+dist/verify/latchguard-0.2.0/latchguard/tests/host_acceptance.py:153:               ANTHROPIC_API_KEY="local-fixture", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+dist/verify/latchguard-0.2.0/latchguard/tests/demonstration.py:149:                   ANTHROPIC_API_KEY="local-fixture",
+
+$ secret scan of all tracked files
+D10-REPORT.md:69:  `ANTHROPIC_API_KEY="local-fixture"` used by the offline fixtures.
+latchguard-swipl/tests/demonstration.py:149:                   ANTHROPIC_API_KEY="local-fixture",
+latchguard-swipl/tests/host_acceptance.py:153:               ANTHROPIC_API_KEY="local-fixture", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+latchguard/tests/demonstration.py:149:                   ANTHROPIC_API_KEY="local-fixture",
+latchguard/tests/host_acceptance.py:153:               ANTHROPIC_API_KEY="local-fixture", CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+
+$ checksums
+1b607c7f2f23c89f89ba379c6c850b5663356142868af1786b12becdc73a9d37  latchguard-0.2.0.tar.gz
+per-file lines: 120
+
+$ license
+3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04  LICENSE
+Mozilla Public License Version 2.0
+last changed in: b98b7df
+
+$ plugin icon
+latchguard/.claude-plugin/icon.png (1024, 1024) 33568 bytes
+latchguard-swipl/.claude-plugin/icon.png (1024, 1024) 33568 bytes
