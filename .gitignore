@@ -1,0 +1,5 @@
+# Scratch and build output
+d03-work/
+target/
+__pycache__/
+*.pyc

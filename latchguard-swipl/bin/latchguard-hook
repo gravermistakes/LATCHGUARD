@@ -1,0 +1,2 @@
+#!/bin/sh
+exec swipl -q -f none -s "$(dirname "$0")/../prolog/hook.pl" --
