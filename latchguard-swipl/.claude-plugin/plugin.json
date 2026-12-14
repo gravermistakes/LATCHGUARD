@@ -1,5 +1,12 @@
 {
   "name": "latchguard",
   "version": "0.2.0",
-  "description": "Deny-by-default local PreToolUse gate for the Bash commands listed in the operator policy."
+  "description": "Deny-by-default local PreToolUse gate for the Bash commands listed in the operator policy.",
+  "author": {
+    "name": "gravermistakes"
+  },
+  "license": "MPL-2.0",
+  "network": {
+    "hosts": []
+  }
 }

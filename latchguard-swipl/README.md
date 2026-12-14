@@ -37,10 +37,10 @@ JSON-RPC error. The hook blocks with `LATCHGUARD: authorization unavailable.`
 Denials name the configured scope:
 `LATCHGUARD: outside authorized scope. Permitted: pwd, git status.`
 
-Authorized capabilities are disclosed on purpose. The denial lists them and the session-start
-scope notice states them, so an agent does not retry blindly, spend inference on guesses or probe
-the boundary. Later work should make the current capabilities easier to discover; hiding them is
-not a goal.
+Authorized capabilities are disclosed on purpose. The session-start notice lists every authorized
+command. A denial quotes up to eight entries and adds a count for the rest (`(+N more)`), so an
+agent does not retry blindly, spend inference on guesses or probe the boundary. Later work should
+make the current capabilities easier to discover; hiding them is not a goal.
 
 At session start, `hooks/scope-notice.sh` prints the same capability list. It asks
 `latchguard-mcp --scope`, which loads and validates `policy.json` through the same path the gate

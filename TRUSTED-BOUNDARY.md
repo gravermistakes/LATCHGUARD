@@ -63,8 +63,8 @@ future decisions; it does not reach into the environment where a command is alre
 - The decoded tool name and command string are compared literally. There is no shell parsing,
   no expansion and no execution by the service.
 - A hook event over 1 MiB is rejected as a whole. A truncated event is never parsed.
-- The session-start notice and every denial list the commands of the validated policy, or state
-  that authorization is unavailable.
+- The session-start notice lists the complete authorized list, or states that authorization is
+  unavailable. A denial quotes up to eight entries and adds a count for the rest.
 
 ## What it does not cover
 
