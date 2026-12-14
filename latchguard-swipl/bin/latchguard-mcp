@@ -4,4 +4,4 @@
 dir=$(dirname "$0")
 prolog="$dir/../prolog"
 [ -d "$prolog" ] || prolog="$dir/../../prolog"
-exec swipl -q -f none -s "$prolog/mcp.pl" --
+exec swipl -q -f none -s "$prolog/mcp.pl" -- "$@"

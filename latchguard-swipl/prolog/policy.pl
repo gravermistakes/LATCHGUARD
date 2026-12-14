@@ -1,11 +1,11 @@
-:- module(policy, [authorize/2, policy_file/1, supported_command/1, scope_message/2]).
+:- module(policy, [authorize/2, policy_file/1, scope_notice/1, supported_command/1, scope_message/2]).
 % Operator-configured authorization. The policy is <plugin root>/policy.json:
 % {"version": 1, "allow": ["<exact command>", ...]}. It is re-read and fully
 % re-validated for every decision. An unsupported entry invalidates the whole
 % document, so no partial grant can occur.
 :- use_module(library(apply), [maplist/2]).
 :- use_module(library(lists), [member/2]).
-:- use_module(wire, [parse/2, decode_utf8/2, scope_prefix/1]).
+:- use_module(wire, [parse/2, decode_utf8/2, scope_prefix/1, unavailable/1]).
 
 max_entries(64).
 max_entry_bytes(128).
@@ -98,6 +98,16 @@ token_char(Code) :-
     ; Code >= 0'A, Code =< 0'Z
     ; Code >= 0'a, Code =< 0'z
     ; Code =:= 0'_
+    ).
+
+% Session-start notice. It lists the commands of a policy that already passed
+% validation, so it can never advertise a command the gate would not permit.
+scope_notice(Message) :-
+    ( policy_allow(Allow) ->
+        ( Allow == [] -> Shown = "none" ; atomic_list_concat(Allow, ', ', Shown) ),
+        string_concat("Latchguard restricts executable tool calls. Authorized: ", Shown, Head),
+        string_concat(Head, ". Ask the operator for expanded scope.", Message)
+    ; unavailable(Message)
     ).
 
 scope_message(Allow, Message) :-

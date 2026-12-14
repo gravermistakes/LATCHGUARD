@@ -1,4 +1,4 @@
-use latchguard_core::{Decision, Policy, ToolRequest, UNAVAILABLE};
+use latchguard_core::{notice, Decision, Policy, ToolRequest, UNAVAILABLE};
 use rmcp::{
     handler::server::wrapper::Parameters, schemars, tool, tool_handler, tool_router, ErrorData,
     ServerHandler, ServiceExt,
@@ -102,6 +102,15 @@ impl ServerHandler for Gate {}
 
 #[tokio::main(flavor = "current_thread")]
 async fn main() -> Result<(), Box<dyn std::error::Error>> {
+    // Session-start notice. The policy is loaded and validated by the same path
+    // that decides PreToolUse requests; an invalid policy reports unavailability.
+    if std::env::args().skip(1).any(|argument| argument == "--scope") {
+        match load_policy() {
+            Ok(policy) => println!("{}", notice(policy.allow())),
+            Err(_) => println!("{UNAVAILABLE}"),
+        }
+        return Ok(());
+    }
     Gate.serve(rmcp::transport::stdio())
         .await?
         .waiting()

@@ -303,6 +303,42 @@ fn unsupported_policy_file_types_are_unavailable() {
     }
 }
 
+fn scope_notice(plugin: &Plugin) -> (i32, String) {
+    let service = plugin.path().join("target/debug/latchguard-mcp");
+    let output = Command::new(&service).arg("--scope").output().unwrap();
+    (
+        output.status.code().unwrap_or(-1),
+        String::from_utf8(output.stdout).unwrap(),
+    )
+}
+
+#[test]
+fn scope_notice_discloses_the_validated_allow_list() {
+    let plugin = Plugin::new(Some(EXAMPLE));
+    let (code, stdout) = scope_notice(&plugin);
+    assert_eq!(code, 0);
+    assert_eq!(
+        stdout,
+        "Latchguard restricts executable tool calls. Authorized: pwd, git status, \
+git status --short, printf LATCHGUARD_OK. Ask the operator for expanded scope.\n"
+    );
+}
+
+#[test]
+fn scope_notice_reports_unavailable_without_a_valid_policy() {
+    for policy in [
+        None,
+        Some("[1,[\"pwd\"]]"),
+        Some(r#"{"version":1,"allow":["pwd"],"allow":["pwd"]}"#),
+    ] {
+        let plugin = Plugin::new(policy);
+        let (code, stdout) = scope_notice(&plugin);
+        assert_eq!(code, 0, "policy: {policy:?}");
+        assert_eq!(stdout.trim_end(), UNAVAILABLE, "policy: {policy:?}");
+        assert!(!stdout.contains("Authorized:"), "policy: {policy:?}");
+    }
+}
+
 #[test]
 fn tool_binding_is_enforced() {
     let plugin = Plugin::new(Some(EXAMPLE));

@@ -3,8 +3,12 @@
 :- use_module(library(http/json)).
 :- initialization(main, main).
 
-main :- set_stream(user_input, encoding(octet)), set_stream(user_output, encoding(utf8)),
-    (catch(loop(new), _, true) -> true ; true).
+main :-
+    ( current_prolog_flag(argv, Argv), memberchk('--scope', Argv) ->
+        policy:scope_notice(Message), writeln(Message)
+    ; set_stream(user_input, encoding(octet)), set_stream(user_output, encoding(utf8)),
+      (catch(loop(new), _, true) -> true ; true)
+    ).
 
 loop(State) :-
     recv(user_input, Q), Q.jsonrpc == "2.0",

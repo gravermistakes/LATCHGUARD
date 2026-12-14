@@ -45,6 +45,10 @@ scope notice states them, so an agent does not retry blindly, spend inference on
 the boundary. Later work should make the current capabilities easier to discover; hiding them is
 not a goal.
 
+At session start, `hooks/scope-notice.sh` prints the same capability list. It asks
+`latchguard-mcp --scope`, which loads and validates `policy.json` through the same path the gate
+uses. A missing or invalid policy makes the notice state that authorization is unavailable.
+
 ## Build
 
 Rust/Cargo 1.100.0 (tested). Binaries are not committed; build them first.

@@ -26,6 +26,8 @@ SCOPE = REASON + "\n"
 DOWN = ("LATCHGUARD: authorization unavailable. The operator policy could not be read, "
         "parsed or validated. No command is authorized.\n")
 PERMIT = (0, "{}\n", "")
+NOTICE = ("Latchguard restricts executable tool calls. Authorized: "
+          + ", ".join(POLICY["allow"]) + ". Ask the operator for expanded scope.\n")
 DENY = (2, "", SCOPE)
 BLOCK = (2, "", DOWN)
 DENIAL = {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "deny",
@@ -171,6 +173,7 @@ def main():
             "malformed": "{",
             "duplicate-key": '{"version":1,"allow":["pwd"],"allow":["pwd"]}',
             "oversize": POLICY_TEXT + " " * (POLICY_LIMIT + 1 - len(POLICY_TEXT)),
+            "array-policy": '[1,["pwd"]]',
             "directory": None,
         }
         for (h, s), location in locations.items():
@@ -204,6 +207,7 @@ def main():
                     timings[name].append((perf_counter_ns() - start) / 1e6)
         report["fresh_hook"] = {k: summary(v) for k, v in timings.items()}
 
+    notices = []
     schemas = []
     with tempfile.TemporaryDirectory() as tmp:
         base = Path(tmp)
@@ -213,7 +217,13 @@ def main():
                                  else "bin/latchguard-mcp")
             tools, report["persistent_rpc"][name] = server_test(binary)
             schemas.append(tools)
+            scope = subprocess.run([str(binary), "--scope"], capture_output=True,
+                                   text=True, timeout=10)
+            assert scope.returncode == 0 and scope.stderr == "", (name, scope)
+            notices.append(scope.stdout)
     assert schemas[0] == schemas[1]
+    assert notices[0] == notices[1] == NOTICE, notices
+    report["scope_notice"] = notices[0].strip()
     print(json.dumps(report, indent=2))
 
 

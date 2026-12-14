@@ -1,5 +1,5 @@
 use latchguard_core::{
-    is_supported_command, Decision, Policy, ToolRequest, SCOPE_PREFIX, UNAVAILABLE,
+    is_supported_command, notice, Decision, Policy, ToolRequest, SCOPE_PREFIX, UNAVAILABLE,
 };
 
 const EXAMPLE: &str =
@@ -184,6 +184,39 @@ fn duplicate_object_keys_are_rejected() {
             "duplicate keys must never authorize: {json}"
         );
     }
+}
+
+#[test]
+fn sequence_representation_is_not_a_policy() {
+    // A Serde struct can be written as a sequence by some encoders. A positional
+    // array is never a policy, even when its values would be valid in an object.
+    for json in [
+        r#"[1,["pwd"]]"#,
+        r#"[1,["printf LATCHGUARD_OK"]]"#,
+        r#"[1,[]]"#,
+        r#"[1,["pwd"],"extra"]"#,
+    ] {
+        assert!(
+            Policy::parse(json).is_err(),
+            "a JSON array must never authorize: {json}"
+        );
+    }
+}
+
+#[test]
+fn notice_lists_the_validated_allow_list() {
+    let example = policy(EXAMPLE);
+    assert_eq!(
+        notice(example.allow()),
+        "Latchguard restricts executable tool calls. Authorized: pwd, git status, \
+git status --short, printf LATCHGUARD_OK. Ask the operator for expanded scope."
+    );
+    let empty = policy(r#"{"version":1,"allow":[]}"#);
+    assert_eq!(
+        notice(empty.allow()),
+        "Latchguard restricts executable tool calls. Authorized: none. \
+Ask the operator for expanded scope."
+    );
 }
 
 #[test]

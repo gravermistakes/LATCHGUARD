@@ -1,0 +1,4 @@
+error[E0432]: unresolved import `latchguard_core::notice`
+error[E0618]: expected function, found `Policy`
+error: could not compile `latchguard-core` (test "policy") due to 2 previous errors
+EXIT 101

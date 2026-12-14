@@ -40,6 +40,11 @@ class Plugin:
     def write_policy(self, text):
         (self.root / "policy.json").write_text(text)
 
+    def notice(self):
+        proc = subprocess.run([str(self.root / "bin/latchguard-mcp"), "--scope"],
+                              capture_output=True, timeout=20)
+        return proc.returncode, proc.stdout.decode(), proc.stderr.decode()
+
     def run(self, event, cwd=None):
         raw = event if isinstance(event, bytes) else json.dumps(event).encode()
         proc = subprocess.run([str(self.root / "bin/latchguard-hook")], input=raw,
@@ -146,6 +151,33 @@ def main():
         code, out, err = plugin.run(raw)
         check("invalid-utf8-metadata-unavailable",
               code == 2 and out == "" and err.strip() == UNAVAILABLE, (code, out, err))
+
+        for name, text, want in [
+            ("scope-valid", EXAMPLE,
+             "Latchguard restricts executable tool calls. Authorized: pwd, git status, "
+             "git status --short, printf LATCHGUARD_OK. Ask the operator for expanded "
+             "scope.\n"),
+            ("scope-empty", '{"version":1,"allow":[]}',
+             "Latchguard restricts executable tool calls. Authorized: none. Ask the "
+             "operator for expanded scope.\n"),
+            ("scope-array", '[1,["pwd"]]', UNAVAILABLE + "\n"),
+            ("scope-duplicate", '{"version":1,"allow":["pwd"],"allow":["pwd"]}',
+             UNAVAILABLE + "\n"),
+        ]:
+            scoped = Plugin(text)
+            try:
+                code, out, err = scoped.notice()
+                check(name, (code, out, err) == (0, want, ""), (code, out, err))
+            finally:
+                scoped.close()
+
+        missing_scope = Plugin(None)
+        try:
+            code, out, err = missing_scope.notice()
+            check("scope-missing", (code, out, err) == (0, UNAVAILABLE + "\n", ""),
+                  (code, out, err))
+        finally:
+            missing_scope.close()
 
         base = json.dumps(event()).encode()
         code, out, err = plugin.run(base + b" " * (EVENT_LIMIT - len(base)))

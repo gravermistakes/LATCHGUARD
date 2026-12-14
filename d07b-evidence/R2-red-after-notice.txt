@@ -1,0 +1,7 @@
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+failures:
+---- sequence_representation_is_not_a_policy stdout ----
+failures:
+test result: FAILED. 9 passed; 1 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+error: test failed, to rerun pass `-p latchguard-core --test policy`
+EXIT 101

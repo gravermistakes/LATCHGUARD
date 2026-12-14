@@ -18,6 +18,10 @@ pub const POLICY_VERSION: u64 = 1;
 pub const MAX_ENTRIES: usize = 64;
 /// Maximum length of one allow entry, in bytes.
 pub const MAX_ENTRY_LEN: usize = 128;
+/// Fixed start of the session-start scope notice.
+pub const NOTICE_HEAD: &str = "Latchguard restricts executable tool calls. Authorized:";
+/// Fixed end of the session-start scope notice.
+pub const NOTICE_TAIL: &str = " Ask the operator for expanded scope.";
 /// Maximum number of entries quoted in a denial message.
 pub const MAX_QUOTED_ENTRIES: usize = 8;
 
@@ -71,6 +75,13 @@ pub struct Policy {
 impl Policy {
     /// Parses and fully validates a policy document.
     pub fn parse(text: &str) -> Result<Policy, PolicyError> {
+        // A policy is a JSON object. Serde also accepts a positional sequence for a
+        // struct, so the document type is checked before the strict shape below.
+        let value: serde_json::Value =
+            serde_json::from_str(text).map_err(|_| PolicyError::Malformed)?;
+        if !value.is_object() {
+            return Err(PolicyError::Malformed);
+        }
         // Duplicate keys, unknown keys, missing keys and wrong value types are all
         // data errors; only broken JSON is malformed. Both outcomes deny.
         let raw: RawPolicy = serde_json::from_str(text).map_err(|error| {
@@ -127,6 +138,16 @@ pub fn is_supported_command(command: &str) -> bool {
             }
             None => false,
         },
+    }
+}
+
+/// Session-start notice. It lists the commands of a policy that already passed
+/// validation, so it can never advertise a command the gate would not permit.
+pub fn notice(allow: &[String]) -> String {
+    if allow.is_empty() {
+        format!("{NOTICE_HEAD} none.{NOTICE_TAIL}")
+    } else {
+        format!("{NOTICE_HEAD} {}.{NOTICE_TAIL}", allow.join(", "))
     }
 }
 
