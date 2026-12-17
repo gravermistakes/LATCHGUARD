@@ -1,0 +1,12 @@
+07c7ab1d9f2c9808438cd2e6fdea1ee1f2b7b528
+rustc 1.100.0 (0ef1bc386 2026-11-09)
+binary: rustc
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+commit-date: 2026-11-09
+host: x86_64-unknown-linux-gnu
+release: 1.100.0
+LLVM version: 23.1.5
+cargo 1.100.0 (3acc79c0c 2026-11-05)
+SWI-Prolog version 9.2.9 for x86_64-linux
+Perl v5.40.1
+1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2  ../../latchguard/Cargo.lock
