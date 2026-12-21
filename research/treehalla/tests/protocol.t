@@ -286,7 +286,7 @@ for my $impl (@Latchguard::IMPLS) {
         }
 
         # Candidate-specific RPC line bound: exactly 2 MiB accepted, one more rejected.
-        if ($impl eq 'O0' || $impl eq 'H0') {
+        if ($impl ne 'R0' && $impl ne 'P0') {
             my $bounded = Latchguard::mcp_start($plugin->{mcp});
             Latchguard::mcp_initialize($bounded);
             my $template = encode_json({

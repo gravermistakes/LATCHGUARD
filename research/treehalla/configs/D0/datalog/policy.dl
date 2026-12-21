@@ -1,0 +1,19 @@
+// Trusted Souffle Datalog policy program for configuration D0.
+//
+// The service validates the JSON policy and request first, then hex-encodes
+// every allow entry and the request command with a leading 'h'. Facts contain
+// only [a-z0-9] characters, so untrusted command text never becomes Datalog
+// syntax, file separators or extra fact rows.
+//
+// Decision: permitted(cmd) holds exactly when cmd is in both the allow list
+// and the single request fact.
+.decl allow(cmd:symbol)
+.input allow
+
+.decl request(cmd:symbol)
+.input request
+
+.decl permitted(cmd:symbol)
+.output permitted
+
+permitted(cmd) :- allow(cmd), request(cmd).

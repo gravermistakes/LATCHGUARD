@@ -216,7 +216,6 @@ parse_json_string :: proc(p: ^Json_Parser) -> (string, bool) {
 			p.pos += 1
 			out := string(buf[:])
 			if len(buf) == 0 {
-				delete(buf)
 				return "", true
 			}
 			return strings.clone(out, p.allocator), true
@@ -386,8 +385,9 @@ parse_json_array :: proc(p: ^Json_Parser) -> (Json_Value, bool) {
 	p.depth += 1
 	defer p.depth -= 1
 	p.pos += 1 // '['
+	// The returned array is owned by p.allocator and must outlive this call;
+	// do not free it here.
 	items := make([dynamic]Json_Value, p.allocator)
-	defer delete(items)
 	skip_ws(p)
 	if p.pos < len(p.s) && p.s[p.pos] == ']' {
 		p.pos += 1
@@ -422,8 +422,9 @@ parse_json_object :: proc(p: ^Json_Parser) -> (Json_Value, bool) {
 	p.depth += 1
 	defer p.depth -= 1
 	p.pos += 1 // '{'
+	// The returned object is owned by p.allocator and must outlive this call;
+	// do not free it here.
 	members := make([dynamic]Json_Member, p.allocator)
-	defer delete(members)
 	// Hash set for duplicate-key detection keeps large objects O(n) instead
 	// of scanning every previous member for each new key.
 	seen := make(map[string]bool)
@@ -470,7 +471,11 @@ parse_json_object :: proc(p: ^Json_Parser) -> (Json_Value, bool) {
 }
 
 // Parses exactly one complete JSON value. Trailing non-whitespace is rejected.
+// Invalid UTF-8 is rejected here so every caller validates the whole input.
 json_parse :: proc(text: string, allocator := context.temp_allocator) -> (Json_Value, bool) {
+	if !utf8_valid(transmute([]byte)text) {
+		return {}, false
+	}
 	p := Json_Parser{s = text, allocator = allocator}
 	value, ok := parse_json_value(&p)
 	if !ok {
@@ -705,7 +710,9 @@ read_regular_bounded :: proc(path: string, limit: int, allocator := context.temp
 	if stat_err != nil || info.type != .Regular {
 		return nil, false
 	}
-	file, open_err := os.open(path, {.Read})
+	// O_NONBLOCK prevents a path swapped to a FIFO after stat from blocking
+	// open; fstat below rejects the nonregular descriptor.
+	file, open_err := os.open(path, {.Read, .Non_Blocking})
 	if open_err != nil {
 		return nil, false
 	}

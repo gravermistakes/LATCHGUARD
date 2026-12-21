@@ -1,4 +1,4 @@
-# Treehalla dependency and toolchain inventory (checkpoint 2026-12-21)
+# Treehalla dependency and toolchain inventory (expanded checkpoint 2026-12-21)
 # All entries are installed user-space under .tooling/ (repository root, ignored
 # by git; reinstall with .tooling/setup.sh) because the container runs without
 # root (no-new-privileges). Sources, versions and checksums are recorded here;
@@ -10,7 +10,7 @@ path: latchguard/Cargo.lock
 sha256: 1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2
 note: Pinned before this checkpoint; production dependency set unchanged.
 
-## Rust toolchain (R0, R1)
+## Rust toolchain (R0, R1, R2, R3 builds)
 name: rustc / cargo via rustup
 version: rustc 1.100.0 (0ef1bc386 2026-11-09); cargo 1.100.0 (3acc79c0c 2026-11-05)
 source: https://static.rust-lang.org/dist/channel-rust-1.100.0.toml
@@ -19,6 +19,8 @@ components: rustc, cargo, rust-std
 commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
 rustup-init sha256: ebecdaf415e016c8f33721c5f8fddcd6bfb50e35a571113ff581baa9de4283a1
 license: MIT OR Apache-2.0
+note: R2/R3 use std only (no third-party crates); R3 additionally links
+  libtrealla.a. Production latchguard/Cargo.lock is unchanged.
 
 ## GHC (H0)
 name: Glasgow Haskell Compiler
@@ -28,8 +30,10 @@ sha256: 27c5c60230e7328a569d5af72692a2563fd9a7e5b9073cb1c0e4e4cc339140ac
 license: BSD-3-Clause (Glasgow Haskell Compiler License)
 libraries: GHC boot libraries only (base, bytestring, containers, filepath,
   unix, process); no Hackage or third-party packages added.
+runtime-library: libgmp.so.10 (system runtime, linked via .tooling/lib/libgmp.so
+  symlink; GMP is LGPL-3.0-or-later OR GPL-2.0-or-later; no headers added)
 
-## Odin (O0)
+## Odin (O0, T1, T2, X1, X2, D0 services)
 name: Odin compiler
 version: dev-2026-12-nightly:709b1cf
 source: https://github.com/odin-lang/Odin (dev-2026-12 nightly release)
@@ -39,7 +43,7 @@ libraries: bundled core library only (core:fmt, core:io, core:mem, core:os,
   core:strconv, core:strings, core:sys/linux, core:time); no third-party
   packages added.
 
-## clang linker driver (required by Odin on this host)
+## clang linker driver (required by Odin on this host; also builds X2 C shim)
 name: clang / lld / LLVM 18 packages (extracted Ubuntu debs)
 version: 18.1.3-1
 source: Ubuntu archive packages (clang-18, libclang-common-18-dev,
@@ -47,13 +51,13 @@ source: Ubuntu archive packages (clang-18, libclang-common-18-dev,
   lld-18, llvm-18-linker-tools)
 sha256:
   3d028a3b4c0b3dc942e043db94e153baedf5c384283181d274a5e915da1b5135  clang-18_18.1.3-1_amd64.deb
-  91df14d6e3829652b837e2b368e35b076124277f2962a3f3daaea296bf86e4b0  libclang-common-18-dev_18.1.3-1_amd64.deb
+  91df14d6e3829652b837e2b368e35b076124277f2963a3f3daaea296bf86e4b0  libclang-common-18-dev_18.1.3-1_amd64.deb
   899e354d4719c31eb7829517a3ed8d6b64173590fb5c7fe7371ede469fbbe05d  libclang-cpp18_18.1.3-1_amd64.deb
   c7972cec7003be32e57fcfc3ec6ca3ee65ac5d648fb9c420db52022919562855  libclang1-18_18.1.3-1_amd64.deb
   d29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e  libicu74_74.2-1ubuntu3_amd64.deb
   826621c8e678dd27b4f5c3a9b26d10aae50d5de2d95575695a17c91014f5eaa5  libllvm18_18.1.3-1_amd64.deb
   8c4efd7abe155df3cf0f9b64d659f2d866215785f8e8c44234fbb341d58cc967  libxml2_2.9.14+dfsg-1.3ubuntu3_amd64.deb
-  4dcc3ba9606a5837a55248d08162a5b426dd621f75c0eb24d86409e0d0e71d52  libzstd1_1.5.5+dfsg2-2build1_amd64.deb
+  4dcc3ba9606a5837a55248d08162a5b426dd621f75c0eb24d864e09e0d0e71d52  libzstd1_1.5.5+dfsg2-2build1_amd64.deb
   3a57f9d283186f0779020104ae81db8138657d0ea36809cf06d9cc2bcbce387d  lld-18_18.1.3-1_amd64.deb
   5724e42bd73a481386087b57dc9962c4d4d218c91175160668b6ceb297725093  llvm-18-linker-tools_18.1.3-1_amd64.deb
 license: Apache-2.0 WITH LLVM-exception
@@ -71,19 +75,46 @@ sha256:
   8e8ed37b8082c7fe08b75f609a23b114860e3d1a87256e7e3b8f66167e659d33  libpython3.13_3.13.7-1_amd64.deb
 license: BSD-2-Clause (core package; extracted copyright lists BSD-2-clause)
 
-## Trealla Prolog (built standalone; T1/T2 integration not implemented)
+## Trealla Prolog (T1 isolated, T2/R3 embedded)
 name: Trealla Prolog
 version: v4.1.9
 source: git clone of upstream Trealla repository
 commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
 build: make -j2 NOFFI=1 NOSSL=1 NOTTY=1 NOTHREADS=1 (libffi headers absent)
-artifact: .tooling/src/trealla/tpl (3.5 MB), verified `tpl` runs and reports v4.1.9
+artifacts: .tooling/src/trealla/tpl (3.5 MB) and libtrealla.a (4.5 MB)
 license: MIT
-note: Built but not integrated into a Latchguard service; T1/T2 remain pending.
+note: Used by T1 (isolated tpl process), T2 (embedded libtrealla.a) and R3
+  (embedded libtrealla.a). Trusted predicate files live in configs/T1/prolog,
+  configs/T2/prolog and controls/rust-trealla/prolog.
 
-## XSB
-status: not installed; no Ubuntu package found and source retrieval was not
-  attempted. X1/X2 remain pending, not claimed unavailable in principle.
+## XSB Prolog (X1 isolated, X2 embedded)
+name: XSB
+version: 5.1.0 (Green Tea), released 2026-10-03
+source: https://sourceforge.net/projects/xsb/files/xsb/5.1%20Green%20Tea/XSB-5.1.0-source.zip
+archive sha256: 44e15ab2f564753958f018eda74c447e4338241abbd60678a9bfdbc2d5f1f086
+license: LGPL-2.0 (GNU Library General Public License v2; see .tooling/xsb/LICENSE)
+build: cd XSB/build && ./configure && ./makexsb fast
+artifacts: .tooling/xsb (60 MB, including bin/xsb and
+  config/x86_64-pc-linux-gnu/bin/libxsb.so and emu/cinterf.h); XSB's bundled
+  Python/Janus bridge was not configured by the build and is unused.
+note: X1 runs the pinned xsb executable in a private temp directory; X2 links
+  libxsb.so through a minimal C shim (odin/engines/x2/x2_engine.c) with a
+  compiled fallback path and rpath. XSB program is configs/X{1,2}/prolog/policy.pl.
+
+## Souffle Datalog (D0 isolated)
+name: Souffle
+version: 2.5 (64-bit; options ffi openmp ncurses sqlite zlib)
+source: https://github.com/souffle-lang/souffle/releases/download/2.5/x86_64-ubuntu-2404-souffle-2.5-Linux.deb
+deb sha256: c7e9dd1349506bbb23c4dcf89e87396198006235f79b1cc516c0a2b67ac067bc
+runtime-library: libncurses6 6.4+20240113-1ubuntu2 extracted alongside from
+  https://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libncurses6_6.4+20240113-1ubuntu2_amd64.deb
+  sha256: f2b8efe3a3e2f622c5266d5a1301048306441885d2bbebc02685cb8c2d097537
+license: UPL-1.0 (Souffle); ncurses MIT-style
+note: D0 invokes the Souffle interpreter from .tooling/souffle/usr/bin/souffle
+  via the wrapper; system runtime libraries libffi8, libgomp1, libsqlite3-0,
+  libstdc++6, zlib1g and libtinfo6 are present. C++ compiled-mode is not used
+  (zlib development headers are absent); the checked program is
+  configs/D0/datalog/policy.dl.
 
 ## Perl (independent verification)
 name: Perl

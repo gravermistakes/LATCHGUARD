@@ -126,4 +126,228 @@ ok 3 - O0
     ok 29 - no service process remains after concurrent hooks
     1..29
 ok 4 - H0
-1..4
+# Subtest: R2
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 5 - R2
+# Subtest: R3
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 6 - R3
+# Subtest: T1
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 7 - T1
+# Subtest: T2
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 8 - T2
+# Subtest: X1
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 9 - X1
+# Subtest: X2
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 10 - X2
+# Subtest: D0
+    ok 1 - sequential hook round 1
+    ok 2 - sequential hook round 2
+    ok 3 - sequential hook round 3
+    ok 4 - sequential hook round 4
+    ok 5 - sequential hook round 5
+    ok 6 - scope notice command succeeds
+    ok 7 - no private-service process remains after hooks and --scope
+    ok 8 - rename test initial permit
+    ok 9 - rename revocation observed immediately
+    ok 10 - session: permit decision
+    ok 11 - session: deny decision
+    ok 12 - session: unavailable decision
+    ok 13 - session: permit after recovery
+    ok 14 - session exits cleanly on EOF
+    ok 15 - separate root A round 1
+    ok 16 - separate root B round 1
+    ok 17 - separate root A round 2
+    ok 18 - separate root B round 2
+    ok 19 - separate root A round 3
+    ok 20 - separate root B round 3
+    ok 21 - concurrent hook worker 0
+    ok 22 - concurrent hook worker 1
+    ok 23 - concurrent hook worker 2
+    ok 24 - concurrent hook worker 3
+    ok 25 - concurrent hook worker 4
+    ok 26 - concurrent hook worker 5
+    ok 27 - concurrent hook worker 6
+    ok 28 - concurrent hook worker 7
+    ok 29 - no service process remains after concurrent hooks
+    1..29
+ok 11 - D0
+1..11

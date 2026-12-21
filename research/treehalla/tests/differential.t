@@ -119,8 +119,31 @@ my %FAULT_POLICIES = (
     'array-policy' => '[1,["pwd"]]',
 );
 
-for my $hook (@Latchguard::IMPLS) {
-    for my $service (@Latchguard::IMPLS) {
+# Shared-contract matrix: all pairings of the four base implementations, plus
+# each new implementation's own hook/service pairing and cross-pairings with
+# the shared O0 hook/service. This keeps the differential run bounded while
+# still exercising every new hook and service against a foreign peer.
+my @PAIRS;
+my @BASE = qw(R0 P0 O0 H0);
+my %IS_BASE = map { $_ => 1 } @BASE;
+for my $hook (@BASE) {
+    for my $service (@BASE) {
+        push @PAIRS, [$hook, $service]
+            if (grep { $_ eq $hook } @Latchguard::IMPLS)
+            && (grep { $_ eq $service } @Latchguard::IMPLS);
+    }
+}
+for my $impl (@Latchguard::IMPLS) {
+    next if $IS_BASE{$impl};
+    push @PAIRS, [$impl, $impl];
+    push @PAIRS, ['O0', $impl] if grep { $_ eq 'O0' } @Latchguard::IMPLS;
+    push @PAIRS, [$impl, 'O0'] if grep { $_ eq 'O0' } @Latchguard::IMPLS;
+}
+my %seen_pair;
+for my $pair (@PAIRS) {
+    my ($hook, $service) = @$pair;
+    next if $seen_pair{"$hook/$service"}++;
+    {
         subtest "${hook}hook+${service}service" => sub {
             my $plugin = Latchguard::install($hook, service => $service);
             for my $case (@CASES) {
@@ -155,7 +178,7 @@ for my $hook (@Latchguard::IMPLS) {
 # nested fields; P0 rejects repeated keys but accepts deep unknown fields.
 # O0 and H0 intentionally reject repeated keys at every depth and nesting over
 # 128 levels; this is a documented strictness deviation in DECISIONS.md.
-for my $impl (qw(O0 H0)) {
+for my $impl (grep { $_ ne 'R0' && $_ ne 'P0' } @Latchguard::IMPLS) {
     subtest "strictness-$impl" => sub {
         my $plugin = Latchguard::install($impl);
         my @strict = (
@@ -174,6 +197,20 @@ for my $impl (qw(O0 H0)) {
             my ($name, $input) = @$case;
             my ($code, $out, $err) = Latchguard::run_hook($plugin, $input);
             is_deeply([$code, $out, $err], [Latchguard::unavailable()], $name);
+        }
+        # Exact 128-container nesting boundary: root object plus 127 nested
+        # arrays is accepted; root plus 128 nested arrays is rejected.
+        {
+            my $base = '{"hook_event_name":"PreToolUse","tool_name":"Bash",'
+                . '"tool_input":{"command":"pwd"},"x":';
+            my ($code, $out, $err) = Latchguard::run_hook($plugin,
+                $base . ('[' x 127) . (']' x 127) . '}');
+            is_deeply([$code, $out, $err], [Latchguard::permit()],
+                '127 nested arrays under root accepted');
+            ($code, $out, $err) = Latchguard::run_hook($plugin,
+                $base . ('[' x 128) . (']' x 128) . '}');
+            is_deeply([$code, $out, $err], [Latchguard::unavailable()],
+                '128 nested arrays under root rejected');
         }
         # Adversarial but valid events must not stall the hook past the host
         # deadline. 30,000 unique extra keys and a 100,000-digit unused integer

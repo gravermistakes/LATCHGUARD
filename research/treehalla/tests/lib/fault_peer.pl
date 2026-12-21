@@ -159,6 +159,23 @@ while (defined(my $line = <STDIN>)) {
         } });
         next;
     }
+    if ($mode eq 'invalid-utf8-extra') {
+        print STDOUT '{"jsonrpc":"2.0","id":', encode_json($id),
+            ',"result":{"content":[{"type":"text","text":"{}"}],'
+            . '"isError":false,"extra":"', "\xFF", '"}}', "\n";
+        next;
+    }
+    if ($mode eq 'invalid-utf8-denial') {
+        my $inner = '{"hookSpecificOutput":{"hookEventName":"PreToolUse",'
+            . '"permissionDecision":"deny","permissionDecisionReason":'
+            . '"LATCHGUARD: outside authorized scope. Permitted: pwd.' . "\xFF" . '"}}';
+        $inner =~ s/\\/\\\\/g;
+        $inner =~ s/"/\\"/g;
+        print STDOUT '{"jsonrpc":"2.0","id":', encode_json($id),
+            ',"result":{"content":[{"type":"text","text":"', $inner,
+            '"}],"isError":false}}', "\n";
+        next;
+    }
     if ($mode =~ /^long-(\d+)$/) {
         my $target = $1;
         my $base = encode_json(result_reply($id, '{}'));

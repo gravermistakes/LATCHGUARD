@@ -6,7 +6,7 @@
 -- and exits 2. An eight-second timeout covers spawn, handshake and call.
 module Main (main) where
 
-import Control.Exception (SomeException, bracket, try)
+import Control.Exception (SomeException, bracket, bracketOnError, try)
 import Control.Monad (void)
 import qualified Data.ByteString as BS
 import Data.List (isPrefixOf)
@@ -71,17 +71,21 @@ encodeLine :: String -> BS.ByteString
 encodeLine text = utf8Encode (text ++ "\n")
 
 -- | Reads standard input up to limit bytes; one byte more rejects the event.
+-- Each read asks for at most the remaining allowance plus one probe byte, so
+-- no more than limit + 1 bytes are consumed from the handle.
 readStdinBounded :: Handle -> Int -> IO (Maybe BS.ByteString)
-readStdinBounded handle limit = go BS.empty
+readStdinBounded handle limit = go [] 0
   where
-    go acc = do
-      result <- tryAny (BS.hGetSome handle 8192)
+    go chunks total = do
+      let remaining = limit - total
+          requestSize = remaining + 1
+      result <- tryAny (BS.hGetSome handle requestSize)
       case result of
         Left _ -> pure Nothing
         Right chunk
-          | BS.null chunk -> pure (Just acc)
-          | BS.length acc + BS.length chunk > limit -> pure Nothing
-          | otherwise -> go (acc <> chunk)
+          | BS.null chunk -> pure (Just (BS.concat (reverse chunks)))
+          | BS.length chunk > remaining -> pure Nothing
+          | otherwise -> go (chunk : chunks) (total + BS.length chunk)
 
 parseEvent :: String -> Maybe (String, Event)
 parseEvent text = do
@@ -172,12 +176,15 @@ interpretItem item = case Json.lookupKey item "type" of
     _ -> Unavailable
   _ -> Unavailable
 
--- | Reads one response line, bounded by maxResponseLine bytes.
+-- | Reads one response line, bounded by maxResponseLine bytes. Each read asks
+-- for at most the remaining line allowance plus one probe byte.
 readResponseLine :: Handle -> IO (Maybe String)
 readResponseLine handle = go BS.empty
   where
     go acc = do
-      result <- tryAny (BS.hGetSome handle 4096)
+      let remaining = maxResponseLine - BS.length acc
+          requestSize = remaining + 1
+      result <- tryAny (BS.hGetSome handle requestSize)
       case result of
         Left _ -> pure Nothing
         Right chunk
@@ -238,20 +245,45 @@ consult service event = do
   let settings = (proc service []) {std_in = CreatePipe, std_out = CreatePipe, std_err = NoStream}
   started <-
     tryAny $ do
-      (Just hin, Just hout, _, processHandle) <- createProcess settings
-      hSetBinaryMode hin True
-      hSetBinaryMode hout True
-      pure (hin, hout, processHandle)
+      (maybeIn, maybeOut, _, processHandle) <- createProcess settings
+      case (maybeIn, maybeOut) of
+        (Just hin, Just hout) -> do
+          resources <-
+            bracketOnError
+              (pure (hin, hout, processHandle))
+              cleanup
+              (\(inHandle, outHandle, _) -> do
+                  hSetBinaryMode inHandle True
+                  hSetBinaryMode outHandle True
+                  pure (inHandle, outHandle, processHandle))
+          pure (Just resources)
+        _ -> do
+          case maybeIn of
+            Just handle -> ignoreIO (hClose handle)
+            Nothing -> pure ()
+          case maybeOut of
+            Just handle -> ignoreIO (hClose handle)
+            Nothing -> pure ()
+          ignoreIO (terminateProcess processHandle)
+          pure Nothing
   case started of
     Left _ -> pure Unavailable
-    Right resources -> do
+    Right Nothing -> pure Unavailable
+    Right (Just resources) -> do
       result <- tryAny (bracket (pure resources) cleanup (exchange event))
       pure (either (const Unavailable) id result)
 
+-- | Writes one line; returns False on any write or flush failure.
+writeLineChecked :: Handle -> String -> IO Bool
+writeLineChecked handle text = do
+  result <- tryAny $ do
+    BS.hPutStr handle (encodeLine text)
+    hFlush handle
+  pure (either (const False) (const True) result)
+
 unavailable :: IO a
 unavailable = do
-  BS.hPutStr stderr (encodeLine unavailableMessage)
-  hFlush stderr
+  _ <- writeLineChecked stderr unavailableMessage
   exitWith (ExitFailure 2)
 
 main :: IO ()
@@ -273,12 +305,10 @@ main = do
                 timed <- timeout consultTimeoutUs (consult service event)
                 case timed of
                   Just Permit -> do
-                    BS.hPutStr stdout (encodeLine "{}")
-                    hFlush stdout
-                    exitSuccess
+                    wrote <- writeLineChecked stdout "{}"
+                    if wrote then exitSuccess else unavailable
                   Just (Deny reason) -> do
-                    BS.hPutStr stderr (encodeLine reason)
-                    hFlush stderr
-                    exitWith (ExitFailure 2)
+                    wrote <- writeLineChecked stderr reason
+                    if wrote then exitWith (ExitFailure 2) else unavailable
                   _ -> unavailable
       _ -> unavailable

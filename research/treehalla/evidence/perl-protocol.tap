@@ -802,4 +802,1439 @@ ok 3 - O0
     ok 202 - RPC line of 2 MiB + 1 rejected without result
     1..202
 ok 4 - H0
-1..4
+# Subtest: R2
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 5 - R2
+# Subtest: R3
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 6 - R3
+# Subtest: T1
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 7 - T1
+# Subtest: T2
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 8 - T2
+# Subtest: X1
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 9 - X1
+# Subtest: X2
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 10 - X2
+# Subtest: D0
+    ok 1 - initialize 2024-11-05 reply
+    ok 2 - initialize 2024-11-05 id
+    ok 3 - initialize 2024-11-05 envelope
+    ok 4 - initialize 2024-11-05 echoes supported version
+    ok 5 - initialize 2024-11-05 tools capability
+    ok 6 - initialize 2024-11-05 serverInfo name and version
+    ok 7 - service 2024-11-05 exits on stdin EOF
+    ok 8 - initialize 2025-03-26 reply
+    ok 9 - initialize 2025-03-26 id
+    ok 10 - initialize 2025-03-26 envelope
+    ok 11 - initialize 2025-03-26 echoes supported version
+    ok 12 - initialize 2025-03-26 tools capability
+    ok 13 - initialize 2025-03-26 serverInfo name and version
+    ok 14 - service 2025-03-26 exits on stdin EOF
+    ok 15 - initialize 2025-06-18 reply
+    ok 16 - initialize 2025-06-18 id
+    ok 17 - initialize 2025-06-18 envelope
+    ok 18 - initialize 2025-06-18 echoes supported version
+    ok 19 - initialize 2025-06-18 tools capability
+    ok 20 - initialize 2025-06-18 serverInfo name and version
+    ok 21 - service 2025-06-18 exits on stdin EOF
+    ok 22 - initialize 2025-11-25 reply
+    ok 23 - initialize 2025-11-25 id
+    ok 24 - initialize 2025-11-25 envelope
+    ok 25 - initialize 2025-11-25 echoes supported version
+    ok 26 - initialize 2025-11-25 tools capability
+    ok 27 - initialize 2025-11-25 serverInfo name and version
+    ok 28 - service 2025-11-25 exits on stdin EOF
+    ok 29 - unknown protocol version falls back to 2025-11-25
+    ok 30 - tools/list: reply is object
+    ok 31 - tools/list: jsonrpc 2.0
+    ok 32 - tools/list: matching id
+    ok 33 - tools/list returns tools array
+    ok 34 - tools/list exposes exactly one tool
+    ok 35 - tool name is authorize
+    ok 36 - tool has a description
+    ok 37 - tool input schema matches contract
+    ok 38 - ping: reply is object
+    ok 39 - ping: jsonrpc 2.0
+    ok 40 - ping: matching id
+    ok 41 - ping returns empty result
+    ok 42 - call permitted command: reply is object
+    ok 43 - call permitted command: jsonrpc 2.0
+    ok 44 - call permitted command: matching id
+    ok 45 - call permitted command: no error
+    ok 46 - call permitted command: permit text is {}
+    ok 47 - call permitted command: isError false
+    ok 48 - call ignores extra argument fields: reply is object
+    ok 49 - call ignores extra argument fields: jsonrpc 2.0
+    ok 50 - call ignores extra argument fields: matching id
+    ok 51 - call ignores extra argument fields: no error
+    ok 52 - call ignores extra argument fields: permit text is {}
+    ok 53 - call ignores extra argument fields: isError false
+    ok 54 - call unlisted command: reply is object
+    ok 55 - call unlisted command: jsonrpc 2.0
+    ok 56 - call unlisted command: matching id
+    ok 57 - call unlisted command: no error
+    ok 58 - call unlisted command: denial JSON payload
+    ok 59 - call unlisted command: isError false
+    ok 60 - call non-Bash tool: reply is object
+    ok 61 - call non-Bash tool: jsonrpc 2.0
+    ok 62 - call non-Bash tool: matching id
+    ok 63 - call non-Bash tool: no error
+    ok 64 - call non-Bash tool: denial JSON payload
+    ok 65 - call non-Bash tool: isError false
+    ok 66 - call non-string command: reply is object
+    ok 67 - call non-string command: jsonrpc 2.0
+    ok 68 - call non-string command: matching id
+    ok 69 - call non-string command: no error
+    ok 70 - call non-string command: denial JSON payload
+    ok 71 - call non-string command: isError false
+    ok 72 - call array command: reply is object
+    ok 73 - call array command: jsonrpc 2.0
+    ok 74 - call array command: matching id
+    ok 75 - call array command: no error
+    ok 76 - call array command: denial JSON payload
+    ok 77 - call array command: isError false
+    ok 78 - call non-string tool name: reply is object
+    ok 79 - call non-string tool name: jsonrpc 2.0
+    ok 80 - call non-string tool name: matching id
+    ok 81 - call non-string tool name: no error
+    ok 82 - call non-string tool name: denial JSON payload
+    ok 83 - call non-string tool name: isError false
+    ok 84 - call composed command: reply is object
+    ok 85 - call composed command: jsonrpc 2.0
+    ok 86 - call composed command: matching id
+    ok 87 - call composed command: no error
+    ok 88 - call composed command: denial JSON payload
+    ok 89 - call composed command: isError false
+    ok 90 - call with missing arguments: reply is object
+    ok 91 - call with missing arguments: jsonrpc 2.0
+    ok 92 - call with missing arguments: matching id
+    ok 93 - call with missing arguments: no error
+    ok 94 - call with missing arguments: denial JSON payload
+    ok 95 - call with missing arguments: isError false
+    ok 96 - call with null arguments: reply is object
+    ok 97 - call with null arguments: jsonrpc 2.0
+    ok 98 - call with null arguments: matching id
+    ok 99 - call with null arguments: no error
+    ok 100 - call with null arguments: denial JSON payload
+    ok 101 - call with null arguments: isError false
+    ok 102 - call shell command denied: reply is object
+    ok 103 - call shell command denied: jsonrpc 2.0
+    ok 104 - call shell command denied: matching id
+    ok 105 - call shell command denied: no error
+    ok 106 - call shell command denied: denial JSON payload
+    ok 107 - call shell command denied: isError false
+    ok 108 - service did not execute the denied command
+    ok 109 - call after notification still answered in order: reply is object
+    ok 110 - call after notification still answered in order: jsonrpc 2.0
+    ok 111 - call after notification still answered in order: matching id
+    ok 112 - call after notification still answered in order: no error
+    ok 113 - call after notification still answered in order: permit text is {}
+    ok 114 - call after notification still answered in order: isError false
+    ok 115 - unknown tool: reply is object
+    ok 116 - unknown tool: jsonrpc 2.0
+    ok 117 - unknown tool: matching id
+    ok 118 - unknown tool: no result
+    ok 119 - unknown tool: error object
+    ok 120 - unknown tool: error code -32602
+    ok 121 - unknown method: reply is object
+    ok 122 - unknown method: jsonrpc 2.0
+    ok 123 - unknown method: matching id
+    ok 124 - unknown method: no result
+    ok 125 - unknown method: error object
+    ok 126 - unknown method: error code -32601
+    ok 127 - persistent service exits on stdin EOF
+    ok 128 - reload: initial permit: reply is object
+    ok 129 - reload: initial permit: jsonrpc 2.0
+    ok 130 - reload: initial permit: matching id
+    ok 131 - reload: initial permit: no error
+    ok 132 - reload: initial permit: permit text is {}
+    ok 133 - reload: initial permit: isError false
+    ok 134 - reload: revocation denied: reply is object
+    ok 135 - reload: revocation denied: jsonrpc 2.0
+    ok 136 - reload: revocation denied: matching id
+    ok 137 - reload: revocation denied: no error
+    ok 138 - reload: revocation denied: denial JSON payload
+    ok 139 - reload: revocation denied: isError false
+    ok 140 - reload: expanded grant permitted: reply is object
+    ok 141 - reload: expanded grant permitted: jsonrpc 2.0
+    ok 142 - reload: expanded grant permitted: matching id
+    ok 143 - reload: expanded grant permitted: no error
+    ok 144 - reload: expanded grant permitted: permit text is {}
+    ok 145 - reload: expanded grant permitted: isError false
+    ok 146 - reload: invalid policy is unavailable: reply is object
+    ok 147 - reload: invalid policy is unavailable: jsonrpc 2.0
+    ok 148 - reload: invalid policy is unavailable: matching id
+    ok 149 - reload: invalid policy is unavailable: no result
+    ok 150 - reload: invalid policy is unavailable: error object
+    ok 151 - reload: invalid policy is unavailable: error code -32603
+    ok 152 - malformed policy call: reply is object
+    ok 153 - malformed policy call: jsonrpc 2.0
+    ok 154 - malformed policy call: matching id
+    ok 155 - malformed policy error is -32603 authorization unavailable
+    ok 156 - reload: service recovers after invalid policy: reply is object
+    ok 157 - reload: service recovers after invalid policy: jsonrpc 2.0
+    ok 158 - reload: service recovers after invalid policy: matching id
+    ok 159 - reload: service recovers after invalid policy: no error
+    ok 160 - reload: service recovers after invalid policy: permit text is {}
+    ok 161 - reload: service recovers after invalid policy: isError false
+    ok 162 - array policy call: reply is object
+    ok 163 - array policy call: jsonrpc 2.0
+    ok 164 - array policy call: matching id
+    ok 165 - array policy call has no result
+    ok 166 - array policy call is -32603 authorization unavailable
+    ok 167 - duplicate-key policy call: reply is object
+    ok 168 - duplicate-key policy call: jsonrpc 2.0
+    ok 169 - duplicate-key policy call: matching id
+    ok 170 - duplicate-key policy call has no result
+    ok 171 - duplicate-key policy call is -32603 authorization unavailable
+    ok 172 - malformed policy call: reply is object
+    ok 173 - malformed policy call: jsonrpc 2.0
+    ok 174 - malformed policy call: matching id
+    ok 175 - malformed policy call has no result
+    ok 176 - malformed policy call is -32603 authorization unavailable
+    ok 177 - missing policy call: reply is object
+    ok 178 - missing policy call: jsonrpc 2.0
+    ok 179 - missing policy call: matching id
+    ok 180 - missing policy call has no result
+    ok 181 - missing policy call is -32603 authorization unavailable
+    ok 182 - oversize policy call: reply is object
+    ok 183 - oversize policy call: jsonrpc 2.0
+    ok 184 - oversize policy call: matching id
+    ok 185 - oversize policy call has no result
+    ok 186 - oversize policy call is -32603 authorization unavailable
+    ok 187 - directory policy call: reply is object
+    ok 188 - directory policy call: jsonrpc 2.0
+    ok 189 - directory policy call: matching id
+    ok 190 - directory policy call is -32603 unavailable
+    ok 191 - malformed frame produces no result
+    ok 192 - non-object JSON-RPC frame produces no result
+    ok 193 - malformed frame before initialize produces no result
+    ok 194 - request before initialize produces no result
+    ok 195 - RPC request line constructed at exact 2 MiB bound
+    ok 196 - RPC line of exactly 2 MiB accepted: reply is object
+    ok 197 - RPC line of exactly 2 MiB accepted: jsonrpc 2.0
+    ok 198 - RPC line of exactly 2 MiB accepted: matching id
+    ok 199 - RPC line of exactly 2 MiB accepted: no error
+    ok 200 - RPC line of exactly 2 MiB accepted: permit text is {}
+    ok 201 - RPC line of exactly 2 MiB accepted: isError false
+    ok 202 - RPC line of 2 MiB + 1 rejected without result
+    1..202
+ok 11 - D0
+1..11

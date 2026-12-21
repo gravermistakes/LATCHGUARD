@@ -1,22 +1,69 @@
 Binary sizes in bytes (unstripped builds; O0 keeps bounds checks; H0 -O2)
 R0 debug:
-  latchguard/target/debug/latchguard-hook 61350488
-  latchguard/target/debug/latchguard-mcp 58727200
+  latchguard/target/debug/latchguard-hook 61387544
+  latchguard/target/debug/latchguard-mcp 58762328
 R1 release:
-  latchguard/target/release/latchguard-hook 4906416
-  latchguard/target/release/latchguard-mcp 4610136
-O0 (-o:speed):
-  research/treehalla/odin/bin/latchguard-hook 377080
-  research/treehalla/odin/bin/latchguard-mcp 352072
+  latchguard/target/release/latchguard-hook 4912128
+  latchguard/target/release/latchguard-mcp 4615456
+R2 (rustc -C opt-level=3, std only):
+  research/treehalla/controls/rust-min/bin/latchguard-hook 4621360
+  research/treehalla/controls/rust-min/bin/latchguard-mcp 4565784
+R3 (rustc -C opt-level=3 + embedded Trealla):
+  research/treehalla/controls/rust-trealla/bin/latchguard-hook 4621360
+  research/treehalla/controls/rust-trealla/bin/latchguard-mcp 8185336
+O0 (odin -o:speed):
+  research/treehalla/odin/bin/latchguard-hook 372688
+  research/treehalla/odin/bin/latchguard-mcp 356208
 H0 (ghc -O2):
-  research/treehalla/controls/haskell/bin/latchguard-hook 1737328
-  research/treehalla/controls/haskell/bin/latchguard-mcp 1616336
+  research/treehalla/controls/haskell/bin/latchguard-hook 1742144
+  research/treehalla/controls/haskell/bin/latchguard-mcp 1620880
 P0 (shell launcher + SWI-Prolog runtime):
   latchguard-swipl/bin/latchguard-hook 299
   latchguard-swipl/bin/latchguard-mcp 303
-  .tooling/swipl/usr/bin/swipl 40 (wrapper script)
-  SWI-Prolog extracted runtime tree: 30M (du -sh .tooling/swipl, includes shared libraries)
-Dynamic libraries (ldd summary):
-  O0 hook: 4 lines
-  H0 hook: 5 lines
-  R1 hook: 4 lines
+  .tooling/swipl runtime tree: 30M
+T1 (Odin service + engine):
+  research/treehalla/configs/T1/bin/latchguard-hook 372688
+  research/treehalla/configs/T1/bin/latchguard-mcp 395232
+T2 (Odin service + engine):
+  research/treehalla/configs/T2/bin/latchguard-hook 372688
+  research/treehalla/configs/T2/bin/latchguard-mcp 3966984
+X1 (Odin service + engine):
+  research/treehalla/configs/X1/bin/latchguard-hook 372688
+  research/treehalla/configs/X1/bin/latchguard-mcp 416376
+X2 (Odin service + engine):
+  research/treehalla/configs/X2/bin/latchguard-hook 372688
+  research/treehalla/configs/X2/bin/latchguard-mcp 383160
+D0 (Odin service + engine):
+  research/treehalla/configs/D0/bin/latchguard-hook 372688
+  research/treehalla/configs/D0/bin/latchguard-mcp 416880
+Runtime footprints (du -sh, extracted/build trees):
+  .tooling/swipl 30M
+  .tooling/xsb 60M
+  .tooling/souffle 21M
+  .tooling/src/trealla 47M
+  .tooling/rust 727M
+  .tooling/ghc 1.2G
+  .tooling/odin 261M
+  .tooling/clang 273M
+Dynamic libraries (ldd summary, excluding linux-vdso/ld-linux):
+  latchguard/target/release/latchguard-hook:
+    libgcc_s.so.1
+    libc.so.6
+  research/treehalla/controls/haskell/bin/latchguard-hook:
+    libm.so.6
+    libgmp.so.10
+    libc.so.6
+  research/treehalla/controls/rust-min/bin/latchguard-hook:
+    libgcc_s.so.1
+    libc.so.6
+  research/treehalla/controls/rust-trealla/bin/latchguard-mcp:
+    libm.so.6
+    libgcc_s.so.1
+    libc.so.6
+  research/treehalla/odin/bin/latchguard-hook:
+    libm.so.6
+    libc.so.6
+  research/treehalla/configs/X2/bin/latchguard-mcp:
+    libm.so.6
+    libc.so.6
+    libxsb.so

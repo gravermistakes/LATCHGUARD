@@ -95,7 +95,10 @@ read_line :: proc(reader: ^Line_Reader, allocator: mem.Allocator) -> (string, Li
 			clear(&reader.pending)
 			return line, .Ok
 		}
-		n, err := os.read(os.stdin, chunk[:])
+		// Read at most the remaining allowance plus one probe byte so an
+		// oversized line is never consumed in large chunks past MAX_LINE.
+		want := min(len(chunk), MAX_LINE + 1 - len(reader.pending))
+		n, err := os.read(os.stdin, chunk[:want])
 		if n > 0 {
 			append(&reader.pending, ..chunk[:n])
 		}

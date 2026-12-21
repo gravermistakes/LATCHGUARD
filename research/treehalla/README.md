@@ -3,57 +3,76 @@
 Experimental branch `research/treehalla`, derived from LATCHGUARD v0.2.0 commit
 `07c7ab1d9f2c9808438cd2e6fdea1ee1f2b7b528`. See [SPECIFICATION.md](SPECIFICATION.md).
 
-This checkpoint adds native reimplementations of the Rust service in **Odin
-(O0)** and **Haskell (H0)** with the same external interface as Rust: a
-`latchguard-hook` binary, a private stdio `latchguard-mcp` service, a plugin
-root `policy.json`, `--scope` disclosure, and the documented hook contract.
-R0/R1 (Rust debug/release) and P0 (SWI-Prolog) remain unmodified controls.
+This checkpoint implements native and engine-backed configurations with the
+same external interface as Rust: a `latchguard-hook` binary, a private stdio
+`latchguard-mcp` service, a plugin root `policy.json`, `--scope` disclosure,
+and the documented hook contract. R0/R1 (Rust debug/release) and P0
+(SWI-Prolog) remain unmodified controls.
+
+## Configurations
+
+| ID | Stack | Engine | Integration |
+|---|---|---|---|
+| R0/R1 | Existing Rust (debug/release) | Native Rust | Production architecture (controls) |
+| R2 | Minimal Rust, std only | Native Rust | Matched lightweight architecture |
+| R3 | Minimal Rust | Trealla v4.1.9 | Embedded `libtrealla.a` |
+| P0 | Existing SWI-Prolog 9.2.9 | SWI-Prolog | Production architecture (control) |
+| O0 | Odin `-o:speed` | Native Odin | Matched lightweight architecture |
+| H0 | GHC 9.12.5 `-O2 -Wall` | Native Haskell | Matched lightweight architecture |
+| T1 | Odin | Trealla v4.1.9 | Isolated `tpl` process |
+| T2 | Odin | Trealla v4.1.9 | Embedded `libtrealla.a` |
+| X1 | Odin | XSB 5.1.0 | Isolated `xsb` process |
+| X2 | Odin | XSB 5.1.0 | Embedded `libxsb.so` via C shim |
+| D0 | Odin | Souffle 2.5 Datalog | Isolated `souffle` process |
 
 ## Layout
 
 - `odin/` — O0 implementation (`core/`, `protocol/`, `hook/`, `service/`) and
-  plugin files (`policy.json`, `hooks/`, `.claude-plugin/`).
-- `controls/haskell/` — H0 implementation (`src/`) and plugin files.
+  plugin files; `odin/engines/` — T1/T2/X1/X2/D0 services.
+- `controls/haskell/` — H0 implementation and plugin files.
+- `controls/rust-min/` — R2 minimal std-only Rust implementation.
+- `controls/rust-trealla/` — R3 minimal Rust with embedded Trealla.
+- `configs/<ID>/` — engine trusted policy programs (`prolog/policy.pl` or
+  `datalog/policy.dl`), build scripts/README and example `policy.json`.
 - `tests/` — independent core-Perl conformance suite:
   `hook.t` (existing controls), `policy.t`, `protocol.t`, `differential.t`
-  (all 16 hook/service pairings), `faults.t`, `lifecycle.t`, and
-  `lib/Latchguard.pm` + `lib/fault_peer.pl`.
+  (base pairings plus new configurations and strictness checks), `faults.t`,
+  `lifecycle.t`, and `lib/Latchguard.pm` + `lib/fault_peer.pl`.
 - `common/` — [authorization contract](common/authorization-contract.md) and
   [protocol contract](common/protocol-contract.md).
-- `benchmarks/` — `run.pl`, `methodology.md`, raw pilot CSVs and summaries.
-- `evidence/` — toolchain, test and comparison output records.
-- `DECISIONS.md` — choices, deviations and observed baseline limitations.
+- `benchmarks/` — `run.pl`, `persistent.pl`, `memory.pl`, `summarize.pl`,
+  `methodology.md`, raw CSVs and summaries.
+- `evidence/` — toolchain, test, build-time, footprint and comparison records.
+- `DECISIONS.md` — choices, deviations and baseline limitations.
+- `COMPARISON.md` — comparative evaluation and recommendation.
 
 ## Build
 
-Toolchains used here are pinned in [dependencies.lock](dependencies.lock) and
+Toolchains are pinned in [dependencies.lock](dependencies.lock) and
 [toolchains.lock](toolchains.lock). They are installed under `.tooling/` at the
 repository root (ignored by git). Reinstall them with `.tooling/setup.sh`, then
 load them with `. .tooling/env.sh`. That script also sets `LIBRARY_PATH` to
-`.tooling/lib` (contains a `libgmp.so` symlink to the runtime library) for GHC
-linking. Production sources under `latchguard/` and `latchguard-swipl/` are not
-modified.
+`.tooling/lib` (contains `libgmp.so` and `libtrealla.a` symlinks) and PATH
+includes wrappers for `tpl`, `xsb` and `souffle`. Production sources under
+`latchguard/` and `latchguard-swipl/` are not modified.
 
 ```sh
 (cd latchguard && cargo build --locked --workspace)
 (cd latchguard && cargo build --locked --release --workspace)
-make -C research/treehalla odin haskell
+make -C research/treehalla all
 ```
 
-The first Cargo test run fetches locked dev-dependencies (for example
-`fastrand v2.5.0` for `tempfile`) into the local Cargo cache. The production
-dependency set is unchanged and pinned by `Cargo.lock`.
-
-`make -C research/treehalla clean` removes only the new implementations' build
-outputs (`odin/bin/`, `controls/haskell/bin/`, `controls/haskell/build/`), which
-are ignored by git. `R1` is Cargo's default release profile; `O0` is built with
-`odin build ... -o:speed` with bounds checks kept; `H0` is built with
-`ghc -O2 -Wall`. O0 uses its native strict JSON parser and policy engine; H0
-uses GHC boot libraries only with its own strict JSON/UTF-8 code.
+`make -C research/treehalla all` builds all new configurations (`odin`,
+`haskell`, `R2`, `R3`, `T1`, `T2`, `X1`, `X2`, `D0`) and the existing Rust
+controls. `make -C research/treehalla clean` removes only new build outputs.
+O0 uses its native strict JSON parser and policy engine; H0 uses GHC boot
+libraries only; R2/R3 use std-only Rust; engine configurations validate policy
+in Odin or Rust and delegate only the exact-match decision to the trusted
+engine program. Build outputs are ignored by git.
 
 ## Verification
 
-From the repository root (with `swipl` on `PATH` for the P0 control):
+From the repository root (with `. .tooling/env.sh` loaded):
 
 ```sh
 perl research/treehalla/tests/hook.t
@@ -68,41 +87,44 @@ python3 latchguard-swipl/tests/policy_acceptance.py
 python3 latchguard-swipl/tests/compare.py latchguard
 ```
 
-The Rust test suite needs the locked `tempfile`/`fastrand` dev-dependency in
-the Cargo cache; `--offline` is omitted because that cache is not pre-populated
-in a fresh workspace.
+`TREEHALLA_IMPLS=R2,R3` restricts a suite to selected implementations. The
+Perl runner installs disposable plugin trees for each configuration and
+compares exact exit status and output streams against fixed fixtures. All six
+suites pass for every configuration in the harness (R0, P0, O0, H0, R2, R3,
+T1, T2, X1, X2, D0); R0 and P0 retain two untouched-baseline TODO
+expectations documented in [DECISIONS.md](DECISIONS.md). R1 shares the R0
+production source and is built and benchmarked.
+Raw TAP files are in `evidence/perl-*.tap`. The Rust test suite needs the
+locked `tempfile`/`fastrand` dev-dependency in the Cargo cache; `--offline` is
+omitted because that cache is not pre-populated in a fresh workspace.
 
-The Perl runner installs disposable plugin trees for R0, P0, O0 and H0 and
-compares exact exit status and output streams against fixed fixtures. Both new
-implementations pass all six Perl suites; R0 and P0 pass all shared tests with
-two untouched-baseline deviations marked `TODO` (documented in
-[DECISIONS.md](DECISIONS.md)): P0 fails to format denials with more than eight
-allow entries, and R0 accepts an unknown service protocol version from a faulty
-peer. Existing Rust tests, SWI acceptance cases and the historical R/P
-comparison also pass. See [STATUS.md](STATUS.md) and `evidence/`.
+## Benchmarks and comparison
 
-## Pilot comparison
+`benchmarks/results/cold-all.csv` (3 batches × 50 samples, 150 observations per
+configuration and workload), `persistent-all.csv` (200 observations per
+workload), `memory-all.csv` and summaries are checked in. These samples are
+below the specification minimum counts and are reported as a checkpoint
+comparison. The measured comparison and recommendation are in
+[COMPARISON.md](COMPARISON.md); key cold-hook medians (ms):
 
-`TREEHALLA_SAMPLES=10 perl research/treehalla/benchmarks/run.pl` measured cold
-hook calls for permit, deny and unavailable workloads (30 observations each):
-
-| Config | Permit median ms | Deny median ms | Unavailable median ms |
+| Config | Permit | Deny | Unavailable |
 |---|---:|---:|---:|
-| O0 (Odin) | 2.05 | 1.86 | 1.23 |
-| H0 (Haskell) | 2.79 | 2.99 | 1.78 |
-| R1 (Rust release) | 2.92 | 2.68 | 1.53 |
-| R0 (Rust debug) | 3.98 | 4.18 | 1.77 |
-| P0 (SWI-Prolog) | 90.72 | 90.88 | 42.44 |
-
-These are pilot samples below the specification's minimum sample count; see
-[methodology.md](benchmarks/methodology.md) and raw
-`benchmarks/results/pilot-o0-h0.csv`. They do not justify an architecture
-recommendation.
+| R2 | 3.41 | 3.40 | 2.46 |
+| O0 | 3.74 | 3.56 | 2.38 |
+| R1 | 4.84 | 5.56 | 2.94 |
+| H0 | 5.43 | 5.93 | 3.47 |
+| R0 | 7.59 | 7.92 | 3.13 |
+| D0 | 20.29 | 20.72 | 2.48 |
+| X2 | 31.59 | 31.84 | 2.63 |
+| R3 | 36.92 | 36.20 | 2.61 |
+| T2 | 39.27 | 41.80 | 2.71 |
+| T1 | 44.90 | 41.08 | 2.66 |
+| X1 | 97.01 | 100.38 | 2.60 |
+| P0 | 192.71 | 179.69 | 77.77 |
 
 ## Limits
 
-R2, T1, T2, X1, X2 and R3 are not implemented. Trealla v4.1.9 `tpl` builds
-standalone and runs, but engine integration (T1/T2) was not implemented; XSB
-was not installed. No sanitizer, fuzz, RSS, allocation or full-campaign
-benchmark work was done. No host acceptance or production migration claim is
-made.
+No sanitizer, fuzz, mutation-control, allocation-exhaustion, compilation-time
+for R0/R1, or full-campaign benchmark work was done. Embedded engine calls rely
+on the hook's eight-second deadline for timeout. No host Tier I acceptance or
+production migration claim is made.

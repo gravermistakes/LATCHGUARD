@@ -1,0 +1,12 @@
+Production source lines (wc -l):
+O0 shared odin core/protocol/hook/service: 1669
+H0 haskell src: 1235
+R2 rust-min src: 1478
+R3 rust-trealla src: 1733
+T1 engine service: 526 + 60 Prolog
+T2 engine service: 484 + 41 Prolog
+X1 engine service: 512 + 61 Prolog
+X2 engine service: 474 + 290 C + 72 Prolog
+D0 engine service: 501 + 19 Datalog
+P0 existing SWI host/plugin scripts (unchanged): 356
+Independent Perl verification (tests + harness): 1931

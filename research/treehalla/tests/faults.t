@@ -97,7 +97,7 @@ for my $impl (@Latchguard::IMPLS) {
             }
         }
         # Candidate-specific 256 KiB response-line bound (excluding newline).
-        if ($impl eq 'O0' || $impl eq 'H0') {
+        if ($impl ne 'R0' && $impl ne 'P0') {
             for my $case ([262143, 'accepted below bound', 1],
                           [262144, 'accepted at exact bound', 1],
                           [262145, 'rejected over bound', 0]) {
@@ -108,6 +108,19 @@ for my $impl (@Latchguard::IMPLS) {
                 my $expected = $ok ? [Latchguard::permit()] : [Latchguard::unavailable()];
                 is_deeply([$code, $out, $err], $expected,
                     "response line $size bytes $label");
+            }
+        }
+
+        # Invalid UTF-8 in a service reply must fail closed for strict
+        # implementations even when it appears in an ignored field or after
+        # the fixed denial prefix.
+        if ($impl ne 'R0' && $impl ne 'P0') {
+            for my $mode (qw(invalid-utf8-extra invalid-utf8-denial)) {
+                my $plugin = fault_plugin($impl, $mode);
+                my ($code, $out, $err) = Latchguard::run_hook($plugin,
+                    Latchguard::event(command => 'pwd'));
+                is_deeply([$code, $out, $err], [Latchguard::unavailable()],
+                    "fault mode $mode closes as unavailable");
             }
         }
 

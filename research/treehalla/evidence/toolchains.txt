@@ -1,5 +1,7 @@
 uname: Linux 7.0.0-38-generic x86_64 GNU/Linux
-hostname: m7f9dojid3
+hostname: 6tm9m2some
+cpu: Intel(R) Xeon(R) E-2386G CPU @ 3.50GHz
+nproc: 4
 rustc: rustc 1.100.0 (0ef1bc386 2026-11-09)
 cargo: cargo 1.100.0 (3acc79c0c 2026-11-05)
 ghc: The Glorious Glasgow Haskell Compilation System, version 9.12.5
@@ -10,5 +12,7 @@ perl: v5.38.2
 python3: Python 3.12.3
 trealla: Trealla Prolog (c) Infradig 2020, v4.1.9
 trealla commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
+xsb: XSB Version 5.1.0 (Green Tea) of October 3, 2026
+souffle: Version: 2.5 (2.5)
 toolchain root: .tooling (setup .tooling/setup.sh; wrappers in .tooling/bin linked from ~/.local/bin; env file .tooling/env.sh)
 note: rustc/cargo wrappers use bash to preserve hyphenated CARGO_BIN_EXE_* variables

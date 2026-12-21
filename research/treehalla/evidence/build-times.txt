@@ -1,0 +1,11 @@
+Clean build times (milliseconds, host recorded in machine.txt)
+commands: make -C research/treehalla <target> with . .tooling/env.sh
+odin 10689 ms rc=0
+haskell 2639 ms rc=0
+R2 1027 ms rc=0
+R3 930 ms rc=0
+T1 10886 ms rc=0
+T2 11006 ms rc=0
+X1 11536 ms rc=0
+X2 11775 ms rc=0
+D0 11566 ms rc=0

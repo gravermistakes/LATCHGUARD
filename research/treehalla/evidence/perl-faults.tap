@@ -13,7 +13,7 @@
     ok 12 - fault mode wrong-id-init closes as unavailable
     not ok 13 - fault mode bad-version closes as unavailable # TODO R0 baseline deviation: rmcp client accepts an unknown server protocolVersion; production Rust is not modified
     #   Failed (TODO) test 'fault mode bad-version closes as unavailable'
-    #   at tests/faults.t line 59.
+    #   at research/treehalla/tests/faults.t line 59.
     #     Structures begin differing at:
     #          $got->[0] = '0'
     #     $expected->[0] = '2'
@@ -113,9 +113,11 @@ ok 2 - P0
     ok 32 - response line 262143 bytes accepted below bound
     ok 33 - response line 262144 bytes accepted at exact bound
     ok 34 - response line 262145 bytes rejected over bound
-    ok 35 - missing service executable fails closed
-    ok 36 - non-executable service fails closed
-    1..36
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
 ok 3 - O0
 # Subtest: H0
     ok 1 - fault mode timeout closes as unavailable
@@ -152,8 +154,297 @@ ok 3 - O0
     ok 32 - response line 262143 bytes accepted below bound
     ok 33 - response line 262144 bytes accepted at exact bound
     ok 34 - response line 262145 bytes rejected over bound
-    ok 35 - missing service executable fails closed
-    ok 36 - non-executable service fails closed
-    1..36
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
 ok 4 - H0
-1..4
+# Subtest: R2
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 5 - R2
+# Subtest: R3
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 6 - R3
+# Subtest: T1
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 7 - T1
+# Subtest: T2
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 8 - T2
+# Subtest: X1
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 9 - X1
+# Subtest: X2
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 10 - X2
+# Subtest: D0
+    ok 1 - fault mode timeout closes as unavailable
+    ok 2 - timeout mode waits for the eight-second deadline
+    ok 3 - timeout mode ends near the eight-second deadline
+    ok 4 - timeout peer recorded its pid
+    ok 5 - timeout peer pid is readable
+    ok 6 - timed-out peer process did not survive the hook
+    ok 7 - fault mode crash closes as unavailable
+    ok 8 - fault mode exit-silent closes as unavailable
+    ok 9 - fault mode disconnect-init closes as unavailable
+    ok 10 - fault mode malformed-init closes as unavailable
+    ok 11 - fault mode empty-init closes as unavailable
+    ok 12 - fault mode wrong-id-init closes as unavailable
+    ok 13 - fault mode bad-version closes as unavailable
+    ok 14 - fault mode missing-server-info closes as unavailable
+    ok 15 - fault mode disconnect closes as unavailable
+    ok 16 - fault mode malformed closes as unavailable
+    ok 17 - fault mode empty-content closes as unavailable
+    ok 18 - fault mode error-flag closes as unavailable
+    ok 19 - fault mode unexpected closes as unavailable
+    ok 20 - fault mode explicit-allow closes as unavailable
+    ok 21 - fault mode extra-block closes as unavailable
+    ok 22 - fault mode wrong-id closes as unavailable
+    ok 23 - fault mode jsonrpc-error closes as unavailable
+    ok 24 - fault mode structured closes as unavailable
+    ok 25 - fault mode bad-prefix closes as unavailable
+    ok 26 - fault mode bad-decision closes as unavailable
+    ok 27 - fault mode bad-hook-event closes as unavailable
+    ok 28 - fault mode extra-denial-key closes as unavailable
+    ok 29 - fault mode extra-top-key closes as unavailable
+    ok 30 - fault mode wrong-content-type closes as unavailable
+    ok 31 - structuredContent null rejected
+    ok 32 - response line 262143 bytes accepted below bound
+    ok 33 - response line 262144 bytes accepted at exact bound
+    ok 34 - response line 262145 bytes rejected over bound
+    ok 35 - fault mode invalid-utf8-extra closes as unavailable
+    ok 36 - fault mode invalid-utf8-denial closes as unavailable
+    ok 37 - missing service executable fails closed
+    ok 38 - non-executable service fails closed
+    1..38
+ok 11 - D0
+1..11

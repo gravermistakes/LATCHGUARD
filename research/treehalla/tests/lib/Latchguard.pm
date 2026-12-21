@@ -19,7 +19,10 @@ use POSIX ();
 use Symbol qw(gensym);
 use Time::HiRes qw(time);
 
-our @IMPLS = qw(R0 P0 O0 H0);
+our @ALL_IMPLS = qw(R0 P0 O0 H0 R2 R3 T1 T2 X1 X2 D0);
+our @IMPLS = $ENV{TREEHALLA_IMPLS}
+    ? split(/,/, $ENV{TREEHALLA_IMPLS})
+    : @ALL_IMPLS;
 
 our $SCOPE_PREFIX = 'LATCHGUARD: outside authorized scope.';
 our $UNAVAILABLE = 'LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.';
@@ -75,15 +78,25 @@ sub cached_binary {
     return $cached;
 }
 
+sub impl_root {
+    my ($impl) = @_;
+    my $root = repo_root();
+    return "$root/latchguard" if $impl eq 'R0' || $impl eq 'R1';
+    return "$root/latchguard-swipl" if $impl eq 'P0';
+    return "$root/research/treehalla/odin" if $impl eq 'O0';
+    return "$root/research/treehalla/controls/haskell" if $impl eq 'H0';
+    return "$root/research/treehalla/controls/rust-min" if $impl eq 'R2';
+    return "$root/research/treehalla/controls/rust-trealla" if $impl eq 'R3';
+    return "$root/research/treehalla/configs/$impl" if $impl =~ /^(?:T1|T2|X1|X2|D0)$/;
+    die "unknown implementation $impl";
+}
+
 sub source_dir {
     my ($impl) = @_;
     my $root = repo_root();
     return "$root/latchguard/target/debug" if $impl eq 'R0';
     return "$root/latchguard/target/release" if $impl eq 'R1';
-    return "$root/latchguard-swipl/bin" if $impl eq 'P0';
-    return "$root/research/treehalla/odin/bin" if $impl eq 'O0';
-    return "$root/research/treehalla/controls/haskell/bin" if $impl eq 'H0';
-    die "unknown implementation $impl";
+    return impl_root($impl) . '/bin';
 }
 
 sub require_built {
@@ -118,6 +131,15 @@ sub install {
     }
     if ($hook_impl eq 'P0' || $service_impl eq 'P0') {
         copy_tree(repo_root() . '/latchguard-swipl/prolog', "$root/prolog");
+    }
+    for my $side ($hook_impl, $service_impl) {
+        next if $side eq 'R0' || $side eq 'R1' || $side eq 'P0';
+        my $base = impl_root($side);
+        for my $sub (qw(prolog datalog)) {
+            if (-d "$base/$sub" && !-d "$root/$sub") {
+                copy_tree("$base/$sub", "$root/$sub");
+            }
+        }
     }
     if (exists $opt{policy}) {
         if (defined $opt{policy}) {

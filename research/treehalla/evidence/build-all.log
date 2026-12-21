@@ -1,0 +1,37 @@
+make: Entering directory '/workspace/chats/e77107f55df0f5f4ee835019/research/treehalla'
+rm -rf odin/bin controls/haskell/bin controls/haskell/build
+rm -rf controls/rust-min/bin controls/rust-trealla/bin configs/*/bin
+cd /workspace/chats/e77107f55df0f5f4ee835019/latchguard && cargo build --locked --workspace
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 0.18s
+cd /workspace/chats/e77107f55df0f5f4ee835019/latchguard && cargo build --locked --release --workspace
+    Finished `release` profile [optimized] target(s) in 0.13s
+mkdir -p odin/bin
+cd odin && odin build service -out:bin/latchguard-mcp -o:speed
+cd odin && odin build hook -out:bin/latchguard-hook -o:speed
+mkdir -p controls/haskell/bin controls/haskell/build/obj
+cd controls/haskell && ghc -O2 -Wall -isrc -outputdir build/obj -o bin/latchguard-hook src/HookMain.hs
+[1 of 6] Compiling Json             ( src/Json.hs, build/obj/Json.o )
+[2 of 6] Compiling Protocol         ( src/Protocol.hs, build/obj/Protocol.o )
+[3 of 6] Compiling Utf8             ( src/Utf8.hs, build/obj/Utf8.o )
+[4 of 6] Compiling Core             ( src/Core.hs, build/obj/Core.o )
+[5 of 6] Compiling Main             ( src/HookMain.hs, build/obj/Main.o )
+[6 of 6] Linking bin/latchguard-hook
+cd controls/haskell && ghc -O2 -Wall -isrc -outputdir build/obj -o bin/latchguard-mcp src/ServiceMain.hs
+[5 of 6] Compiling Main             ( src/ServiceMain.hs, build/obj/Main.o ) [Source file changed]
+[6 of 6] Linking bin/latchguard-mcp
+bash controls/rust-min/build.sh
+bash controls/rust-trealla/build.sh
+mkdir -p configs/T1/bin
+cd odin && odin build hook -out:../configs/T1/bin/latchguard-hook -o:speed
+cd odin && odin build engines/t1 -out:../configs/T1/bin/latchguard-mcp -o:speed
+mkdir -p configs/T2/bin
+cd odin && odin build hook -out:../configs/T2/bin/latchguard-hook -o:speed
+cd odin && odin build engines/t2 -out:../configs/T2/bin/latchguard-mcp -o:speed -extra-linker-flags:"-L/workspace/chats/e77107f55df0f5f4ee835019/.tooling/lib -l:libtrealla.a -lm"
+mkdir -p configs/X1/bin
+cd odin && odin build hook -out:../configs/X1/bin/latchguard-hook -o:speed
+cd odin && odin build engines/x1 -out:../configs/X1/bin/latchguard-mcp -o:speed
+bash configs/X2/build.sh
+mkdir -p configs/D0/bin
+cd odin && odin build hook -out:../configs/D0/bin/latchguard-hook -o:speed
+cd odin && odin build engines/d0 -out:../configs/D0/bin/latchguard-mcp -o:speed
+make: Leaving directory '/workspace/chats/e77107f55df0f5f4ee835019/research/treehalla'

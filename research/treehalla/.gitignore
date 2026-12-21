@@ -2,3 +2,6 @@
 odin/bin/
 controls/haskell/bin/
 controls/haskell/build/
+controls/rust-min/bin/
+controls/rust-trealla/bin/
+configs/*/bin/

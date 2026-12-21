@@ -69,7 +69,10 @@ readLineBounded reader limit = do
                   writeIORef (lrBuffer reader) BS.empty
                   pure (LineOk buffer)
             else do
-              result <- tryAny (BS.hGetSome (lrHandle reader) 8192)
+              -- Ask for at most the remaining line allowance plus one probe
+              -- byte so an oversized line cannot consume extra input.
+              let requestSize = limit - BS.length buffer + 1
+              result <- tryAny (BS.hGetSome (lrHandle reader) requestSize)
               case result of
                 Left _ -> pure LineError
                 Right chunk
@@ -97,9 +100,12 @@ runScope = do
       pure $ case policy of
         Just allow -> notice allow
         Nothing -> unavailableMessage
-  BS.hPutStr stdout (utf8Encode (output ++ "\n"))
-  hFlush stdout
-  exitSuccess
+  result <- tryAny $ do
+    BS.hPutStr stdout (utf8Encode (output ++ "\n"))
+    hFlush stdout
+  case result of
+    Left _ -> exitWith (ExitFailure 1)
+    Right _ -> exitSuccess
 
 runServer :: IO ()
 runServer = do

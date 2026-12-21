@@ -148,7 +148,7 @@ ok 1 - R0
     ok 21 - P0 maximum 64 entries permits last entry
     not ok 22 - 64 entries denial quotes first eight and counts rest # TODO P0 baseline defect: policy:scope_message/2 calls append/3 without importing library(lists); production SWI code is not modified
     #   Failed (TODO) test '64 entries denial quotes first eight and counts rest'
-    #   at tests/policy.t line 23.
+    #   at research/treehalla/tests/policy.t line 23.
     #     Structures begin differing at:
     #          $got->[2] = 'LATCHGUARD: authorization unavailable. The operator policy could not be read, parsed or validated. No command is authorized.
     #     '
@@ -509,4 +509,886 @@ ok 3 - O0
     ok 123 - cwd independence: --scope uses installation policy
     1..123
 ok 4 - H0
-1..4
+# Subtest: R2
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - R2 empty allow denies every request
+    ok 17 - R2 empty allow with spacing and field order
+    ok 18 - R2 pretty-printed policy accepted
+    ok 19 - R2 escaped member names and values
+    ok 20 - R2 token character set
+    ok 21 - R2 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - R2 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - R2 policy of exactly 65536 bytes accepted
+    ok 27 - R2 invalid policy: 65 entries
+    ok 28 - R2 invalid policy: BOM prefix
+    ok 29 - R2 invalid policy: allow entry 129 bytes
+    ok 30 - R2 invalid policy: allow entry array
+    ok 31 - R2 invalid policy: allow entry bool
+    ok 32 - R2 invalid policy: allow entry null
+    ok 33 - R2 invalid policy: allow entry number
+    ok 34 - R2 invalid policy: allow null
+    ok 35 - R2 invalid policy: allow number
+    ok 36 - R2 invalid policy: allow object
+    ok 37 - R2 invalid policy: allow string
+    ok 38 - R2 invalid policy: array policy
+    ok 39 - R2 invalid policy: boolean root
+    ok 40 - R2 invalid policy: case sensitive catalogue
+    ok 41 - R2 invalid policy: closing brace only
+    ok 42 - R2 invalid policy: double inner space
+    ok 43 - R2 invalid policy: duplicate allow entry
+    ok 44 - R2 invalid policy: duplicate allow key
+    ok 45 - R2 invalid policy: duplicate version key
+    ok 46 - R2 invalid policy: empty allow entry
+    ok 47 - R2 invalid policy: empty array policy
+    ok 48 - R2 invalid policy: empty object
+    ok 49 - R2 invalid policy: empty policy file
+    ok 50 - R2 invalid policy: git porcelain
+    ok 51 - R2 invalid policy: missing allow
+    ok 52 - R2 invalid policy: missing brace
+    ok 53 - R2 invalid policy: missing version
+    ok 54 - R2 invalid policy: null root
+    ok 55 - R2 invalid policy: number root
+    ok 56 - R2 invalid policy: overlong UTF-8 in entry
+    ok 57 - R2 invalid policy: policy 65537 bytes
+    ok 58 - R2 invalid policy: printf NUL escape token
+    ok 59 - R2 invalid policy: printf and command
+    ok 60 - R2 invalid policy: printf command substitution
+    ok 61 - R2 invalid policy: printf dot
+    ok 62 - R2 invalid policy: printf double space
+    ok 63 - R2 invalid policy: printf format
+    ok 64 - R2 invalid policy: printf hyphen
+    ok 65 - R2 invalid policy: printf lone high surrogate
+    ok 66 - R2 invalid policy: printf lone low surrogate
+    ok 67 - R2 invalid policy: printf missing token
+    ok 68 - R2 invalid policy: printf newline token
+    ok 69 - R2 invalid policy: printf non-ascii token
+    ok 70 - R2 invalid policy: printf paired surrogate
+    ok 71 - R2 invalid policy: printf tab token
+    ok 72 - R2 invalid policy: printf trailing space
+    ok 73 - R2 invalid policy: printf two tokens
+    ok 74 - R2 invalid policy: raw NUL in policy string
+    ok 75 - R2 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - R2 invalid policy: sh wrapper
+    ok 77 - R2 invalid policy: shell and
+    ok 78 - R2 invalid policy: shell pipe
+    ok 79 - R2 invalid policy: shell semicolon
+    ok 80 - R2 invalid policy: string root
+    ok 81 - R2 invalid policy: surrogate UTF-8 in entry
+    ok 82 - R2 invalid policy: trailing comma
+    ok 83 - R2 invalid policy: trailing junk
+    ok 84 - R2 invalid policy: trailing raw NUL
+    ok 85 - R2 invalid policy: trailing value
+    ok 86 - R2 invalid policy: unclosed object
+    ok 87 - R2 invalid policy: unknown error field
+    ok 88 - R2 invalid policy: unknown field
+    ok 89 - R2 invalid policy: untrimmed leading space
+    ok 90 - R2 invalid policy: untrimmed trailing space
+    ok 91 - R2 invalid policy: version 0
+    ok 92 - R2 invalid policy: version 2
+    ok 93 - R2 invalid policy: version array
+    ok 94 - R2 invalid policy: version exponent
+    ok 95 - R2 invalid policy: version float
+    ok 96 - R2 invalid policy: version huge
+    ok 97 - R2 invalid policy: version negative
+    ok 98 - R2 invalid policy: version null
+    ok 99 - R2 invalid policy: version overflow
+    ok 100 - R2 invalid policy: version string
+    ok 101 - R2 invalid policy: version true
+    ok 102 - R2 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 5 - R2
+# Subtest: R3
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - R3 empty allow denies every request
+    ok 17 - R3 empty allow with spacing and field order
+    ok 18 - R3 pretty-printed policy accepted
+    ok 19 - R3 escaped member names and values
+    ok 20 - R3 token character set
+    ok 21 - R3 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - R3 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - R3 policy of exactly 65536 bytes accepted
+    ok 27 - R3 invalid policy: 65 entries
+    ok 28 - R3 invalid policy: BOM prefix
+    ok 29 - R3 invalid policy: allow entry 129 bytes
+    ok 30 - R3 invalid policy: allow entry array
+    ok 31 - R3 invalid policy: allow entry bool
+    ok 32 - R3 invalid policy: allow entry null
+    ok 33 - R3 invalid policy: allow entry number
+    ok 34 - R3 invalid policy: allow null
+    ok 35 - R3 invalid policy: allow number
+    ok 36 - R3 invalid policy: allow object
+    ok 37 - R3 invalid policy: allow string
+    ok 38 - R3 invalid policy: array policy
+    ok 39 - R3 invalid policy: boolean root
+    ok 40 - R3 invalid policy: case sensitive catalogue
+    ok 41 - R3 invalid policy: closing brace only
+    ok 42 - R3 invalid policy: double inner space
+    ok 43 - R3 invalid policy: duplicate allow entry
+    ok 44 - R3 invalid policy: duplicate allow key
+    ok 45 - R3 invalid policy: duplicate version key
+    ok 46 - R3 invalid policy: empty allow entry
+    ok 47 - R3 invalid policy: empty array policy
+    ok 48 - R3 invalid policy: empty object
+    ok 49 - R3 invalid policy: empty policy file
+    ok 50 - R3 invalid policy: git porcelain
+    ok 51 - R3 invalid policy: missing allow
+    ok 52 - R3 invalid policy: missing brace
+    ok 53 - R3 invalid policy: missing version
+    ok 54 - R3 invalid policy: null root
+    ok 55 - R3 invalid policy: number root
+    ok 56 - R3 invalid policy: overlong UTF-8 in entry
+    ok 57 - R3 invalid policy: policy 65537 bytes
+    ok 58 - R3 invalid policy: printf NUL escape token
+    ok 59 - R3 invalid policy: printf and command
+    ok 60 - R3 invalid policy: printf command substitution
+    ok 61 - R3 invalid policy: printf dot
+    ok 62 - R3 invalid policy: printf double space
+    ok 63 - R3 invalid policy: printf format
+    ok 64 - R3 invalid policy: printf hyphen
+    ok 65 - R3 invalid policy: printf lone high surrogate
+    ok 66 - R3 invalid policy: printf lone low surrogate
+    ok 67 - R3 invalid policy: printf missing token
+    ok 68 - R3 invalid policy: printf newline token
+    ok 69 - R3 invalid policy: printf non-ascii token
+    ok 70 - R3 invalid policy: printf paired surrogate
+    ok 71 - R3 invalid policy: printf tab token
+    ok 72 - R3 invalid policy: printf trailing space
+    ok 73 - R3 invalid policy: printf two tokens
+    ok 74 - R3 invalid policy: raw NUL in policy string
+    ok 75 - R3 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - R3 invalid policy: sh wrapper
+    ok 77 - R3 invalid policy: shell and
+    ok 78 - R3 invalid policy: shell pipe
+    ok 79 - R3 invalid policy: shell semicolon
+    ok 80 - R3 invalid policy: string root
+    ok 81 - R3 invalid policy: surrogate UTF-8 in entry
+    ok 82 - R3 invalid policy: trailing comma
+    ok 83 - R3 invalid policy: trailing junk
+    ok 84 - R3 invalid policy: trailing raw NUL
+    ok 85 - R3 invalid policy: trailing value
+    ok 86 - R3 invalid policy: unclosed object
+    ok 87 - R3 invalid policy: unknown error field
+    ok 88 - R3 invalid policy: unknown field
+    ok 89 - R3 invalid policy: untrimmed leading space
+    ok 90 - R3 invalid policy: untrimmed trailing space
+    ok 91 - R3 invalid policy: version 0
+    ok 92 - R3 invalid policy: version 2
+    ok 93 - R3 invalid policy: version array
+    ok 94 - R3 invalid policy: version exponent
+    ok 95 - R3 invalid policy: version float
+    ok 96 - R3 invalid policy: version huge
+    ok 97 - R3 invalid policy: version negative
+    ok 98 - R3 invalid policy: version null
+    ok 99 - R3 invalid policy: version overflow
+    ok 100 - R3 invalid policy: version string
+    ok 101 - R3 invalid policy: version true
+    ok 102 - R3 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 6 - R3
+# Subtest: T1
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - T1 empty allow denies every request
+    ok 17 - T1 empty allow with spacing and field order
+    ok 18 - T1 pretty-printed policy accepted
+    ok 19 - T1 escaped member names and values
+    ok 20 - T1 token character set
+    ok 21 - T1 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - T1 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - T1 policy of exactly 65536 bytes accepted
+    ok 27 - T1 invalid policy: 65 entries
+    ok 28 - T1 invalid policy: BOM prefix
+    ok 29 - T1 invalid policy: allow entry 129 bytes
+    ok 30 - T1 invalid policy: allow entry array
+    ok 31 - T1 invalid policy: allow entry bool
+    ok 32 - T1 invalid policy: allow entry null
+    ok 33 - T1 invalid policy: allow entry number
+    ok 34 - T1 invalid policy: allow null
+    ok 35 - T1 invalid policy: allow number
+    ok 36 - T1 invalid policy: allow object
+    ok 37 - T1 invalid policy: allow string
+    ok 38 - T1 invalid policy: array policy
+    ok 39 - T1 invalid policy: boolean root
+    ok 40 - T1 invalid policy: case sensitive catalogue
+    ok 41 - T1 invalid policy: closing brace only
+    ok 42 - T1 invalid policy: double inner space
+    ok 43 - T1 invalid policy: duplicate allow entry
+    ok 44 - T1 invalid policy: duplicate allow key
+    ok 45 - T1 invalid policy: duplicate version key
+    ok 46 - T1 invalid policy: empty allow entry
+    ok 47 - T1 invalid policy: empty array policy
+    ok 48 - T1 invalid policy: empty object
+    ok 49 - T1 invalid policy: empty policy file
+    ok 50 - T1 invalid policy: git porcelain
+    ok 51 - T1 invalid policy: missing allow
+    ok 52 - T1 invalid policy: missing brace
+    ok 53 - T1 invalid policy: missing version
+    ok 54 - T1 invalid policy: null root
+    ok 55 - T1 invalid policy: number root
+    ok 56 - T1 invalid policy: overlong UTF-8 in entry
+    ok 57 - T1 invalid policy: policy 65537 bytes
+    ok 58 - T1 invalid policy: printf NUL escape token
+    ok 59 - T1 invalid policy: printf and command
+    ok 60 - T1 invalid policy: printf command substitution
+    ok 61 - T1 invalid policy: printf dot
+    ok 62 - T1 invalid policy: printf double space
+    ok 63 - T1 invalid policy: printf format
+    ok 64 - T1 invalid policy: printf hyphen
+    ok 65 - T1 invalid policy: printf lone high surrogate
+    ok 66 - T1 invalid policy: printf lone low surrogate
+    ok 67 - T1 invalid policy: printf missing token
+    ok 68 - T1 invalid policy: printf newline token
+    ok 69 - T1 invalid policy: printf non-ascii token
+    ok 70 - T1 invalid policy: printf paired surrogate
+    ok 71 - T1 invalid policy: printf tab token
+    ok 72 - T1 invalid policy: printf trailing space
+    ok 73 - T1 invalid policy: printf two tokens
+    ok 74 - T1 invalid policy: raw NUL in policy string
+    ok 75 - T1 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - T1 invalid policy: sh wrapper
+    ok 77 - T1 invalid policy: shell and
+    ok 78 - T1 invalid policy: shell pipe
+    ok 79 - T1 invalid policy: shell semicolon
+    ok 80 - T1 invalid policy: string root
+    ok 81 - T1 invalid policy: surrogate UTF-8 in entry
+    ok 82 - T1 invalid policy: trailing comma
+    ok 83 - T1 invalid policy: trailing junk
+    ok 84 - T1 invalid policy: trailing raw NUL
+    ok 85 - T1 invalid policy: trailing value
+    ok 86 - T1 invalid policy: unclosed object
+    ok 87 - T1 invalid policy: unknown error field
+    ok 88 - T1 invalid policy: unknown field
+    ok 89 - T1 invalid policy: untrimmed leading space
+    ok 90 - T1 invalid policy: untrimmed trailing space
+    ok 91 - T1 invalid policy: version 0
+    ok 92 - T1 invalid policy: version 2
+    ok 93 - T1 invalid policy: version array
+    ok 94 - T1 invalid policy: version exponent
+    ok 95 - T1 invalid policy: version float
+    ok 96 - T1 invalid policy: version huge
+    ok 97 - T1 invalid policy: version negative
+    ok 98 - T1 invalid policy: version null
+    ok 99 - T1 invalid policy: version overflow
+    ok 100 - T1 invalid policy: version string
+    ok 101 - T1 invalid policy: version true
+    ok 102 - T1 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 7 - T1
+# Subtest: T2
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - T2 empty allow denies every request
+    ok 17 - T2 empty allow with spacing and field order
+    ok 18 - T2 pretty-printed policy accepted
+    ok 19 - T2 escaped member names and values
+    ok 20 - T2 token character set
+    ok 21 - T2 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - T2 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - T2 policy of exactly 65536 bytes accepted
+    ok 27 - T2 invalid policy: 65 entries
+    ok 28 - T2 invalid policy: BOM prefix
+    ok 29 - T2 invalid policy: allow entry 129 bytes
+    ok 30 - T2 invalid policy: allow entry array
+    ok 31 - T2 invalid policy: allow entry bool
+    ok 32 - T2 invalid policy: allow entry null
+    ok 33 - T2 invalid policy: allow entry number
+    ok 34 - T2 invalid policy: allow null
+    ok 35 - T2 invalid policy: allow number
+    ok 36 - T2 invalid policy: allow object
+    ok 37 - T2 invalid policy: allow string
+    ok 38 - T2 invalid policy: array policy
+    ok 39 - T2 invalid policy: boolean root
+    ok 40 - T2 invalid policy: case sensitive catalogue
+    ok 41 - T2 invalid policy: closing brace only
+    ok 42 - T2 invalid policy: double inner space
+    ok 43 - T2 invalid policy: duplicate allow entry
+    ok 44 - T2 invalid policy: duplicate allow key
+    ok 45 - T2 invalid policy: duplicate version key
+    ok 46 - T2 invalid policy: empty allow entry
+    ok 47 - T2 invalid policy: empty array policy
+    ok 48 - T2 invalid policy: empty object
+    ok 49 - T2 invalid policy: empty policy file
+    ok 50 - T2 invalid policy: git porcelain
+    ok 51 - T2 invalid policy: missing allow
+    ok 52 - T2 invalid policy: missing brace
+    ok 53 - T2 invalid policy: missing version
+    ok 54 - T2 invalid policy: null root
+    ok 55 - T2 invalid policy: number root
+    ok 56 - T2 invalid policy: overlong UTF-8 in entry
+    ok 57 - T2 invalid policy: policy 65537 bytes
+    ok 58 - T2 invalid policy: printf NUL escape token
+    ok 59 - T2 invalid policy: printf and command
+    ok 60 - T2 invalid policy: printf command substitution
+    ok 61 - T2 invalid policy: printf dot
+    ok 62 - T2 invalid policy: printf double space
+    ok 63 - T2 invalid policy: printf format
+    ok 64 - T2 invalid policy: printf hyphen
+    ok 65 - T2 invalid policy: printf lone high surrogate
+    ok 66 - T2 invalid policy: printf lone low surrogate
+    ok 67 - T2 invalid policy: printf missing token
+    ok 68 - T2 invalid policy: printf newline token
+    ok 69 - T2 invalid policy: printf non-ascii token
+    ok 70 - T2 invalid policy: printf paired surrogate
+    ok 71 - T2 invalid policy: printf tab token
+    ok 72 - T2 invalid policy: printf trailing space
+    ok 73 - T2 invalid policy: printf two tokens
+    ok 74 - T2 invalid policy: raw NUL in policy string
+    ok 75 - T2 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - T2 invalid policy: sh wrapper
+    ok 77 - T2 invalid policy: shell and
+    ok 78 - T2 invalid policy: shell pipe
+    ok 79 - T2 invalid policy: shell semicolon
+    ok 80 - T2 invalid policy: string root
+    ok 81 - T2 invalid policy: surrogate UTF-8 in entry
+    ok 82 - T2 invalid policy: trailing comma
+    ok 83 - T2 invalid policy: trailing junk
+    ok 84 - T2 invalid policy: trailing raw NUL
+    ok 85 - T2 invalid policy: trailing value
+    ok 86 - T2 invalid policy: unclosed object
+    ok 87 - T2 invalid policy: unknown error field
+    ok 88 - T2 invalid policy: unknown field
+    ok 89 - T2 invalid policy: untrimmed leading space
+    ok 90 - T2 invalid policy: untrimmed trailing space
+    ok 91 - T2 invalid policy: version 0
+    ok 92 - T2 invalid policy: version 2
+    ok 93 - T2 invalid policy: version array
+    ok 94 - T2 invalid policy: version exponent
+    ok 95 - T2 invalid policy: version float
+    ok 96 - T2 invalid policy: version huge
+    ok 97 - T2 invalid policy: version negative
+    ok 98 - T2 invalid policy: version null
+    ok 99 - T2 invalid policy: version overflow
+    ok 100 - T2 invalid policy: version string
+    ok 101 - T2 invalid policy: version true
+    ok 102 - T2 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 8 - T2
+# Subtest: X1
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - X1 empty allow denies every request
+    ok 17 - X1 empty allow with spacing and field order
+    ok 18 - X1 pretty-printed policy accepted
+    ok 19 - X1 escaped member names and values
+    ok 20 - X1 token character set
+    ok 21 - X1 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - X1 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - X1 policy of exactly 65536 bytes accepted
+    ok 27 - X1 invalid policy: 65 entries
+    ok 28 - X1 invalid policy: BOM prefix
+    ok 29 - X1 invalid policy: allow entry 129 bytes
+    ok 30 - X1 invalid policy: allow entry array
+    ok 31 - X1 invalid policy: allow entry bool
+    ok 32 - X1 invalid policy: allow entry null
+    ok 33 - X1 invalid policy: allow entry number
+    ok 34 - X1 invalid policy: allow null
+    ok 35 - X1 invalid policy: allow number
+    ok 36 - X1 invalid policy: allow object
+    ok 37 - X1 invalid policy: allow string
+    ok 38 - X1 invalid policy: array policy
+    ok 39 - X1 invalid policy: boolean root
+    ok 40 - X1 invalid policy: case sensitive catalogue
+    ok 41 - X1 invalid policy: closing brace only
+    ok 42 - X1 invalid policy: double inner space
+    ok 43 - X1 invalid policy: duplicate allow entry
+    ok 44 - X1 invalid policy: duplicate allow key
+    ok 45 - X1 invalid policy: duplicate version key
+    ok 46 - X1 invalid policy: empty allow entry
+    ok 47 - X1 invalid policy: empty array policy
+    ok 48 - X1 invalid policy: empty object
+    ok 49 - X1 invalid policy: empty policy file
+    ok 50 - X1 invalid policy: git porcelain
+    ok 51 - X1 invalid policy: missing allow
+    ok 52 - X1 invalid policy: missing brace
+    ok 53 - X1 invalid policy: missing version
+    ok 54 - X1 invalid policy: null root
+    ok 55 - X1 invalid policy: number root
+    ok 56 - X1 invalid policy: overlong UTF-8 in entry
+    ok 57 - X1 invalid policy: policy 65537 bytes
+    ok 58 - X1 invalid policy: printf NUL escape token
+    ok 59 - X1 invalid policy: printf and command
+    ok 60 - X1 invalid policy: printf command substitution
+    ok 61 - X1 invalid policy: printf dot
+    ok 62 - X1 invalid policy: printf double space
+    ok 63 - X1 invalid policy: printf format
+    ok 64 - X1 invalid policy: printf hyphen
+    ok 65 - X1 invalid policy: printf lone high surrogate
+    ok 66 - X1 invalid policy: printf lone low surrogate
+    ok 67 - X1 invalid policy: printf missing token
+    ok 68 - X1 invalid policy: printf newline token
+    ok 69 - X1 invalid policy: printf non-ascii token
+    ok 70 - X1 invalid policy: printf paired surrogate
+    ok 71 - X1 invalid policy: printf tab token
+    ok 72 - X1 invalid policy: printf trailing space
+    ok 73 - X1 invalid policy: printf two tokens
+    ok 74 - X1 invalid policy: raw NUL in policy string
+    ok 75 - X1 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - X1 invalid policy: sh wrapper
+    ok 77 - X1 invalid policy: shell and
+    ok 78 - X1 invalid policy: shell pipe
+    ok 79 - X1 invalid policy: shell semicolon
+    ok 80 - X1 invalid policy: string root
+    ok 81 - X1 invalid policy: surrogate UTF-8 in entry
+    ok 82 - X1 invalid policy: trailing comma
+    ok 83 - X1 invalid policy: trailing junk
+    ok 84 - X1 invalid policy: trailing raw NUL
+    ok 85 - X1 invalid policy: trailing value
+    ok 86 - X1 invalid policy: unclosed object
+    ok 87 - X1 invalid policy: unknown error field
+    ok 88 - X1 invalid policy: unknown field
+    ok 89 - X1 invalid policy: untrimmed leading space
+    ok 90 - X1 invalid policy: untrimmed trailing space
+    ok 91 - X1 invalid policy: version 0
+    ok 92 - X1 invalid policy: version 2
+    ok 93 - X1 invalid policy: version array
+    ok 94 - X1 invalid policy: version exponent
+    ok 95 - X1 invalid policy: version float
+    ok 96 - X1 invalid policy: version huge
+    ok 97 - X1 invalid policy: version negative
+    ok 98 - X1 invalid policy: version null
+    ok 99 - X1 invalid policy: version overflow
+    ok 100 - X1 invalid policy: version string
+    ok 101 - X1 invalid policy: version true
+    ok 102 - X1 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 9 - X1
+# Subtest: X2
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - X2 empty allow denies every request
+    ok 17 - X2 empty allow with spacing and field order
+    ok 18 - X2 pretty-printed policy accepted
+    ok 19 - X2 escaped member names and values
+    ok 20 - X2 token character set
+    ok 21 - X2 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - X2 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - X2 policy of exactly 65536 bytes accepted
+    ok 27 - X2 invalid policy: 65 entries
+    ok 28 - X2 invalid policy: BOM prefix
+    ok 29 - X2 invalid policy: allow entry 129 bytes
+    ok 30 - X2 invalid policy: allow entry array
+    ok 31 - X2 invalid policy: allow entry bool
+    ok 32 - X2 invalid policy: allow entry null
+    ok 33 - X2 invalid policy: allow entry number
+    ok 34 - X2 invalid policy: allow null
+    ok 35 - X2 invalid policy: allow number
+    ok 36 - X2 invalid policy: allow object
+    ok 37 - X2 invalid policy: allow string
+    ok 38 - X2 invalid policy: array policy
+    ok 39 - X2 invalid policy: boolean root
+    ok 40 - X2 invalid policy: case sensitive catalogue
+    ok 41 - X2 invalid policy: closing brace only
+    ok 42 - X2 invalid policy: double inner space
+    ok 43 - X2 invalid policy: duplicate allow entry
+    ok 44 - X2 invalid policy: duplicate allow key
+    ok 45 - X2 invalid policy: duplicate version key
+    ok 46 - X2 invalid policy: empty allow entry
+    ok 47 - X2 invalid policy: empty array policy
+    ok 48 - X2 invalid policy: empty object
+    ok 49 - X2 invalid policy: empty policy file
+    ok 50 - X2 invalid policy: git porcelain
+    ok 51 - X2 invalid policy: missing allow
+    ok 52 - X2 invalid policy: missing brace
+    ok 53 - X2 invalid policy: missing version
+    ok 54 - X2 invalid policy: null root
+    ok 55 - X2 invalid policy: number root
+    ok 56 - X2 invalid policy: overlong UTF-8 in entry
+    ok 57 - X2 invalid policy: policy 65537 bytes
+    ok 58 - X2 invalid policy: printf NUL escape token
+    ok 59 - X2 invalid policy: printf and command
+    ok 60 - X2 invalid policy: printf command substitution
+    ok 61 - X2 invalid policy: printf dot
+    ok 62 - X2 invalid policy: printf double space
+    ok 63 - X2 invalid policy: printf format
+    ok 64 - X2 invalid policy: printf hyphen
+    ok 65 - X2 invalid policy: printf lone high surrogate
+    ok 66 - X2 invalid policy: printf lone low surrogate
+    ok 67 - X2 invalid policy: printf missing token
+    ok 68 - X2 invalid policy: printf newline token
+    ok 69 - X2 invalid policy: printf non-ascii token
+    ok 70 - X2 invalid policy: printf paired surrogate
+    ok 71 - X2 invalid policy: printf tab token
+    ok 72 - X2 invalid policy: printf trailing space
+    ok 73 - X2 invalid policy: printf two tokens
+    ok 74 - X2 invalid policy: raw NUL in policy string
+    ok 75 - X2 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - X2 invalid policy: sh wrapper
+    ok 77 - X2 invalid policy: shell and
+    ok 78 - X2 invalid policy: shell pipe
+    ok 79 - X2 invalid policy: shell semicolon
+    ok 80 - X2 invalid policy: string root
+    ok 81 - X2 invalid policy: surrogate UTF-8 in entry
+    ok 82 - X2 invalid policy: trailing comma
+    ok 83 - X2 invalid policy: trailing junk
+    ok 84 - X2 invalid policy: trailing raw NUL
+    ok 85 - X2 invalid policy: trailing value
+    ok 86 - X2 invalid policy: unclosed object
+    ok 87 - X2 invalid policy: unknown error field
+    ok 88 - X2 invalid policy: unknown field
+    ok 89 - X2 invalid policy: untrimmed leading space
+    ok 90 - X2 invalid policy: untrimmed trailing space
+    ok 91 - X2 invalid policy: version 0
+    ok 92 - X2 invalid policy: version 2
+    ok 93 - X2 invalid policy: version array
+    ok 94 - X2 invalid policy: version exponent
+    ok 95 - X2 invalid policy: version float
+    ok 96 - X2 invalid policy: version huge
+    ok 97 - X2 invalid policy: version negative
+    ok 98 - X2 invalid policy: version null
+    ok 99 - X2 invalid policy: version overflow
+    ok 100 - X2 invalid policy: version string
+    ok 101 - X2 invalid policy: version true
+    ok 102 - X2 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 10 - X2
+# Subtest: D0
+    ok 1 - example permits 'pwd'
+    ok 2 - example permits 'git status'
+    ok 3 - example permits 'git status --short'
+    ok 4 - example permits 'printf LATCHGUARD_OK'
+    ok 5 - unlisted command denied 'ls'
+    ok 6 - unlisted command denied 'pwd '
+    ok 7 - unlisted command denied ' pwd'
+    ok 8 - unlisted command denied 'PWD'
+    ok 9 - unlisted command denied 'git status --porcelain'
+    ok 10 - unlisted command denied 'printf OTHER'
+    ok 11 - unlisted command denied 'printf LATCHGUARD_OK && pwd'
+    ok 12 - unlisted command denied 'pwd; id'
+    ok 13 - unlisted command denied '$(pwd)'
+    ok 14 - unlisted command denied 'printf $(id)'
+    ok 15 - unlisted command denied 'printf LATCHGUARD_'
+    ok 16 - D0 empty allow denies every request
+    ok 17 - D0 empty allow with spacing and field order
+    ok 18 - D0 pretty-printed policy accepted
+    ok 19 - D0 escaped member names and values
+    ok 20 - D0 token character set
+    ok 21 - D0 maximum 64 entries permits last entry
+    ok 22 - 64 entries denial quotes first eight and counts rest
+    ok 23 - 64 entries notice lists all
+    ok 24 - D0 entry of exactly 128 bytes accepted
+    ok 25 - 128-byte entry appears in notice
+    ok 26 - D0 policy of exactly 65536 bytes accepted
+    ok 27 - D0 invalid policy: 65 entries
+    ok 28 - D0 invalid policy: BOM prefix
+    ok 29 - D0 invalid policy: allow entry 129 bytes
+    ok 30 - D0 invalid policy: allow entry array
+    ok 31 - D0 invalid policy: allow entry bool
+    ok 32 - D0 invalid policy: allow entry null
+    ok 33 - D0 invalid policy: allow entry number
+    ok 34 - D0 invalid policy: allow null
+    ok 35 - D0 invalid policy: allow number
+    ok 36 - D0 invalid policy: allow object
+    ok 37 - D0 invalid policy: allow string
+    ok 38 - D0 invalid policy: array policy
+    ok 39 - D0 invalid policy: boolean root
+    ok 40 - D0 invalid policy: case sensitive catalogue
+    ok 41 - D0 invalid policy: closing brace only
+    ok 42 - D0 invalid policy: double inner space
+    ok 43 - D0 invalid policy: duplicate allow entry
+    ok 44 - D0 invalid policy: duplicate allow key
+    ok 45 - D0 invalid policy: duplicate version key
+    ok 46 - D0 invalid policy: empty allow entry
+    ok 47 - D0 invalid policy: empty array policy
+    ok 48 - D0 invalid policy: empty object
+    ok 49 - D0 invalid policy: empty policy file
+    ok 50 - D0 invalid policy: git porcelain
+    ok 51 - D0 invalid policy: missing allow
+    ok 52 - D0 invalid policy: missing brace
+    ok 53 - D0 invalid policy: missing version
+    ok 54 - D0 invalid policy: null root
+    ok 55 - D0 invalid policy: number root
+    ok 56 - D0 invalid policy: overlong UTF-8 in entry
+    ok 57 - D0 invalid policy: policy 65537 bytes
+    ok 58 - D0 invalid policy: printf NUL escape token
+    ok 59 - D0 invalid policy: printf and command
+    ok 60 - D0 invalid policy: printf command substitution
+    ok 61 - D0 invalid policy: printf dot
+    ok 62 - D0 invalid policy: printf double space
+    ok 63 - D0 invalid policy: printf format
+    ok 64 - D0 invalid policy: printf hyphen
+    ok 65 - D0 invalid policy: printf lone high surrogate
+    ok 66 - D0 invalid policy: printf lone low surrogate
+    ok 67 - D0 invalid policy: printf missing token
+    ok 68 - D0 invalid policy: printf newline token
+    ok 69 - D0 invalid policy: printf non-ascii token
+    ok 70 - D0 invalid policy: printf paired surrogate
+    ok 71 - D0 invalid policy: printf tab token
+    ok 72 - D0 invalid policy: printf trailing space
+    ok 73 - D0 invalid policy: printf two tokens
+    ok 74 - D0 invalid policy: raw NUL in policy string
+    ok 75 - D0 invalid policy: raw invalid UTF-8 in entry
+    ok 76 - D0 invalid policy: sh wrapper
+    ok 77 - D0 invalid policy: shell and
+    ok 78 - D0 invalid policy: shell pipe
+    ok 79 - D0 invalid policy: shell semicolon
+    ok 80 - D0 invalid policy: string root
+    ok 81 - D0 invalid policy: surrogate UTF-8 in entry
+    ok 82 - D0 invalid policy: trailing comma
+    ok 83 - D0 invalid policy: trailing junk
+    ok 84 - D0 invalid policy: trailing raw NUL
+    ok 85 - D0 invalid policy: trailing value
+    ok 86 - D0 invalid policy: unclosed object
+    ok 87 - D0 invalid policy: unknown error field
+    ok 88 - D0 invalid policy: unknown field
+    ok 89 - D0 invalid policy: untrimmed leading space
+    ok 90 - D0 invalid policy: untrimmed trailing space
+    ok 91 - D0 invalid policy: version 0
+    ok 92 - D0 invalid policy: version 2
+    ok 93 - D0 invalid policy: version array
+    ok 94 - D0 invalid policy: version exponent
+    ok 95 - D0 invalid policy: version float
+    ok 96 - D0 invalid policy: version huge
+    ok 97 - D0 invalid policy: version negative
+    ok 98 - D0 invalid policy: version null
+    ok 99 - D0 invalid policy: version overflow
+    ok 100 - D0 invalid policy: version string
+    ok 101 - D0 invalid policy: version true
+    ok 102 - D0 invalid policy: whitespace policy file
+    ok 103 - missing policy file unavailable
+    ok 104 - missing policy scope notice unavailable
+    ok 105 - directory policy unavailable
+    ok 106 - directory policy scope unavailable
+    ok 107 - FIFO policy unavailable
+    ok 108 - FIFO policy scope unavailable without blocking
+    ok 109 - unreadable policy unavailable
+    ok 110 - unreadable policy scope unavailable
+    ok 111 - scope notice for example policy
+    ok 112 - scope notice for empty policy
+    ok 113 - scope notice for duplicate-key policy is unavailable
+    ok 114 - reload: pwd permitted initially
+    ok 115 - reload: revoked immediately
+    ok 116 - reload: new grant permitted
+    ok 117 - reload: removed grant denied
+    ok 118 - reload: invalid policy unavailable
+    ok 119 - reload: restored policy permitted
+    ok 120 - cwd decoy ignored for permit
+    ok 121 - cwd independence: local permit works
+    ok 122 - cwd independence: decoy policy does not authorize
+    ok 123 - cwd independence: --scope uses installation policy
+    1..123
+ok 11 - D0
+1..11

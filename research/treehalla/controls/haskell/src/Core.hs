@@ -18,7 +18,7 @@ module Core
   , executablePath
   ) where
 
-import Control.Exception (IOException, SomeException, try)
+import Control.Exception (IOException, SomeException, finally, onException, try)
 import qualified Data.ByteString as BS
 import Data.List (intercalate)
 import qualified Json
@@ -172,10 +172,13 @@ loadPolicyIO executable = do
       if not (isRegularFile status)
         then closeFd fd >> pure Nothing
         else do
-          handle <- fdToHandle fd
-          hSetBinaryMode handle True
-          bytes <- BS.hGet handle (maxPolicyBytes + 1)
-          hClose handle
+          handle <- fdToHandle fd `onException` closeFd fd
+          bytes <-
+            ( do
+                hSetBinaryMode handle True
+                BS.hGet handle (maxPolicyBytes + 1)
+            )
+              `finally` hClose handle
           if BS.length bytes > maxPolicyBytes
             then pure Nothing
             else case utf8Decode bytes of

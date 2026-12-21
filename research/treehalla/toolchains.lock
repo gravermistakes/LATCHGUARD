@@ -11,18 +11,23 @@ SWI-Prolog version 9.2.9 for x86_64-linux
 Perl v5.40.1
 1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2  ../../latchguard/Cargo.lock
 
-# Added 2026-12-21: user-space toolchains under .tooling/ at the repository root
-# (setup script .tooling/setup.sh; wrappers in .tooling/bin linked from
+# Expanded 2026-12-21: user-space toolchains under .tooling/ at the repository
+# root (setup script .tooling/setup.sh; wrappers in .tooling/bin linked from
 # ~/.local/bin; environment script .tooling/env.sh sets PATH, RUSTUP_HOME,
-# CARGO_HOME and LIBRARY_PATH). See dependencies.lock for upstream sources and
-# checksums.
+# CARGO_HOME and LIBRARY_PATH). See dependencies.lock for sources and checksums.
 odin version dev-2026-12-nightly:709b1cf
 The Glorious Glasgow Haskell Compilation System, version 9.12.5
 Ubuntu clang version 18.1.3 (1)
 SWI-Prolog version 9.2.9 for x86_64-linux
-Trealla Prolog (c) Infradig 2020, v4.1.9 (commit 2b7759736b7fae8b9ea40d266229c08bb6aed272; standalone tpl only)
+Trealla Prolog (c) Infradig 2020, v4.1.9 (commit 2b7759736b7fae8b9ea40d266229c08bb6aed272; tpl and libtrealla.a)
+XSB Version 5.1.0 (Green Tea) of October 3, 2026
+[x86_64-pc-linux-gnu 64 bits; mode: optimal; engine: slg-wam; scheduling: local]
+Souffle 2.5 (64-bit; options ffi openmp ncurses sqlite zlib)
 Perl v5.38.2 (this checkpoint; baseline line above recorded v5.40.1)
 sha256 27c5c60230e7328a569d5af72692a2563fd9a7e5b9073cb1c0e4e4cc339140ac  ghc-9.12.5-x86_64-deb12-linux.tar.xz
 sha256 ba6a84b22abf05827792352b859a573ddca5c25c7fd1743ca9194609b11fec01  odin dev-2026-12 nightly archive
 sha256 ebecdaf415e016c8f33721c5f8fddcd6bfb50e35a571113ff581baa9de4283a1  rustup-init
 sha256 1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2  latchguard/Cargo.lock
+sha256 44e15ab2f564753958f018eda74c447e4338241abbd60678a9bfdbc2d5f1f086  XSB-5.1.0-source.zip
+sha256 c7e9dd1349506bbb23c4dcf89e87396198006235f79b1cc516c0a2b67ac067bc  souffle-2.5-ubuntu2404.deb
+sha256 f2b8efe3a3e2f622c5266d5a1301048306441885d2bbebc02685cb8c2d097537  libncurses6_6.4+20240113-1ubuntu2_amd64.deb

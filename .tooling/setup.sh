@@ -1,7 +1,7 @@
 #!/bin/bash
 # Install the pinned Treehalla toolchains into this directory (.tooling/).
 # No root is needed. Usage: .tooling/setup.sh [stage...]
-# Stages: rust ghc odin clang swipl trealla wrappers (default: all).
+# Stages: rust ghc odin clang swipl trealla xsb souffle wrappers (default: all).
 # Sources, versions and checksums are recorded in
 # research/treehalla/dependencies.lock and toolchains.lock.
 set -euo pipefail
@@ -98,12 +98,40 @@ stage_trealla() {
     git clone -q --depth 1 --branch v4.1.9 \
         https://github.com/trealla-prolog/trealla.git "$TC/src/trealla"
     (cd "$TC/src/trealla" && make -j2 NOFFI=1 NOSSL=1 NOTTY=1 NOTHREADS=1)
-    # Keep only the built interpreter and its repository metadata.
+    # Keep only the built interpreter, static library and repository metadata.
     rm -rf "$TC/src/trealla/.git"
+}
+
+stage_xsb() {
+    local zip="$DL/XSB-5.1.0-source.zip"
+    fetch 'https://sourceforge.net/projects/xsb/files/xsb/5.1%20Green%20Tea/XSB-5.1.0-source.zip/download' "$zip"
+    echo "44e15ab2f564753958f018eda74c447e4338241abbd60678a9bfdbc2d5f1f086  $zip" | sha256sum -c -
+    rm -rf "$TC/xsb" "$TC/src/xsb-build"
+    mkdir -p "$TC/src/xsb-build"
+    unzip -q "$zip" -d "$TC/src/xsb-build"
+    (cd "$TC/src/xsb-build/XSB-5.1.0/XSB/build" && ./configure >/dev/null && ./makexsb fast >/dev/null)
+    mv "$TC/src/xsb-build/XSB-5.1.0/XSB" "$TC/xsb"
+    rm -rf "$TC/src/xsb-build" "$zip"
+}
+
+stage_souffle() {
+    local dir="$TC/dl/souffle"
+    mkdir -p "$dir"
+    local deb="$dir/souffle-2.5-ubuntu2404.deb"
+    fetch 'https://github.com/souffle-lang/souffle/releases/download/2.5/x86_64-ubuntu-2404-souffle-2.5-Linux.deb' "$deb"
+    echo "c7e9dd1349506bbb23c4dcf89e87396198006235f79b1cc516c0a2b67ac067bc  $deb" | sha256sum -c -
+    local nc="$dir/libncurses6_6.4+20240113-1ubuntu2_amd64.deb"
+    fetch 'https://archive.ubuntu.com/ubuntu/pool/main/n/ncurses/libncurses6_6.4+20240113-1ubuntu2_amd64.deb' "$nc"
+    echo "f2b8efe3a3e2f622c5266d5a1301048306441885d2bbebc02685cb8c2d097537  $nc" | sha256sum -c -
+    rm -rf "$TC/souffle"
+    dpkg-deb -x "$deb" "$TC/souffle"
+    dpkg-deb -x "$nc" "$TC/souffle"
+    rm -rf "$dir"
 }
 
 stage_wrappers() {
     ln -sfn /usr/lib/x86_64-linux-gnu/libgmp.so.10 "$TC/lib/libgmp.so"
+    ln -sfn ../src/trealla/libtrealla.a "$TC/lib/libtrealla.a"
 
     cat > "$TC/env.sh" <<'EOF'
 # Source this file to use the toolchains installed under this directory.
@@ -137,30 +165,47 @@ EOF
     done
     cat > "$TC/bin/odin" <<'EOF'
 #!/bin/sh
-TC="$(cd "$(dirname "$0")/.." && pwd)"
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 exec "$TC/odin/odin" "$@"
 EOF
     cat > "$TC/bin/clang" <<'EOF'
 #!/bin/sh
-TC="$(cd "$(dirname "$0")/.." && pwd)"
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 export LD_LIBRARY_PATH="$TC/clang/usr/lib/x86_64-linux-gnu:$TC/clang/usr/lib/llvm-18/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "$TC/clang/usr/lib/llvm-18/bin/clang" "$@"
 EOF
     cat > "$TC/bin/swipl" <<'EOF'
 #!/bin/sh
-TC="$(cd "$(dirname "$0")/.." && pwd)"
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
 export LD_LIBRARY_PATH="$TC/swipl/usr/lib/x86_64-linux-gnu:$TC/swipl/usr/lib/swi-prolog/lib/x86_64-linux${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
 exec "$TC/swipl/usr/bin/swipl" "$@"
 EOF
+    cat > "$TC/bin/tpl" <<'EOF'
+#!/bin/sh
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec "$TC/src/trealla/tpl" "$@"
+EOF
+    cat > "$TC/bin/xsb" <<'EOF'
+#!/bin/sh
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+exec "$TC/xsb/bin/xsb" "$@"
+EOF
+    cat > "$TC/bin/souffle" <<'EOF'
+#!/bin/sh
+TC="$(cd "$(dirname "$(readlink -f "$0")")/.." && pwd)"
+export LD_LIBRARY_PATH="$TC/souffle/usr/lib/x86_64-linux-gnu${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+exec "$TC/souffle/usr/bin/souffle" "$@"
+EOF
     chmod +x "$TC/bin/rustc" "$TC/bin/cargo" "$TC/bin/ghc" "$TC/bin/runghc" \
-        "$TC/bin/odin" "$TC/bin/clang" "$TC/bin/swipl" "$TC/env.sh"
+        "$TC/bin/odin" "$TC/bin/clang" "$TC/bin/swipl" "$TC/bin/tpl" \
+        "$TC/bin/xsb" "$TC/bin/souffle" "$TC/env.sh"
 
     mkdir -p "$HOME/.local/bin"
-    for tool in rustc cargo ghc runghc odin clang swipl; do
+    for tool in rustc cargo ghc runghc odin clang swipl tpl xsb souffle; do
         ln -sfn "$TC/bin/$tool" "$HOME/.local/bin/$tool"
     done
 }
 
-if [ "$#" -eq 0 ]; then set -- rust ghc odin clang swipl trealla wrappers; fi
+if [ "$#" -eq 0 ]; then set -- rust ghc odin clang swipl trealla xsb souffle wrappers; fi
 for stage in "$@"; do "stage_$stage"; done
 rmdir "$DL" 2>/dev/null || true
