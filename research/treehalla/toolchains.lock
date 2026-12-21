@@ -11,9 +11,11 @@ SWI-Prolog version 9.2.9 for x86_64-linux
 Perl v5.40.1
 1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2  ../../latchguard/Cargo.lock
 
-# Added 2026-12-21: user-space toolchains under /tmp/tc (wrappers in ~/.local/bin;
-# environment script /tmp/tc/env.sh sets PATH, RUSTUP_HOME, CARGO_HOME and
-# LD_LIBRARY_PATH). See dependencies.lock for upstream sources and checksums.
+# Added 2026-12-21: user-space toolchains under .tooling/ at the repository root
+# (setup script .tooling/setup.sh; wrappers in .tooling/bin linked from
+# ~/.local/bin; environment script .tooling/env.sh sets PATH, RUSTUP_HOME,
+# CARGO_HOME and LIBRARY_PATH). See dependencies.lock for upstream sources and
+# checksums.
 odin version dev-2026-12-nightly:709b1cf
 The Glorious Glasgow Haskell Compilation System, version 9.12.5
 Ubuntu clang version 18.1.3 (1)

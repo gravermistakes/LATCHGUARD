@@ -20,8 +20,9 @@
 
 Rust 1.100.0 (rustc/cargo), GHC 9.12.5, Odin `dev-2026-12` nightly `709b1cf`,
 clang 18.1.3 linker driver, SWI-Prolog 9.2.9 and Trealla v4.1.9 (standalone
-`tpl`). All are installed user-space under `/tmp/tc` (`~/.local/bin` wrappers);
-sources, versions and checksums are in `dependencies.lock` and
+`tpl`). All are installed under `.tooling/` at the repository root (ignored by
+git; `.tooling/setup.sh` reinstalls them; wrappers in `.tooling/bin` linked from
+`~/.local/bin`); sources, versions and checksums are in `dependencies.lock` and
 `toolchains.lock`. XSB was not installed.
 
 ## Verification observed

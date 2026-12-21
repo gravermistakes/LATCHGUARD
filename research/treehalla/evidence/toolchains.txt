@@ -10,5 +10,5 @@ perl: v5.38.2
 python3: Python 3.12.3
 trealla: Trealla Prolog (c) Infradig 2020, v4.1.9
 trealla commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
-toolchain root: /tmp/tc (wrappers in ~/.local/bin; env file /tmp/tc/env.sh)
+toolchain root: .tooling (setup .tooling/setup.sh; wrappers in .tooling/bin linked from ~/.local/bin; env file .tooling/env.sh)
 note: rustc/cargo wrappers use bash to preserve hyphenated CARGO_BIN_EXE_* variables

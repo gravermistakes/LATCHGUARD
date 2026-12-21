@@ -14,8 +14,8 @@ H0 (ghc -O2):
 P0 (shell launcher + SWI-Prolog runtime):
   latchguard-swipl/bin/latchguard-hook 299
   latchguard-swipl/bin/latchguard-mcp 303
-  /tmp/tc/swipl/usr/bin/swipl 40 (wrapper script)
-  SWI-Prolog extracted runtime tree: 30M (du -sh /tmp/tc/swipl, includes shared libraries)
+  .tooling/swipl/usr/bin/swipl 40 (wrapper script)
+  SWI-Prolog extracted runtime tree: 30M (du -sh .tooling/swipl, includes shared libraries)
 Dynamic libraries (ldd summary):
   O0 hook: 4 lines
   H0 hook: 5 lines

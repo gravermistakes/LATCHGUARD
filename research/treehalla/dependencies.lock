@@ -1,7 +1,8 @@
 # Treehalla dependency and toolchain inventory (checkpoint 2026-12-21)
-# All entries were installed user-space under /tmp/tc because the container
-# runs without root (no-new-privileges). Sources, versions and checksums are
-# recorded here; artifacts themselves are not committed.
+# All entries are installed user-space under .tooling/ (repository root, ignored
+# by git; reinstall with .tooling/setup.sh) because the container runs without
+# root (no-new-privileges). Sources, versions and checksums are recorded here;
+# artifacts themselves are not committed.
 
 ## Existing project dependencies (R0/P0 controls)
 name: Cargo.lock (latchguard workspace)
@@ -76,7 +77,7 @@ version: v4.1.9
 source: git clone of upstream Trealla repository
 commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
 build: make -j2 NOFFI=1 NOSSL=1 NOTTY=1 NOTHREADS=1 (libffi headers absent)
-artifact: /tmp/tc/src/trealla/tpl (3.5 MB), verified `tpl` runs and reports v4.1.9
+artifact: .tooling/src/trealla/tpl (3.5 MB), verified `tpl` runs and reports v4.1.9
 license: MIT
 note: Built but not integrated into a Latchguard service; T1/T2 remain pending.
 

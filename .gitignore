@@ -1,6 +1,8 @@
-# Scratch and build output
+# Scratch, build output and local toolchains
 d03-work/
 target/
 __pycache__/
 *.pyc
 dist/
+.tooling/*
+!.tooling/setup.sh

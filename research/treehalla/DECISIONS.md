@@ -8,9 +8,11 @@ deviations from `SPECIFICATION.md` for this checkpoint. Production code under
 
 - Toolchains installed user-space (no root/sudo; `no-new-privileges` prevents
   package installation): Rust 1.100.0, GHC 9.12.5, Odin `dev-2026-12` nightly
-  `709b1cf`, SWI-Prolog 9.2.9 and clang 18.1.3 under `/tmp/tc`, with wrappers
-  in `~/.local/bin` and `/tmp/tc/env.sh`. Trealla v4.1.9 source was cloned and
-  its standalone interpreter `tpl` built. XSB was not installed.
+  `709b1cf`, SWI-Prolog 9.2.9 and clang 18.1.3 under `.tooling/` at the
+  repository root, with wrappers in `.tooling/bin` (linked from `~/.local/bin`)
+  and `.tooling/env.sh`. The installation is reproduced by `.tooling/setup.sh`.
+  Trealla v4.1.9 source was cloned and its standalone interpreter `tpl` built.
+  XSB was not installed.
 - Controls reproduced: R0 (Cargo debug), R1 (Cargo release) and P0 (SWI-Prolog).
 - New implementations: O0 (native Odin) and H0 (native Haskell), both with the
   matched lightweight architecture: one `latchguard-hook` binary and one
@@ -33,17 +35,20 @@ package index (absent).
 
 ## Toolchain environment decisions
 
-- Toolchains are installed under `/tmp/tc`, which is ephemeral across workspace
-  archive restores. Sources, versions and checksums are recorded in
-  `dependencies.lock` and `toolchains.lock`. Reproduction requires reinstalling
-  them or providing equivalent versions on `PATH`.
-- GHC bindist documentation was removed after installation to save disk space.
-  Linking on this container needs `LIBRARY_PATH=/tmp/tc/lib` because only the
-  runtime `libgmp.so.10` is present and `/tmp/tc/lib/libgmp.so` is a symlink to
-  it. A standard GHC installation uses the system `libgmp` development package.
+- Toolchains are installed under `.tooling/` at the repository root, which is
+  ignored by git; `.tooling/setup.sh` is committed and reinstalls the pinned
+  versions. Sources, versions and checksums are recorded in
+  `dependencies.lock` and `toolchains.lock`. Reproduction requires running
+  `.tooling/setup.sh` (or providing equivalent versions on `PATH`).
+- GHC bindist documentation and profiling libraries were removed after
+  installation to save disk space (H0 uses neither).
+  Linking on this container needs `LIBRARY_PATH=.tooling/lib` (set by
+  `.tooling/env.sh`) because only the runtime `libgmp.so.10` is present and
+  `.tooling/lib/libgmp.so` is a symlink to it. A standard GHC installation uses
+  the system `libgmp` development package.
 - Odin uses the extracted clang 18.1.3 as linker driver. Both new
   implementations keep runtime bounds checks enabled (Odin default, GHC `-O2`).
-- The Rust launcher wrappers in `/tmp/tc/rust/cargo/bin` use `#!/bin/bash`
+- The Rust launcher wrappers in `.tooling/bin` use `#!/bin/bash`
   because `/bin/sh` (dash) drops environment variables with hyphens such as
   `CARGO_BIN_EXE_latchguard-hook`, which the pinned Rust integration tests read
   with `env!`. With bash wrappers, all 31 native Rust tests pass unchanged.

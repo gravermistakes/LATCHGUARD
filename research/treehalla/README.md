@@ -27,10 +27,11 @@ R0/R1 (Rust debug/release) and P0 (SWI-Prolog) remain unmodified controls.
 ## Build
 
 Toolchains used here are pinned in [dependencies.lock](dependencies.lock) and
-[toolchains.lock](toolchains.lock). On this container they live under `/tmp/tc`
-(ephemeral): load them with `. /tmp/tc/env.sh`, and for GHC linking set
-`LIBRARY_PATH=/tmp/tc/lib` (contains a `libgmp.so` symlink to the runtime
-library). Production sources under `latchguard/` and `latchguard-swipl/` are not
+[toolchains.lock](toolchains.lock). They are installed under `.tooling/` at the
+repository root (ignored by git). Reinstall them with `.tooling/setup.sh`, then
+load them with `. .tooling/env.sh`. That script also sets `LIBRARY_PATH` to
+`.tooling/lib` (contains a `libgmp.so` symlink to the runtime library) for GHC
+linking. Production sources under `latchguard/` and `latchguard-swipl/` are not
 modified.
 
 ```sh
