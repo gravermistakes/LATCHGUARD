@@ -1,0 +1,93 @@
+# Treehalla dependency and toolchain inventory (checkpoint 2026-12-21)
+# All entries were installed user-space under /tmp/tc because the container
+# runs without root (no-new-privileges). Sources, versions and checksums are
+# recorded here; artifacts themselves are not committed.
+
+## Existing project dependencies (R0/P0 controls)
+name: Cargo.lock (latchguard workspace)
+path: latchguard/Cargo.lock
+sha256: 1257bccb969ee6d8ef86a297ed1b780974a7a08c861969b69930bc30611062a2
+note: Pinned before this checkpoint; production dependency set unchanged.
+
+## Rust toolchain (R0, R1)
+name: rustc / cargo via rustup
+version: rustc 1.100.0 (0ef1bc386 2026-11-09); cargo 1.100.0 (3acc79c0c 2026-11-05)
+source: https://static.rust-lang.org/dist/channel-rust-1.100.0.toml
+target: x86_64-unknown-linux-gnu
+components: rustc, cargo, rust-std
+commit-hash: 0ef1bc386059596dada8fb65b50425aab2ea637a
+rustup-init sha256: ebecdaf415e016c8f33721c5f8fddcd6bfb50e35a571113ff581baa9de4283a1
+license: MIT OR Apache-2.0
+
+## GHC (H0)
+name: Glasgow Haskell Compiler
+version: 9.12.5
+source: https://downloads.haskell.org/ghc/9.12.5/ghc-9.12.5-x86_64-deb12-linux.tar.xz
+sha256: 27c5c60230e7328a569d5af72692a2563fd9a7e5b9073cb1c0e4e4cc339140ac
+license: BSD-3-Clause (Glasgow Haskell Compiler License)
+libraries: GHC boot libraries only (base, bytestring, containers, filepath,
+  unix, process); no Hackage or third-party packages added.
+
+## Odin (O0)
+name: Odin compiler
+version: dev-2026-12-nightly:709b1cf
+source: https://github.com/odin-lang/Odin (dev-2026-12 nightly release)
+archive sha256: ba6a84b22abf05827792352b859a573ddca5c25c7fd1743ca9194609b11fec01
+license: Odin license (zlib-style terms in upstream LICENSE)
+libraries: bundled core library only (core:fmt, core:io, core:mem, core:os,
+  core:strconv, core:strings, core:sys/linux, core:time); no third-party
+  packages added.
+
+## clang linker driver (required by Odin on this host)
+name: clang / lld / LLVM 18 packages (extracted Ubuntu debs)
+version: 18.1.3-1
+source: Ubuntu archive packages (clang-18, libclang-common-18-dev,
+  libclang-cpp18, libclang1-18, libicu74, libllvm18, libxml2, libzstd1,
+  lld-18, llvm-18-linker-tools)
+sha256:
+  3d028a3b4c0b3dc942e043db94e153baedf5c384283181d274a5e915da1b5135  clang-18_18.1.3-1_amd64.deb
+  91df14d6e3829652b837e2b368e35b076124277f2962a3f3daaea296bf86e4b0  libclang-common-18-dev_18.1.3-1_amd64.deb
+  899e354d4719c31eb7829517a3ed8d6b64173590fb5c7fe7371ede469fbbe05d  libclang-cpp18_18.1.3-1_amd64.deb
+  c7972cec7003be32e57fcfc3ec6ca3ee65ac5d648fb9c420db52022919562855  libclang1-18_18.1.3-1_amd64.deb
+  d29c97a21a3e3254731cfac186e4d4e611e5e67d2c9a0430f6acfbd9acaefa2e  libicu74_74.2-1ubuntu3_amd64.deb
+  826621c8e678dd27b4f5c3a9b26d10aae50d5de2d95575695a17c91014f5eaa5  libllvm18_18.1.3-1_amd64.deb
+  8c4efd7abe155df3cf0f9b64d659f2d866215785f8e8c44234fbb341d58cc967  libxml2_2.9.14+dfsg-1.3ubuntu3_amd64.deb
+  4dcc3ba9606a5837a55248d08162a5b426dd621f75c0eb24d86409e0d0e71d52  libzstd1_1.5.5+dfsg2-2build1_amd64.deb
+  3a57f9d283186f0779020104ae81db8138657d0ea36809cf06d9cc2bcbce387d  lld-18_18.1.3-1_amd64.deb
+  5724e42bd73a481386087b57dc9962c4d4d218c91175160668b6ceb297725093  llvm-18-linker-tools_18.1.3-1_amd64.deb
+license: Apache-2.0 WITH LLVM-exception
+
+## SWI-Prolog (P0 control runtime)
+name: SWI-Prolog
+version: 9.2.9 for x86_64-linux
+source: Ubuntu archive packages (swi-prolog-nox, swi-prolog-core,
+  swi-prolog-core-packages, libpython3.13-minimal, libpython3.13)
+sha256:
+  54f23268ba99c8f766f23ed5d6d3fbf68fa1b15a358b140318c69d906534874e  swi-prolog-nox_9.2.9+dfsg-1_amd64.deb
+  4a854c6d5b5b9d30b3985a5f11fe05878557e938ada2d3487253ed2adafdfce1  swi-prolog-core_9.2.9+dfsg-1_amd64.deb
+  841c1f0db00136dacc028da802f01485b3e005c2862fb4b480481a76be7b7043  swi-prolog-core-packages_9.2.9+dfsg-1_amd64.deb
+  28e4ec81135f7e6125ee1bde4b4635988a4963bdd94a59405337249d1d4fc0cd  libpython3.13-minimal_3.13.7-1_amd64.deb
+  8e8ed37b8082c7fe08b75f609a23b114860e3d1a87256e7e3b8f66167e659d33  libpython3.13_3.13.7-1_amd64.deb
+license: BSD-2-Clause (core package; extracted copyright lists BSD-2-clause)
+
+## Trealla Prolog (built standalone; T1/T2 integration not implemented)
+name: Trealla Prolog
+version: v4.1.9
+source: git clone of upstream Trealla repository
+commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
+build: make -j2 NOFFI=1 NOSSL=1 NOTTY=1 NOTHREADS=1 (libffi headers absent)
+artifact: /tmp/tc/src/trealla/tpl (3.5 MB), verified `tpl` runs and reports v4.1.9
+license: MIT
+note: Built but not integrated into a Latchguard service; T1/T2 remain pending.
+
+## XSB
+status: not installed; no Ubuntu package found and source retrieval was not
+  attempted. X1/X2 remain pending, not claimed unavailable in principle.
+
+## Perl (independent verification)
+name: Perl
+version: v5.38.2 (system, this checkpoint; baseline lock line v5.40.1 was the earlier environment)
+libraries: core modules only (Test::More, JSON::PP, IPC::Open3, IO::Select,
+  POSIX, File::Temp, File::Copy, File::Path, File::Spec, FindBin, Cwd,
+  Time::HiRes, Symbol)
+license: Artistic-1.0-Perl OR GPL-1.0-or-later (core Perl)

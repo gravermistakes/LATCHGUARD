@@ -7,9 +7,12 @@ use Symbol qw(gensym);
 use Time::HiRes qw(clock_gettime CLOCK_MONOTONIC);
 my $root=abs_path("$FindBin::Bin/../../..");
 print "batch,configuration,workload,sample,milliseconds\n";
+# Configurations: R0, R1 and P0 are the existing controls; O0 and H0 are the
+# native Odin and Haskell implementations built with -o:speed and ghc -O2.
+# Each root must contain policy.json with the unchanged example policy.
 for my $batch (1..3) {
  for my $sample (1..($ENV{TREEHALLA_SAMPLES} || 1000)) {
-  my @configs=([R0=>'latchguard','target/debug'],[R1=>'latchguard','target/release'],[P0=>'latchguard-swipl','bin']);
+  my @configs=([R0=>'latchguard','target/debug'],[R1=>'latchguard','target/release'],[P0=>'latchguard-swipl','bin'],[O0=>'research/treehalla/odin','bin'],[H0=>'research/treehalla/controls/haskell','bin']);
   @configs=reverse @configs if $sample%2;
   for my $c (@configs) {
    for my $work ('permit','deny','unavailable') {

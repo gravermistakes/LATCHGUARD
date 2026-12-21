@@ -1,0 +1,4 @@
+# Build outputs for the experimental configurations (build from source).
+odin/bin/
+controls/haskell/bin/
+controls/haskell/build/

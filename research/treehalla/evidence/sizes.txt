@@ -1,0 +1,22 @@
+Binary sizes in bytes (unstripped builds; O0 keeps bounds checks; H0 -O2)
+R0 debug:
+  latchguard/target/debug/latchguard-hook 61350488
+  latchguard/target/debug/latchguard-mcp 58727200
+R1 release:
+  latchguard/target/release/latchguard-hook 4906416
+  latchguard/target/release/latchguard-mcp 4610136
+O0 (-o:speed):
+  research/treehalla/odin/bin/latchguard-hook 377080
+  research/treehalla/odin/bin/latchguard-mcp 352072
+H0 (ghc -O2):
+  research/treehalla/controls/haskell/bin/latchguard-hook 1737328
+  research/treehalla/controls/haskell/bin/latchguard-mcp 1616336
+P0 (shell launcher + SWI-Prolog runtime):
+  latchguard-swipl/bin/latchguard-hook 299
+  latchguard-swipl/bin/latchguard-mcp 303
+  /tmp/tc/swipl/usr/bin/swipl 40 (wrapper script)
+  SWI-Prolog extracted runtime tree: 30M (du -sh /tmp/tc/swipl, includes shared libraries)
+Dynamic libraries (ldd summary):
+  O0 hook: 4 lines
+  H0 hook: 5 lines
+  R1 hook: 4 lines

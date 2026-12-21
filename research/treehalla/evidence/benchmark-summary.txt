@@ -1,0 +1,19 @@
+# Cold-hook pilot summary (TREEHALLA_SAMPLES=10, 30 samples per configuration/workload)
+# Source: benchmarks/results/pilot-o0-h0.csv; median and nearest-rank p95 in ms
+# Pilot only; below specification minimum sample counts (1000 cold / 10000 persistent).
+configuration,workload,n,median_ms,p95_ms
+H0,deny,30,2.994,3.752
+H0,permit,30,2.794,5.163
+H0,unavailable,30,1.783,3.826
+O0,deny,30,1.857,3.017
+O0,permit,30,2.054,3.940
+O0,unavailable,30,1.230,1.676
+P0,deny,30,90.882,116.976
+P0,permit,30,90.723,103.540
+P0,unavailable,30,42.437,57.344
+R0,deny,30,4.176,7.441
+R0,permit,30,3.977,5.709
+R0,unavailable,30,1.772,2.078
+R1,deny,30,2.680,3.432
+R1,permit,30,2.919,4.475
+R1,unavailable,30,1.527,3.606

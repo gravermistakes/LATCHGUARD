@@ -1,0 +1,14 @@
+uname: Linux 7.0.0-38-generic x86_64 GNU/Linux
+hostname: m7f9dojid3
+rustc: rustc 1.100.0 (0ef1bc386 2026-11-09)
+cargo: cargo 1.100.0 (3acc79c0c 2026-11-05)
+ghc: The Glorious Glasgow Haskell Compilation System, version 9.12.5
+odin: odin version dev-2026-12-nightly:709b1cf
+clang: Ubuntu clang version 18.1.3 (1)
+swipl: SWI-Prolog version 9.2.9 for x86_64-linux
+perl: v5.38.2
+python3: Python 3.12.3
+trealla: Trealla Prolog (c) Infradig 2020, v4.1.9
+trealla commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
+toolchain root: /tmp/tc (wrappers in ~/.local/bin; env file /tmp/tc/env.sh)
+note: rustc/cargo wrappers use bash to preserve hyphenated CARGO_BIN_EXE_* variables

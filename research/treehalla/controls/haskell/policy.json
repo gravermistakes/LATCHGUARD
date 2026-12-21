@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "allow": [
+    "pwd",
+    "git status",
+    "git status --short",
+    "printf LATCHGUARD_OK"
+  ]
+}

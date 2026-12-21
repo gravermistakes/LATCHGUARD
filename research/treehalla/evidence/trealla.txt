@@ -1,0 +1,6 @@
+Trealla standalone build
+commit: 2b7759736b7fae8b9ea40d266229c08bb6aed272
+command: make -j2 NOFFI=1 NOSSL=1 NOTTY=1 NOTHREADS=1
+artifact: /tmp/tc/src/trealla/tpl
+Trealla Prolog (c) Infradig 2020, v4.1.9
+integration status: T1/T2 not implemented; engine not linked into any Latchguard service

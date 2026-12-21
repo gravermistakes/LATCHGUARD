@@ -1,0 +1,1157 @@
+# Subtest: R0hook+R0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 1 - R0hook+R0service
+# Subtest: R0hook+P0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 2 - R0hook+P0service
+# Subtest: R0hook+O0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 3 - R0hook+O0service
+# Subtest: R0hook+H0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 4 - R0hook+H0service
+# Subtest: P0hook+R0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 5 - P0hook+R0service
+# Subtest: P0hook+P0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 6 - P0hook+P0service
+# Subtest: P0hook+O0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 7 - P0hook+O0service
+# Subtest: P0hook+H0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 8 - P0hook+H0service
+# Subtest: O0hook+R0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 9 - O0hook+R0service
+# Subtest: O0hook+P0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 10 - O0hook+P0service
+# Subtest: O0hook+O0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 11 - O0hook+O0service
+# Subtest: O0hook+H0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 12 - O0hook+H0service
+# Subtest: H0hook+R0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 13 - H0hook+R0service
+# Subtest: H0hook+P0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 14 - H0hook+P0service
+# Subtest: H0hook+O0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 15 - H0hook+O0service
+# Subtest: H0hook+H0service
+    ok 1 - permit pwd
+    ok 2 - permit git status
+    ok 3 - permit git status --short
+    ok 4 - permit printf LATCHGUARD_OK
+    ok 5 - deny empty command
+    ok 6 - deny trailing space
+    ok 7 - deny leading space
+    ok 8 - deny trailing newline
+    ok 9 - deny embedded NUL
+    ok 10 - deny case change
+    ok 11 - deny and composition
+    ok 12 - deny semicolon
+    ok 13 - deny pipe
+    ok 14 - deny redirect
+    ok 15 - deny substitution
+    ok 16 - deny backticks
+    ok 17 - deny env prefix
+    ok 18 - deny sh wrapper
+    ok 19 - deny longer git
+    ok 20 - deny other printf
+    ok 21 - deny tab in printf
+    ok 22 - deny non-ascii token
+    ok 23 - deny null command
+    ok 24 - deny bool command
+    ok 25 - deny number command
+    ok 26 - deny array command
+    ok 27 - deny object command
+    ok 28 - deny Read tool
+    ok 29 - deny Write tool with command
+    ok 30 - deny lowercase bash
+    ok 31 - deny empty tool name
+    ok 32 - deny missing command
+    ok 33 - unavailable null tool name
+    ok 34 - unavailable numeric tool name
+    ok 35 - unavailable null tool_input
+    ok 36 - unavailable numeric tool_input
+    ok 37 - unavailable array tool_input
+    ok 38 - unavailable string tool_input
+    ok 39 - unavailable missing hook_event_name
+    ok 40 - unavailable missing tool_name
+    ok 41 - unavailable missing tool_input
+    ok 42 - unavailable wrong hook event
+    ok 43 - unavailable null hook event
+    ok 44 - permit extra ignored fields
+    ok 45 - permit escaped tool name
+    ok 46 - permit escaped command
+    ok 47 - unavailable empty input
+    ok 48 - unavailable whitespace input
+    ok 49 - unavailable truncated object
+    ok 50 - unavailable array event
+    ok 51 - unavailable null event
+    ok 52 - unavailable string event
+    ok 53 - unavailable number event
+    ok 54 - unavailable trailing value
+    ok 55 - unavailable trailing NUL
+    ok 56 - unavailable trailing comma
+    ok 57 - unavailable duplicate tool_name
+    ok 58 - unavailable duplicate hook_event_name
+    ok 59 - unavailable lone surrogate command
+    ok 60 - unavailable invalid UTF-8 metadata
+    ok 61 - unavailable invalid UTF-8 command
+    ok 62 - permit event at exact 1 MiB bound
+    ok 63 - unavailable event at 1 MiB + 1
+    ok 64 - invalid policy array-policy fails closed
+    ok 65 - invalid policy duplicate-key fails closed
+    ok 66 - invalid policy malformed fails closed
+    ok 67 - invalid policy oversize fails closed
+    ok 68 - invalid policy directory fails closed
+    1..68
+ok 16 - H0hook+H0service
+# Subtest: strictness-O0
+    ok 1 - nested duplicate command key rejected
+    ok 2 - duplicate unknown top-level key rejected
+    ok 3 - extra field nested 200 levels rejected
+    ok 4 - 30000-key event parsed without stalling
+    ok 5 - 30000-key event finishes well inside host deadline
+    ok 6 - 100000-digit unused integer parsed safely
+    ok 7 - large integer finishes well inside host deadline
+    1..7
+ok 17 - strictness-O0
+# Subtest: strictness-H0
+    ok 1 - nested duplicate command key rejected
+    ok 2 - duplicate unknown top-level key rejected
+    ok 3 - extra field nested 200 levels rejected
+    ok 4 - 30000-key event parsed without stalling
+    ok 5 - 30000-key event finishes well inside host deadline
+    ok 6 - 100000-digit unused integer parsed safely
+    ok 7 - large integer finishes well inside host deadline
+    1..7
+ok 18 - strictness-H0
+1..18
